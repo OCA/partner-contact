@@ -3,7 +3,7 @@
 # Copyright 2017 Tecnativa - Pedro M. Baeza
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 from odoo.addons.partner_firstname import exceptions
 
@@ -22,15 +22,15 @@ class ResPartner(models.Model):
         """Override to check if `lastname2` is in vals."""
         return super().name_fields_in_vals(vals) or vals.get("lastname2")
 
-    def get_extra_default_copy_values(self, order):
+    def get_extra_default_copy_values(self, default=None):
         """Override to add '(copy)' suffix to lastname2 instead of lastname."""
-        if order == "first_last":
+        if self._get_names_order() == "first_last":
             return {
-                "lastname2": _("%s (copy)", self.lastname2)
+                "lastname2": self.env._("%s (copy)", self.lastname2)
                 if self.lastname2
-                else _("(copy)")
+                else self.env._("(copy)")
             }
-        return super().get_extra_default_copy_values(order)
+        return super().get_extra_default_copy_values(default)
 
     @api.model
     def _get_computed_name(self, lastname, firstname, lastname2=None):
@@ -130,10 +130,10 @@ class ResPartner(models.Model):
         return parts
 
     @api.constrains("firstname", "lastname", "lastname2")
-    def _check_name(self):
+    def _check_firstname_lastname(self):
         """Ensure at least one name is set."""
         try:
-            return super()._check_name()
+            return super()._check_firstname_lastname()
         except exceptions.EmptyNamesError:
             for partner in self:
                 if not partner.lastname2:

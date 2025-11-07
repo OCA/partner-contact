@@ -14,9 +14,9 @@
             <field name="lastname" position="attributes">
                 <attribute name="required" add="(not lastname2)" separator=" and " />
             </field>
-            <field name="lastname" position="after">
+            <xpath expr="//field[@name='lastname'][2]" position="after">
                 <field name="lastname2" required="not firstname and not lastname" />
-            </field>
+            </xpath>
         </field>
     </record>
 </odoo>
