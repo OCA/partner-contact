@@ -10,11 +10,6 @@ from odoo.fields import Domain
 class ResPartnerRelation(models.Model):
     """Model res.partner.relation is used to describe all links or relations
     between partners in the database.
-
-    This model is actually only used to store the data. The model
-    res.partner.relation.all, based on a view that contains each record
-    two times, once for the normal relation, once for the inverse relation,
-    will be used to maintain the data.
     """
 
     _name = "res.partner.relation"
@@ -27,9 +22,9 @@ class ResPartnerRelation(models.Model):
         bypass_search_access=True,
         ondelete="cascade",
     )
-    left_partner_id_domain = fields.Binary(
+    # Odoo 20 Binary fields reject domain lists; see readme/HISTORY.md.
+    left_partner_id_domain = fields.Json(
         compute="_compute_left_partner_id_domain",
-        default=[],
     )
     right_partner_id = fields.Many2one(
         comodel_name="res.partner",
@@ -38,19 +33,16 @@ class ResPartnerRelation(models.Model):
         bypass_search_access=True,
         ondelete="cascade",
     )
-    right_partner_id_domain = fields.Binary(
+    right_partner_id_domain = fields.Json(
         compute="_compute_right_partner_id_domain",
-        default=[],
     )
     type_id = fields.Many2one(
         comodel_name="res.partner.relation.type",
-        string="Type",
         required=True,
         bypass_search_access=True,
     )
-    type_id_domain = fields.Binary(
+    type_id_domain = fields.Json(
         compute="_compute_type_id_domain",
-        default=[],
     )
     date_start = fields.Date("Starting date")
     date_end = fields.Date("Ending date")
@@ -102,17 +94,9 @@ class ResPartnerRelation(models.Model):
 
     @api.onchange("type_id")
     def _onchange_type_id(self):
-        """Unfortunately @api.depends does not work for unsaved changes."""
+        """Warn about incompatible partners; computed fields supply the domains."""
         self.ensure_one()
-        self._compute_left_partner_id_domain()
-        self._compute_right_partner_id_domain()
-        result = {
-            "domain": {
-                "left_partner_id": self.left_partner_id_domain,
-                "right_partner_id": self.right_partner_id_domain,
-            }
-        }
-        # Check wether domain results in no choice or wrong choice of partners:
+        # Dependencies also recompute domain fields on unsaved records.
         warning = (
             self._check_partner_domain(
                 self.left_partner_id, self.left_partner_id_domain, self.env._("left")
@@ -122,16 +106,19 @@ class ResPartnerRelation(models.Model):
             )
             or {}
         )
-        if warning:
-            result["warning"] = warning
-        return result
+        return {"warning": warning} if warning else {}
 
     @api.model
     def _check_partner_domain(self, partner, partner_domain, side):
         """Check wether partner_domain results in empty selection
         for partner, or wrong selection of partner already selected.
         """
-        test_domain = Domain(partner_domain)
+        # A missing JSON value means no partner restriction.
+        test_domain = (
+            Domain.TRUE
+            if partner_domain is False or partner_domain is None
+            else Domain(partner_domain)
+        )
         if partner:
             test_domain &= Domain("id", "=", partner.id)
         Partner = self.env["res.partner"]
@@ -149,19 +136,10 @@ class ResPartnerRelation(models.Model):
 
     @api.onchange("left_partner_id", "right_partner_id")
     def _onchange_partner(self):
-        """Unfortunately @api.depends does not work for unsaved changes."""
+        """Warn if the selected type is incompatible with the partners."""
         self.ensure_one()
-        self._compute_type_id_domain()
-        result = {
-            "domain": {
-                "type_id": self.type_id_domain,
-            }
-        }
-        # Check wether domain results in no choice or wrong choice for type_id.
         warning = self._check_type_id_domain()
-        if warning:
-            result["warning"] = warning
-        return result
+        return {"warning": warning} if warning else {}
 
     def _check_type_id_domain(self):
         """If type_id already selected, check wether it
@@ -183,64 +161,71 @@ class ResPartnerRelation(models.Model):
             ),
         }
 
-    @api.depends("type_id")
+    @api.depends("type_id.left_partner_type", "type_id.left_partner_category_id")
     def _compute_left_partner_id_domain(self):
         """Set domain based mainly on type_id restrictions."""
         for this in self:
-            domain = []
+            domain = Domain.TRUE
             if this.type_id:
                 contact_type = this.type_id.left_partner_type
                 if contact_type:
-                    is_company = True if contact_type == "c" else False
-                    domain.append(("is_company", "=", is_company))
+                    is_company = contact_type == "c"
+                    domain &= Domain("is_company", "=", is_company)
                 category_id = this.type_id.left_partner_category_id
                 if category_id:
-                    domain.append(("category_id", "=", category_id.id))
-            this.left_partner_id_domain = domain
+                    domain &= Domain("category_id", "=", category_id.id)
+            this.left_partner_id_domain = list(domain)
 
-    @api.depends("type_id")
+    @api.depends("type_id.right_partner_type", "type_id.right_partner_category_id")
     def _compute_right_partner_id_domain(self):
         """Set domain based mainly on type_id restrictions."""
         for this in self:
-            domain = []
+            domain = Domain.TRUE
             if this.type_id:
                 contact_type = this.type_id.right_partner_type
                 if contact_type:
-                    is_company = True if contact_type == "c" else False
-                    domain.append(("is_company", "=", is_company))
+                    is_company = contact_type == "c"
+                    domain &= Domain("is_company", "=", is_company)
                 category_id = this.type_id.right_partner_category_id
                 if category_id:
-                    domain.append(("category_id", "=", category_id.id))
-            this.right_partner_id_domain = domain
+                    domain &= Domain("category_id", "=", category_id.id)
+            this.right_partner_id_domain = list(domain)
 
-    @api.depends("left_partner_id", "right_partner_id")
+    @api.depends(
+        "left_partner_id.is_company",
+        "left_partner_id.category_id",
+        "right_partner_id.is_company",
+        "right_partner_id.category_id",
+    )
     def _compute_type_id_domain(self):
         """Set domain based on left and right partner."""
         for this in self:
-            domain = []
+            domain = Domain.TRUE
             left_partner = this.left_partner_id
             if left_partner:
                 partner_type = "c" if left_partner.is_company else "p"
-                domain += [
-                    "|",
-                    ("left_partner_type", "=", False),
-                    ("left_partner_type", "=", partner_type),
-                    "|",
-                    ("left_partner_category_id", "=", False),
-                    ("left_partner_category_id", "in", left_partner.category_id.ids),
-                ]
+                domain &= (
+                    Domain("left_partner_type", "=", False)
+                    | Domain("left_partner_type", "=", partner_type)
+                ) & (
+                    Domain("left_partner_category_id", "=", False)
+                    | Domain(
+                        "left_partner_category_id", "in", left_partner.category_id.ids
+                    )
+                )
             right_partner = this.right_partner_id
             if right_partner:
                 partner_type = "c" if right_partner.is_company else "p"
-                domain += [
-                    "|",
-                    ("right_partner_type", "=", False),
-                    ("right_partner_type", "=", partner_type),
-                    "|",
-                    ("right_partner_category_id", "=", False),
-                    ("right_partner_category_id", "in", right_partner.category_id.ids),
-                ]
-            this.type_id_domain = domain
+                domain &= (
+                    Domain("right_partner_type", "=", False)
+                    | Domain("right_partner_type", "=", partner_type)
+                ) & (
+                    Domain("right_partner_category_id", "=", False)
+                    | Domain(
+                        "right_partner_category_id", "in", right_partner.category_id.ids
+                    )
+                )
+            this.type_id_domain = list(domain)
 
     @api.depends(
         "left_partner_id.name",
@@ -319,11 +304,9 @@ class ResPartnerRelation(models.Model):
     @api.model
     def _search_any_partner_id(self, operator, value):
         """Search relation with partner, no matter on which side."""
-        return [
-            "|",
-            ("left_partner_id", operator, value),
-            ("right_partner_id", operator, value),
-        ]
+        return Domain("left_partner_id", operator, value) | Domain(
+            "right_partner_id", operator, value
+        )
 
     @api.model
     def _search_this_partner_id(self, operator, value):
@@ -334,16 +317,14 @@ class ResPartnerRelation(models.Model):
         """
         current_partner = self._get_current_partner()
         if not current_partner:
-            return [("left_partner_id", operator, value)]
-        return [
-            "|",
-            "&",
-            ("right_partner_id", "=", current_partner.id),
-            ("right_partner_id", operator, value),
-            "&",
-            ("right_partner_id", "!=", current_partner.id),
-            ("left_partner_id", operator, value),
-        ]
+            return Domain("left_partner_id", operator, value)
+        return (
+            Domain("right_partner_id", "=", current_partner.id)
+            & Domain("right_partner_id", operator, value)
+        ) | (
+            Domain("right_partner_id", "!=", current_partner.id)
+            & Domain("left_partner_id", operator, value)
+        )
 
     @api.model
     def _search_other_partner_id(self, operator, value):
@@ -354,16 +335,14 @@ class ResPartnerRelation(models.Model):
         """
         current_partner = self._get_current_partner()
         if not current_partner:
-            return [("right_partner_id", operator, value)]
-        return [
-            "|",
-            "&",
-            ("right_partner_id", "=", current_partner.id),
-            ("left_partner_id", operator, value),
-            "&",
-            ("right_partner_id", "!=", current_partner.id),
-            ("right_partner_id", operator, value),
-        ]
+            return Domain("right_partner_id", operator, value)
+        return (
+            Domain("right_partner_id", "=", current_partner.id)
+            & Domain("left_partner_id", operator, value)
+        ) | (
+            Domain("right_partner_id", "!=", current_partner.id)
+            & Domain("right_partner_id", operator, value)
+        )
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -412,24 +391,39 @@ class ResPartnerRelation(models.Model):
         :param str side: left or right
         :raises ValidationError: When constraint is violated
         """
+
+        def get_error_prefix(record, partner, side):
+            return self.env._(
+                "Type = %(name)s, but %(side)s partner %(partner)s",
+                name=record.type_id.name,
+                side=side,
+                partner=partner.name,
+            )
+
         for record in self:
             assert side in ["left", "right"]  # pragma no cover
             ptype = getattr(record.type_id, f"{side}_partner_type")
             partner = getattr(record, f"{side}_partner_id")
-            if (ptype == "c" and not partner.is_company) or (
-                ptype == "p" and partner.is_company
-            ):
+            if ptype == "c" and not partner.is_company:
                 raise ValidationError(
                     self.env._(
-                        "The %s partner is not applicable for this relation type.", side
+                        "%(prefix)s is not a company",
+                        prefix=get_error_prefix(record, partner, side),
+                    )
+                )
+            if ptype == "p" and partner.is_company:
+                raise ValidationError(
+                    self.env._(
+                        "%(prefix)s is not a person.",
+                        prefix=get_error_prefix(record, partner, side),
                     )
                 )
             category = getattr(record.type_id, f"{side}_partner_category_id")
             if category and category.id not in partner.category_id.ids:
                 raise ValidationError(
                     self.env._(
-                        "The %(side)s partner does not have category %(category)s.",
-                        side=side,
+                        "%(prefix)s does not have category %(category)s.",
+                        prefix=get_error_prefix(record, partner, side),
                         category=category.name,
                     )
                 )
@@ -441,11 +435,14 @@ class ResPartnerRelation(models.Model):
         :raises ValidationError: When constraint is violated
         """
         for record in self:
-            if record.left_partner_id == record.right_partner_id:
-                if not (record.type_id and record.type_id.allow_self):
-                    raise ValidationError(
-                        self.env._("Partners cannot have a relation with themselves.")
-                    )
+            if (
+                record.left_partner_id == record.right_partner_id
+                and record.type_id
+                and not record.type_id.allow_self
+            ):
+                raise ValidationError(
+                    self.env._("Partners cannot have a relation with themselves.")
+                )
 
     @api.constrains(
         "left_partner_id", "type_id", "right_partner_id", "date_start", "date_end"
@@ -457,24 +454,20 @@ class ResPartnerRelation(models.Model):
         :raises ValidationError: When constraint is violated
         """
         for record in self:
-            domain = [
-                ("type_id", "=", record.type_id.id),
-                ("id", "!=", record.id),
-                ("left_partner_id", "=", record.left_partner_id.id),
-                ("right_partner_id", "=", record.right_partner_id.id),
-            ]
+            domain = (
+                Domain("type_id", "=", record.type_id.id)
+                & Domain("id", "!=", record.id)
+                & Domain("left_partner_id", "=", record.left_partner_id.id)
+                & Domain("right_partner_id", "=", record.right_partner_id.id)
+            )
             if record.date_start:
-                domain += [
-                    "|",
-                    ("date_end", "=", False),
-                    ("date_end", ">=", record.date_start),
-                ]
+                domain &= Domain("date_end", "=", False) | Domain(
+                    "date_end", ">=", record.date_start
+                )
             if record.date_end:
-                domain += [
-                    "|",
-                    ("date_start", "=", False),
-                    ("date_start", "<=", record.date_end),
-                ]
+                domain &= Domain("date_start", "=", False) | Domain(
+                    "date_start", "<=", record.date_end
+                )
             if record.search(domain):
                 raise ValidationError(
                     self.env._(

@@ -5,11 +5,49 @@ from datetime import timedelta
 
 from odoo import fields
 from odoo.exceptions import ValidationError
+from odoo.fields import Domain
 
 from .test_partner_relation_common import TestPartnerRelationCommon
 
 
 class TestPartnerSearch(TestPartnerRelationCommon):
+    def test_search_helpers_return_domains(self):
+        """Search helpers keep domains as objects, including inverse-side searches."""
+        partner_cases = (
+            ("_search_relation_type_id", self.type_company2person.id),
+            ("_search_relation_partner_id", self.partner_02_company.id),
+            ("_search_relation_date", fields.Date.today()),
+            ("_search_relation_partner_category_id", self.category_02_volunteer.id),
+        )
+        for method, value in partner_cases:
+            with self.subTest(model="res.partner", method=method):
+                domain = getattr(self.Partner, method)("=", value)
+                self.assertIsInstance(domain, Domain)
+                domain.validate(self.Partner)
+        for context in ({}, {"current_partner_id": self.partner_01_person.id}):
+            relations = self.Relation.with_context(**context)
+            for method in (
+                "_search_any_partner_id",
+                "_search_this_partner_id",
+                "_search_other_partner_id",
+            ):
+                with self.subTest(
+                    model="res.partner.relation", method=method, context=context
+                ):
+                    domain = getattr(relations, method)("=", self.partner_02_company.id)
+                    self.assertIsInstance(domain, Domain)
+                    domain.validate(relations)
+
+    def test_search_date_normalized_membership(self):
+        """Normalized date values need not use the ORM's OrderedSet implementation."""
+        today = fields.Date.today()
+        expected = self.Partner._search_relation_date("=", today)
+        for values in ([today], (today,), {today}):
+            with self.subTest(values=values):
+                domain = self.Partner._search_relation_date("in", values)
+                self.assertIsInstance(domain, Domain)
+                self.assertEqual(domain, expected)
+
     def test_search_type(self):
         """Test searching on relation type."""
         relation = self.company2person_relation
@@ -77,7 +115,7 @@ class TestPartnerSearch(TestPartnerRelationCommon):
         tomorrow = today + one_day
         day_after_tomorrow = tomorrow + one_day
         great_company = self.Partner.create(
-            {"name": "Great Company", "is_company": True, "ref": "GRTCOM"}
+            {"name": "Great Company", "vat": "BE0477472701", "ref": "GRTCOM"}
         )
         hard_working_person = self.Partner.create(
             {"name": "Hard Working Person", "is_company": False, "ref": "HRDWRK"}

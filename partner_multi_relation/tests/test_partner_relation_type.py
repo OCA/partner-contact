@@ -1,6 +1,6 @@
 # Copyright 2025 Therp BV <https://therp.nl>.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
-from psycopg2.errors import ForeignKeyViolation
+from psycopg2.errors import ForeignKeyViolation, RestrictViolation
 
 from odoo.exceptions import ValidationError
 from odoo.tools.misc import mute_logger
@@ -14,7 +14,7 @@ class TestPartnerRelationType(TestPartnerRelationCommon):
         """Unlink should fail if existing relations are not unlinked also."""
         relation_type = self.type_company2person
         relation = self.company2person_relation
-        with self.assertRaises(ForeignKeyViolation):
+        with self.assertRaises((ForeignKeyViolation, RestrictViolation)):
             relation_type.unlink()
         relation_type.write({"handle_invalid_onchange": "delete"})
         self.assertTrue(relation_type.unlink())
@@ -88,6 +88,53 @@ class TestPartnerRelationType(TestPartnerRelationCommon):
         )
         self.assertFalse(relation.left_partner_id.category_id)
 
+    def test_write_category_membership(self):
+        """Only partners missing the required category violate the restriction."""
+        relation_type = self.type_company2person
+        relation = self.company2person_relation
+        required_category = self.category_01_ngo
+        extra_category = self.category_02_volunteer
+        cases = (
+            ("no categories", self.PartnerCategory, False),
+            ("another category", extra_category, False),
+            ("required category", required_category, True),
+            ("required and another category", required_category | extra_category, True),
+        )
+        for side in ("left", "right"):
+            field_name = f"{side}_partner_category_id"
+            partner = relation[f"{side}_partner_id"]
+            for label, categories, is_valid in cases:
+                with self.subTest(side=side, categories=label):
+                    relation_type.write({field_name: False})
+                    partner.category_id = [(6, 0, categories.ids)]
+                    if is_valid:
+                        self.assertTrue(
+                            relation_type.write({field_name: required_category.id})
+                        )
+                    else:
+                        with self.assertRaises(ValidationError):
+                            relation_type.write({field_name: required_category.id})
+
+    def test_write_remove_partner_categories(self):
+        """Removing category restrictions must not reject existing relations."""
+        relation_type = self.type_company2person
+        relation_type.write(
+            {
+                "handle_invalid_onchange": "ignore",
+                "left_partner_category_id": self.category_01_ngo.id,
+                "right_partner_category_id": self.category_02_volunteer.id,
+            }
+        )
+        self.assertTrue(
+            relation_type.write(
+                {
+                    "handle_invalid_onchange": "restrict",
+                    "left_partner_category_id": False,
+                    "right_partner_category_id": False,
+                }
+            )
+        )
+
     def test_write_with_no_incompatible_relations(self):
         """Create relation type without conditions, relation, then add conditions."""
         type_party_volunteer = self.RelationType.create(
@@ -101,7 +148,7 @@ class TestPartnerRelationType(TestPartnerRelationCommon):
         partner_peoples_will = self.Partner.create(
             {
                 "name": "People's Will",
-                "is_company": True,
+                "vat": "BE0477472701",
                 "ref": "PPLWIL",
                 "category_id": [(4, category_party.id)],
             }

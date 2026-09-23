@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
-<title>README.rst</title>
+<title>Partner Relations</title>
 <style type="text/css">
 
 /*
@@ -374,7 +374,7 @@ ul.auto-toc {
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !! source digest: sha256:6f42113d7a7f576dedf760eff304c231cdac205eee9067a10fa383bda48bacaa
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
-<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/partner-contact/tree/19.0/partner_multi_relation"><img alt="OCA/partner-contact" src="https://img.shields.io/badge/github-OCA%2Fpartner--contact-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/partner-contact-19-0/partner-contact-19-0-partner_multi_relation"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/partner-contact&amp;target_branch=19.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
+<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/partner-contact/tree/20.0/partner_multi_relation"><img alt="OCA/partner-contact" src="https://img.shields.io/badge/github-OCA%2Fpartner--contact-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/partner-contact-20-0/partner-contact-20-0-partner_multi_relation"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/partner-contact&amp;target_branch=20.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
 <p>This module aims to provide generic means to model relations between
 partners.</p>
 <p>Examples would be ‘is sibling of’ or ‘is friend of’, but also ‘has
@@ -394,11 +394,19 @@ knowledge about your partners directly in your partner list.</p>
 <li><a class="reference internal" href="#searching-relations-from-partner-view" id="toc-entry-9">Searching Relations From Partner View</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#bug-tracker" id="toc-entry-10">Bug Tracker</a></li>
-<li><a class="reference internal" href="#credits" id="toc-entry-11">Credits</a><ul>
-<li><a class="reference internal" href="#authors" id="toc-entry-12">Authors</a></li>
-<li><a class="reference internal" href="#contributors" id="toc-entry-13">Contributors</a></li>
-<li><a class="reference internal" href="#maintainers" id="toc-entry-14">Maintainers</a></li>
+<li><a class="reference internal" href="#changelog" id="toc-entry-10">Changelog</a><ul>
+<li><a class="reference internal" href="#unreleased" id="toc-entry-11">20.0.1.0.0 (unreleased)</a><ul>
+<li><a class="reference internal" href="#dynamic-selection-domains" id="toc-entry-12">Dynamic selection domains</a></li>
+<li><a class="reference internal" href="#validation-and-test-compatibility" id="toc-entry-13">Validation and test compatibility</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bug-tracker" id="toc-entry-14">Bug Tracker</a></li>
+<li><a class="reference internal" href="#credits" id="toc-entry-15">Credits</a><ul>
+<li><a class="reference internal" href="#authors" id="toc-entry-16">Authors</a></li>
+<li><a class="reference internal" href="#contributors" id="toc-entry-17">Contributors</a></li>
+<li><a class="reference internal" href="#maintainers" id="toc-entry-18">Maintainers</a></li>
 </ul>
 </li>
 </ul>
@@ -493,25 +501,93 @@ of relations.</p>
 <p><img alt="image12" src="https://raw.githubusercontent.com/OCA/partner-contact/12.0/partner_multi_relation/static/description/partner_form_view_smart_button_2.png" /></p>
 </div>
 </div>
+<div class="section" id="changelog">
+<h2><a class="toc-backref" href="#toc-entry-10">Changelog</a></h2>
+<div class="section" id="unreleased">
+<h3><a class="toc-backref" href="#toc-entry-11">20.0.1.0.0 (unreleased)</a></h3>
+<div class="section" id="dynamic-selection-domains">
+<h4><a class="toc-backref" href="#toc-entry-12">Dynamic selection domains</a></h4>
+<ul class="simple">
+<li>Use computed <tt class="docutils literal">fields.Json</tt> values for the left partner, right
+partner, and relation type domains. Assign a domain list directly,
+without <tt class="docutils literal">json.dumps()</tt>. The form loads these fields invisibly and
+references them in its <tt class="docutils literal">domain</tt> attributes.</li>
+<li>This replaces the earlier use of <tt class="docutils literal">fields.Binary</tt> for domain lists.
+Odoo’s <a class="reference external" href="https://github.com/odoo/odoo/commit/3078021ca336f1e090891285f49e6ecf4d38a31a">commit
+3078021ca336f1e090891285f49e6ecf4d38a31a</a>
+(<tt class="docutils literal">[IMP] orm, *: fields.Binary value is bytes</tt>, committed 23 January
+2026) stopped accepting arbitrary Python values in Binary fields and
+migrated core domain fields to JSON. The change is documented under
+<a class="reference external" href="https://www.odoo.com/documentation/20.0/developer/reference/backend/orm/changelog.html#odoo-online-version-19-2">Odoo Online 19.2 in the ORM
+changelog</a>
+and applies to Odoo 20.0, not to the earlier 19.0 stable branch.</li>
+<li>Declare dependencies on the relation type’s partner-type and category
+restrictions, and on each selected partner’s company status and
+categories. Cached domains now update when these properties change,
+not only when a different type or partner is selected.</li>
+<li>Rely on computed domain fields for unsaved records as well as saved
+records. Remove their explicit defaults so the initial web onchange
+computes their values instead of protecting default values from
+recomputation. Onchange methods retain compatibility warnings, but no
+longer explicitly recompute domains or return the obsolete
+<tt class="docutils literal">{&quot;domain&quot;: <span class="pre">...}</span></tt> response. The web client obtains the domains from
+the computed field values and XML attributes. See the <a class="reference external" href="https://www.odoo.com/documentation/20.0/developer/reference/user_interface/view_architectures.html">view
+architecture
+documentation</a>.</li>
+<li>Add regression tests for changing and clearing selections, changing
+type restrictions or partner properties, and JSON domain values in
+the web onchange response.</li>
+<li>Build and combine domains with <tt class="docutils literal">Domain</tt>, <tt class="docutils literal">&amp;</tt>, and <tt class="docutils literal">|</tt>
+throughout the models, including search helpers, date-overlap
+validation, and invalid-relation handling. Do not rely on list
+concatenation or implicit domain truthiness. Convert domains to lists
+only for JSON domain fields and action responses. Handle normalized
+date-search values by their operator rather than depending on the
+ORM’s particular collection implementation.</li>
+</ul>
+</div>
+<div class="section" id="validation-and-test-compatibility">
+<h4><a class="toc-backref" href="#toc-entry-13">Validation and test compatibility</a></h4>
+<ul class="simple">
+<li>When changing relation type restrictions, select existing relations
+that <strong>violate</strong> the new requirements, rather than matching valid
+relations. Clarify the invalid-condition helper names and test
+category membership on both sides, including partners with additional
+categories.</li>
+<li>Give company test and demo partners VAT values so stock Odoo 20
+computes their company status correctly, and align domain assertions
+with JSON lists.</li>
+<li>Continue to use <tt class="docutils literal">res.partner.is_company</tt> for all company/person
+decisions, without assuming that a partner without VAT is a person.
+Add regression coverage for another module classifying a VAT-exempt
+organisation as a company, on either side of a relation. This allows
+modules such as <tt class="docutils literal">partner_noncommercial</tt> to provide that
+classification without becoming a dependency of
+<tt class="docutils literal">partner_multi_relation</tt>.</li>
+</ul>
+</div>
+</div>
+</div>
 <div class="section" id="bug-tracker">
-<h2><a class="toc-backref" href="#toc-entry-10">Bug Tracker</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-14">Bug Tracker</a></h2>
 <p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/partner-contact/issues">GitHub Issues</a>.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-<a class="reference external" href="https://github.com/OCA/partner-contact/issues/new?body=module:%20partner_multi_relation%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
+<a class="reference external" href="https://github.com/OCA/partner-contact/issues/new?body=module:%20partner_multi_relation%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
 <p>Do not contact contributors directly about support or help with technical issues.</p>
 </div>
 <div class="section" id="credits">
-<h2><a class="toc-backref" href="#toc-entry-11">Credits</a></h2>
+<h2><a class="toc-backref" href="#toc-entry-15">Credits</a></h2>
 <div class="section" id="authors">
-<h3><a class="toc-backref" href="#toc-entry-12">Authors</a></h3>
+<h3><a class="toc-backref" href="#toc-entry-16">Authors</a></h3>
 <ul class="simple">
 <li>Therp BV</li>
 <li>Camptocamp</li>
+<li>Open Eye Development</li>
 </ul>
 </div>
 <div class="section" id="contributors">
-<h3><a class="toc-backref" href="#toc-entry-13">Contributors</a></h3>
+<h3><a class="toc-backref" href="#toc-entry-17">Contributors</a></h3>
 <ul class="simple">
 <li>Holger Brunn &lt;<a class="reference external" href="mailto:hbrunn&#64;therp.nl">hbrunn&#64;therp.nl</a>&gt;</li>
 <li>Stefan Rijnhart &lt;<a class="reference external" href="mailto:stefan&#64;therp.nl">stefan&#64;therp.nl</a>&gt;</li>
@@ -530,7 +606,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 </ul>
 </div>
 <div class="section" id="maintainers">
-<h3><a class="toc-backref" href="#toc-entry-14">Maintainers</a></h3>
+<h3><a class="toc-backref" href="#toc-entry-18">Maintainers</a></h3>
 <p>This module is maintained by the OCA.</p>
 <a class="reference external image-reference" href="https://odoo-community.org">
 <img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" />
@@ -538,7 +614,7 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <p>OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.</p>
-<p>This module is part of the <a class="reference external" href="https://github.com/OCA/partner-contact/tree/19.0/partner_multi_relation">OCA/partner-contact</a> project on GitHub.</p>
+<p>This module is part of the <a class="reference external" href="https://github.com/OCA/partner-contact/tree/20.0/partner_multi_relation">OCA/partner-contact</a> project on GitHub.</p>
 <p>You are welcome to contribute. To learn how please visit <a class="reference external" href="https://odoo-community.org/page/Contribute">https://odoo-community.org/page/Contribute</a>.</p>
 </div>
 </div>
