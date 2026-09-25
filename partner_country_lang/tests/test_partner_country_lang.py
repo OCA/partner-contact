@@ -5,6 +5,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestPartnerCountryLang(BaseCommon):
+    _test_user_groups = ("base.group_system", "base.group_partner_manager")
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -19,6 +21,13 @@ class TestPartnerCountryLang(BaseCommon):
             {"name": "Mrs Odoo", "country_id": self.country_fr.id}
         )
         self.assertEqual(partner.lang, self.lang_fr.code)
+
+        country_no_lang = self.env.ref("base.es")
+        country_no_lang.lang = False
+        partner_no_lang = self.env["res.partner"].create(
+            {"name": "Mx Odoo", "country_id": country_no_lang.id}
+        )
+        self.assertNotEqual(partner_no_lang.lang, self.lang_fr.code)
 
     def test_partner_write(self):
         self.partner.write({"country_id": self.country_fr.id})
