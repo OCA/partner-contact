@@ -17,7 +17,7 @@
                     class="oe_stat_button"
                     type="object"
                     name="action_view_company_group_members"
-                    icon="fa-users"
+                    icon="icon"
                 >
                     <field name="company_group_member_ids" widget="statinfo" />
                 </button>
