@@ -87,14 +87,18 @@ class UserCase(TransactionCase, MailInstalled):
 
     def test_copy_multiple_names_company(self):
         partner = self.original_multinames.partner_id
-        partner.is_company = True
+        # Since Odoo 20.0, a partner is a company when it has a Tax ID
+        partner.vat = "BE0477472701"
+        self.assertTrue(partner.is_company)
         copy = partner.copy()
+        # The copy is a company too: its name is not split
         self.assertRecordValues(
             copy,
             [
                 {
-                    "firstname": "Firstname1 Firstname2",
-                    "lastname": "Lastname1 Lastname2 (copy)",
+                    "is_company": True,
+                    "firstname": False,
+                    "lastname": "Firstname1 Firstname2 Lastname1 Lastname2 (copy)",
                     "name": "Firstname1 Firstname2 Lastname1 Lastname2 (copy)",
                 }
             ],

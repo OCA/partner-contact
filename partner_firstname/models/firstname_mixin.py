@@ -1,8 +1,7 @@
 # Copyright 2025 Sylvain LE GAL (GRAP)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 from odoo import api, fields, models
-
-from .. import exceptions
+from odoo.exceptions import ValidationError
 
 
 class FirstNameMixin(models.AbstractModel):
@@ -22,7 +21,7 @@ class FirstNameMixin(models.AbstractModel):
         required_fields = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("partner_firstname.required_fields")
+            .get_str("partner_firstname.required_fields")
         )
         for item in self:
             item.firstname_required = not item.lastname or required_fields in [
@@ -50,10 +49,13 @@ class FirstNameMixin(models.AbstractModel):
         ) and "name" not in fields_list:
             fields_list.append("name")
         result = super().default_get(fields_list)
+        if self.env.context.get("partner_firstname_guessing_is_company"):
+            # Defaults of the record built by ``_get_is_company_from_vals``
+            return result
 
         inverted = self._get_inverse_name(
             self._get_whitespace_cleaned_name(result.get("name", "")),
-            result.get("is_company", False),
+            self._get_is_company_from_vals(result),
         )
 
         for field in list(inverted.keys()):
@@ -61,6 +63,11 @@ class FirstNameMixin(models.AbstractModel):
                 result[field] = inverted.get(field)
 
         return result
+
+    @api.model
+    def _get_is_company_from_vals(self, vals):
+        """Return whether the record built from ``vals`` is a company."""
+        return bool(vals.get("is_company"))
 
     @api.model
     def _get_names_order(self):
@@ -73,7 +80,7 @@ class FirstNameMixin(models.AbstractModel):
         return (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("partner_names_order", default_order)
+            .get_str("partner_names_order", default_order)
         )
 
     @api.model
@@ -172,10 +179,16 @@ class FirstNameMixin(models.AbstractModel):
         if self.env.context.get("install_mode"):
             return  # pragma: no cover
         for record in self:
-            if any(
-                [
-                    record.firstname_required and not record.firstname,
-                    record.lastname_required and not record.lastname,
-                ]
-            ):
-                raise exceptions.EmptyNamesError(record, self.env)
+            missing_firstname = record.firstname_required and not record.firstname
+            missing_lastname = record.lastname_required and not record.lastname
+            if missing_firstname and missing_lastname:
+                detail = self.env._("No name is set.")
+            elif missing_firstname:
+                detail = self.env._("First name is required.")
+            elif missing_lastname:
+                detail = self.env._("Last name is required.")
+            else:
+                continue
+            header = self.env._("Error(s) with partner %d's name.", record.id)
+            message = f"{header}\n{detail}"
+            raise ValidationError(message)
