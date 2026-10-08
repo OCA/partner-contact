@@ -8,7 +8,8 @@ from .base import MailInstalled
 
 class CompanyCase(TransactionCase):
     model = "res.partner"
-    context = {"default_is_company": True}
+    # Since Odoo 20.0, a partner is a company when it has a Tax ID
+    context = {"default_vat": "BE0477472701"}
 
     def test_computing_after_unlink(self):
         """Test what happens if recomputed after unlinking.
@@ -25,7 +26,7 @@ class CompanyCase(TransactionCase):
 
 
 class PersonCase(CompanyCase):
-    context = {"default_is_company": False}
+    context = {}
 
 
 class UserCase(CompanyCase, MailInstalled):

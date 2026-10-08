@@ -18,7 +18,8 @@ class CompanyCase(TransactionCase):
     """Test ``res.partner`` when it is a company."""
 
     model = "res.partner"
-    context = {"default_is_company": True}
+    # Since Odoo 20.0, a partner is a company when it has a Tax ID
+    context = {"default_vat": "BE0477472701"}
     exception = IntegrityError
 
     def tearDown(self):
@@ -42,7 +43,7 @@ class CompanyCase(TransactionCase):
 class PersonCase(CompanyCase):
     """Test ``res.partner`` when it is a person."""
 
-    context = {"default_is_company": False, "default_type": "contact"}
+    context = {"default_type": "contact"}
     exception = ex.EmptyNamesError
 
 
