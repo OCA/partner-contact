@@ -2,7 +2,7 @@ To configure this module you need to:
 
 1.  Go to *Settings \> Users & Companies \> Users*.
 2.  Choose a user.
-3.  From field *Deduplicate Contacts* under *Other* in *Access Rights*
+3.  From field *Deduplicate Contacts* under *Master Data* in *Access Rights*
     tab choose desired permission level:
     - *Manually* allows to run a manual deduplication process.
 
