@@ -1,7 +1,7 @@
 To use this module, you need to:
 
 - Go to any partner's form.
-- You will find the new fields in *Sales & Purchases \> Capital*.
+- You will find the new fields in *Sales & Purchase \> Capital*.
 
 To manage turnover ranges, you need to:
 
