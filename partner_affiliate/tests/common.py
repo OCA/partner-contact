@@ -56,7 +56,7 @@ class PartnerAffiliateCommon(TransactionCase):
         cls.parent = cls.partner_model.create(
             {
                 "name": "Parent Company",
-                "is_company": True,
+                "vat": "BE0477472701",
                 "company_id": cls.env.company.id,
                 **cls.parent_address,
             }

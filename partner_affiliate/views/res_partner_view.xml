@@ -6,13 +6,15 @@
         <field name="inherit_id" ref="base.view_partner_form" />
         <field name="arch" type="xml">
             <!--
-                Always show parent_id.
+                Relax parent_id domain so nested affiliate hierarchies are allowed.
 
-                In core, parent_id is invisible for companies.
-                Here we want it shown, in order to support nested companies structures.
+                In core, parent_id has domain="[('parent_id', '=', False)]".
             -->
             <field name="parent_id" position="attributes">
-                <attribute name="invisible">0</attribute>
+                <attribute name="domain">[]</attribute>
+            </field>
+            <field name="parent_id" position="after">
+                <field name="is_affiliate" invisible="1" />
             </field>
             <!-- Add the affiliates page -->
             <page name="contact_addresses" position="after">
@@ -23,8 +25,8 @@
                         context="{
                             'form_view_ref': 'partner_affiliate.view_partner_form_without_type',
                             'default_parent_id': id,
-                            'default_is_company': True,
-                            'default_type':'other',
+                            'default_is_affiliate': True,
+                            'default_type': 'other',
                         }"
                     >
                         <kanban
@@ -84,15 +86,6 @@
                 <field name="type" invisible="1" />
             </xpath>
             <!--
-                Hide the company_type field.
-
-                This view is used by the Affiliate kanban in the partner form.
-                As Affiliates are companies, we don't want to show the company_type field.
-            -->
-            <field name="company_type" position="attributes">
-                <attribute name="invisible">1</attribute>
-            </field>
-            <!--
                 Hide the parent_id field.
 
                 This view is used by the Affiliate kanban in the partner form.
@@ -100,7 +93,10 @@
                 the parent must not be editable here.
             -->
             <field name="parent_id" position="attributes">
-                <attribute name="invisible">0</attribute>
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="parent_id" position="after">
+                <field name="is_affiliate" invisible="1" />
             </field>
         </field>
     </record>

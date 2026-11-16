@@ -2,11 +2,13 @@
 # Copyright 2018 brain-tec AG - Raul Martin
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class ResPartner(models.Model):
     _inherit = "res.partner"
+
+    is_affiliate = fields.Boolean(string="Is an Affiliate", default=False)
 
     # Modify core's field
     child_ids = fields.One2many(
@@ -22,6 +24,27 @@ class ResPartner(models.Model):
         domain=[("active", "=", True), ("is_company", "=", True)],
         context={"active_test": False},
     )
+
+    @api.model
+    def default_get(self, fields_list):
+        res = super().default_get(fields_list)
+        if res.get("is_affiliate") and "is_company" in fields_list:
+            res["is_company"] = True
+        return res
+
+    @api.depends("is_affiliate")
+    def _compute_commercial_partner(self):
+        res = super()._compute_commercial_partner()
+        for partner in self.filtered("is_affiliate"):
+            partner.commercial_partner_id = partner
+        return res
+
+    @api.depends("is_affiliate")
+    def _compute_is_company(self):
+        res = super()._compute_is_company()
+        for partner in self.filtered("is_affiliate"):
+            partner.is_company = True
+        return res
 
     def _fields_sync(self, values):
         # OVERRIDE: an affiliate is a company with its own address. Core treats

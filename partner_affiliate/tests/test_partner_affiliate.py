@@ -33,7 +33,7 @@ class TestPartnerAffiliate(PartnerAffiliateCommon):
     def test_01_affiliate_address_survives_new_parent_save(self):
         """Test an affiliate keeps its own address when both companies are new."""
         with Form(self.partner_model) as parent_form:
-            parent_form.company_type = "company"
+            parent_form.vat = "BE0477472702"
             parent_form.name = "New Parent Company"
             self._fill_address(parent_form, self.parent_address)
             self._add_affiliate(parent_form)
@@ -88,8 +88,9 @@ class TestPartnerAffiliate(PartnerAffiliateCommon):
         The affiliate is created from the main partner form, where the address
         type is not shown and stays "contact".
         """
-        with Form(self.partner_model) as affiliate_form:
-            affiliate_form.company_type = "company"
+        with Form(
+            self.partner_model.with_context(default_is_affiliate=True)
+        ) as affiliate_form:
             affiliate_form.name = "Affiliate Company"
             affiliate_form.parent_id = self.parent
             self.assertEqual(affiliate_form.street, self.parent_address["street"])
@@ -106,7 +107,7 @@ class TestPartnerAffiliate(PartnerAffiliateCommon):
         affiliate = self.partner_model.create(
             {
                 "name": "Affiliate Company",
-                "is_company": True,
+                "is_affiliate": True,
                 "parent_id": self.parent.id,
                 **self.affiliate_address,
             }
@@ -128,16 +129,17 @@ class TestPartnerAffiliate(PartnerAffiliateCommon):
         )
 
     def test_06_person_contact_still_shares_company_address(self):
-        """Test a person contact still takes its company address on save."""
+        """Test a person contact still shares and syncs its company address."""
         contact = self.partner_model.create(
             {
                 "name": "Company Contact",
                 "parent_id": self.parent.id,
-                **self.affiliate_address,
             }
         )
 
-        self.assertRecordValues(contact, [self.parent_address])
+        self.assertRecordValues(contact, [{**self.parent_address, "type": "contact"}])
+        contact.write({"street": "Updated Contact Street"})
+        self.assertEqual(self.parent.street, "Updated Contact Street")
 
     def test_07_imported_affiliate_keeps_its_address(self):
         """Test an affiliate imported with its own address keeps it.
@@ -149,7 +151,7 @@ class TestPartnerAffiliate(PartnerAffiliateCommon):
         result = self.partner_model.load(
             [
                 "name",
-                "is_company",
+                "is_affiliate",
                 "parent_id/.id",
                 "street",
                 "street2",
@@ -179,3 +181,31 @@ class TestPartnerAffiliate(PartnerAffiliateCommon):
             [{**address, "type": "contact", "parent_id": self.parent.id}],
         )
         self.assertRecordValues(self.parent, [self.parent_address])
+
+    def test_08_affiliate_hierarchy_and_commercial_entity(self):
+        """Test affiliates are companies, their own commercial entity, and nestable."""
+        affiliate = self.partner_model.create(
+            {
+                "name": "Affiliate SubCorp",
+                "parent_id": self.parent.id,
+                "is_affiliate": True,
+            }
+        )
+        self.assertTrue(affiliate.is_company)
+        self.assertEqual(affiliate.commercial_partner_id, affiliate)
+        self.assertIn(affiliate, self.parent.affiliate_ids)
+        self.assertNotIn(affiliate, self.parent.child_ids)
+
+        action = affiliate.open_commercial_entity()
+        self.assertEqual(action["res_id"], affiliate.id)
+
+        sub_affiliate = self.partner_model.create(
+            {
+                "name": "Nested Sub-Affiliate",
+                "parent_id": affiliate.id,
+                "is_affiliate": True,
+            }
+        )
+        self.assertTrue(sub_affiliate.is_company)
+        self.assertEqual(sub_affiliate.commercial_partner_id, sub_affiliate)
+        self.assertIn(sub_affiliate, affiliate.affiliate_ids)
