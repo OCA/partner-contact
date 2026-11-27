@@ -1,8 +1,9 @@
 To use this module, you need to:
 
-- Edit any partner's form.
-- Make sure the partner is not a company.
-- Enter firstname, lastnames, secondlast name.
+- Create a contact, enter its full name and save it.
+- Make sure the contact is not identified as a company.
+- Enter or review the first name and both last names in their respective fields.
+- Save your changes.
 
 If you directly enter the full name instead of entering the other fields
 separately (maybe from other form), this module will try to guess the
