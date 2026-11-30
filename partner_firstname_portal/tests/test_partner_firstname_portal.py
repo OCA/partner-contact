@@ -108,3 +108,46 @@ class TestPartnerFirstnamePortal(HttpCase):
         self.base_data["name"] = "My New Company Name"
         self._post_account_details(**self.base_data)
         self.assertEqual(self.user_portal.partner_id.name, "My New Company Name")
+
+    def test_edition_company_with_new_name_firstname_required(self):
+        self._set_required_field("firstname")
+        self.user_portal.partner_id.is_company = True
+        self.base_data["name"] = "My New Company Name"
+        self._post_account_details(**self.base_data)
+        self.assertEqual(self.user_portal.partner_id.name, "My New Company Name")
+
+    def _post_new_address(self, firstname, lastname):
+        data = dict(self.base_data, name="", address_type="delivery")
+        data.pop("partner_id")
+        return self._post_account_details(
+            **data, firstname=firstname, lastname=lastname
+        )
+
+    def test_new_address_individual(self):
+        self._post_new_address("New", "ADDRESS")
+        address = self.env["res.partner"].search(
+            [("parent_id", "=", self.partner_portal.id), ("lastname", "=", "ADDRESS")]
+        )
+        self.assertEqual(address.name, "New ADDRESS")
+
+    def test_new_address_individual_translated(self):
+        # The standard error messages are translated: they can't be matched
+        # by their English text.
+        self.env["res.lang"]._activate_lang("es_ES")
+        self.env["ir.module.module"]._load_module_terms(["portal"], ["es_ES"])
+        self.partner_portal.lang = "es_ES"
+        response = self._post_new_address("Nueva", "DIRECCION")
+        self.assertEqual(response.status_code, 200)
+        address = self.env["res.partner"].search(
+            [
+                ("parent_id", "=", self.partner_portal.id),
+                ("lastname", "=", "DIRECCION"),
+            ]
+        )
+        self.assertEqual(address.name, "Nueva DIRECCION")
+
+    def test_new_address_individual_without_names(self):
+        self._set_required_field("no")
+        count = self.env["res.partner"].search_count([])
+        self._post_new_address("", "")
+        self.assertEqual(self.env["res.partner"].search_count([]), count)

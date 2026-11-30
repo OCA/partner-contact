@@ -46,32 +46,48 @@ class PartnerFirstnameCustomerPortal(CustomerPortal):
     def _validate_address_values(
         self, address_values, partner_sudo, address_type, *args, **kwargs
     ):
-        invalid_fields, missing_fields, error_messages = (
-            super()._validate_address_values(
+        if partner_sudo.is_company:
+            # A company only has a name: firstname / lastname don't apply.
+            return super()._validate_address_values(
                 address_values, partner_sudo, address_type, *args, **kwargs
             )
-        )
+        firstname = address_values.get("firstname")
+        lastname = address_values.get("lastname")
+        # The name input is hidden for individuals (e.g. a new address): give
+        # the standard validation the name built from firstname / lastname, so
+        # that it is not reported as missing.
+        fill_name = not address_values.get("name") and (firstname or lastname)
+        if fill_name:
+            original_name = address_values.get("name", None)
+            address_values["name"] = " ".join(filter(None, (firstname, lastname)))
+        try:
+            invalid_fields, missing_fields, error_messages = (
+                super()._validate_address_values(
+                    address_values, partner_sudo, address_type, *args, **kwargs
+                )
+            )
+        finally:
+            if fill_name:
+                if original_name is None:
+                    address_values.pop("name", None)
+                else:
+                    address_values["name"] = original_name
+        if "name" in missing_fields:
+            # Neither name nor firstname / lastname: highlight the visible inputs
+            missing_fields.discard("name")
+            missing_fields.update({"firstname", "lastname"})
         required_fields = get_config_required()
-        if "name" in missing_fields and not partner_sudo.is_company:
-            missing_fields.remove("name")
-            if not missing_fields:
-                error_messages.remove("Some required fields are empty.")
-        if "firstname" in required_fields and not address_values.get("firstname"):
+        if required_fields in ("firstname", "firstname_lastname") and not firstname:
             missing_fields.add("firstname")
             error_messages.append(self.env._("Firstname is missing."))
-        if "lastname" in required_fields and not address_values.get("lastname"):
+        if required_fields in ("lastname", "firstname_lastname") and not lastname:
             missing_fields.add("lastname")
             error_messages.append(self.env._("Lastname is missing."))
-        if (
-            "no" == required_fields
-            and not address_values.get("firstname")
-            and not address_values.get("lastname")
-        ):
+        if required_fields == "no" and not firstname and not lastname:
             error_messages.append(
                 self.env._("Please enter your firstname or your lastname.")
             )
-            missing_fields.add("firstname")
-            missing_fields.add("lastname")
+            missing_fields.update({"firstname", "lastname"})
         return invalid_fields, missing_fields, error_messages
 
     def _handle_extra_form_data(self, extra_form_data, address_values):
