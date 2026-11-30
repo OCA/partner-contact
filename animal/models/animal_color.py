@@ -8,7 +8,7 @@ class AnimalColor(models.Model):
     _description = "Animal Colors"
 
     name = fields.Char(translate=True)
-    breed_id = fields.Many2one("animal.breed", string="Breed", required=True)
+    breed_id = fields.Many2one("animal.breed", required=True)
     species_id = fields.Many2one(
-        "animal.species", string="Species", related="breed_id.species_id", readonly=True
+        "animal.species", related="breed_id.species_id", readonly=True
     )

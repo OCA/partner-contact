@@ -9,4 +9,4 @@ class AnimalBreed(models.Model):
     _order = "name"
 
     name = fields.Char(translate=True)
-    species_id = fields.Many2one("animal.species", string="Species", required=True)
+    species_id = fields.Many2one("animal.species", required=True)

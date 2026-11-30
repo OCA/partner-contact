@@ -11,9 +11,9 @@ class Animal(models.Model):
 
     name = fields.Char()
     ref = fields.Char(string="Reference")
-    species_id = fields.Many2one("animal.species", string="Species", required=True)
-    breed_id = fields.Many2one("animal.breed", string="Breed", required=True)
-    color_id = fields.Many2one("animal.color", string="Color")
+    species_id = fields.Many2one("animal.species", required=True)
+    breed_id = fields.Many2one("animal.breed", required=True)
+    color_id = fields.Many2one("animal.color")
     size = fields.Char()
     weight = fields.Float(string="Weight (in kg)")
     birth_date = fields.Date()
