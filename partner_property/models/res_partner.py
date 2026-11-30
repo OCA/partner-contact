@@ -1,6 +1,7 @@
 # Copyright 2024 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 from odoo import api, fields, models
+from odoo.models import check_property_field_value_name
 from odoo.tools.sql import SQL
 
 
@@ -43,3 +44,19 @@ class ResPartner(models.Model):
                 env_company=self.env.company.id,
             )
         return super()._field_to_sql(alias, fname, query, flush)
+
+    def get_property_definition(self, full_name):
+        # OVERRIDE to allow to group by a property: the definitions are not in a
+        # res.company column but in a system parameter
+        field_name, property_name = full_name.split(".")
+        field = self._fields.get(field_name)
+        if (
+            not field
+            or field.type != "properties"
+            or field.definition_record != "properties_company_id"
+        ):
+            return super().get_property_definition(full_name)
+        self.browse().check_access("read")
+        check_property_field_value_name(property_name)
+        definitions = self.env.company[field.definition_record_field]
+        return next((d for d in definitions if d["name"] == property_name), {})
