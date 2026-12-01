@@ -20,6 +20,40 @@
             </notebook>
         </field>
     </record>
+    <record id="view_partner_tree" model="ir.ui.view">
+        <field name="name">res.partner.list</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree" />
+        <field name="arch" type="xml">
+            <list position="inside">
+                <field name="properties_type_company" />
+                <field name="properties_type_person" />
+            </list>
+        </field>
+    </record>
+    <record id="view_res_partner_filter" model="ir.ui.view">
+        <field name="name">res.partner.select</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter" />
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="properties_type_company" string="Company Properties" />
+                <field name="properties_type_person" string="Individual Properties" />
+            </field>
+            <group name="group_by" position="inside">
+                <filter
+                    name="group_by_properties_type_company"
+                    string="Company Properties"
+                    context="{'group_by': 'properties_type_company'}"
+                />
+                <filter
+                    name="group_by_properties_type_person"
+                    string="Individual Properties"
+                    context="{'group_by': 'properties_type_person'}"
+                />
+            </group>
+        </field>
+    </record>
     <record id="res_partner_kanban_view" model="ir.ui.view">
         <field name="name">res.partner.kanban</field>
         <field name="model">res.partner</field>
