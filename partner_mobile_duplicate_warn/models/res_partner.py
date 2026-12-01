@@ -2,7 +2,7 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class ResPartner(models.Model):
@@ -48,7 +48,7 @@ class ResPartner(models.Model):
         # in the "base" module and we'll remove that code!
         self.ensure_one()
         action = {
-            "name": _("Partners"),
+            "name": self.env._("Partners"),
             "type": "ir.actions.act_window",
             "view_mode": "form",
             "views": [(False, "form")],
