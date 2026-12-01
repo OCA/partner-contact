@@ -1,7 +1,7 @@
 # Copyright 2025 Therp BV <https://therp.nl>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class ResPartner(models.Model):
@@ -156,11 +156,11 @@ class ResPartner(models.Model):
         if not unarchivable_partners:
             return
         self.message_post(
-            body=_(
+            body=self.env._(
                 "Skipped archiving the following contacts "
-                "because they are linked to active users: %s"
+                "because they are linked to active users: %s",
+                ", ".join(unarchivable_partners.mapped("name")),
             )
-            % ", ".join(unarchivable_partners.mapped("name"))
         )
 
     @api.model
@@ -200,7 +200,7 @@ class ResPartner(models.Model):
         self._notify_skipped_partners(unarchivable)
         return {
             "type": "ir.actions.act_window",
-            "name": _("Archive Contacts"),
+            "name": self.env._("Archive Contacts"),
             "res_model": "res.partner.archive.propagate.wizard",
             "view_mode": "form",
             "target": "new",

@@ -1,7 +1,7 @@
 # Copyright 2025 Therp BV <https://therp.nl>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from odoo import _, fields, models
+from odoo import fields, models
 
 
 class ArchivePropagateWizard(models.TransientModel):
@@ -40,9 +40,11 @@ class ArchivePropagateWizard(models.TransientModel):
                 "type": "ir.actions.client",
                 "tag": "display_notification",
                 "params": {
-                    "title": _("Some contacts were skipped"),
-                    "message": _("Skipped contacts linked to active users: %s")
-                    % ", ".join(unarchivable.mapped("name")),
+                    "title": self.env._("Some contacts were skipped"),
+                    "message": self.env._(
+                        "Skipped contacts linked to active users: %s",
+                        ", ".join(unarchivable.mapped("name")),
+                    ),
                     "type": "warning",
                     "sticky": False,
                 },
