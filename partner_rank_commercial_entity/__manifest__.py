@@ -4,7 +4,7 @@
 {
     "name": "Partner Rank Commercial Entity",
     "summary": "Define customer and supplier ranks at the commercial entity level.",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Partner Management",
     "website": "https://github.com/OCA/partner-contact",
     "author": "Camptocamp, Odoo Community Association (OCA)",

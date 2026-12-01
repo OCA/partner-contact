@@ -14,10 +14,7 @@ class Contact(models.Model):
     def _increase_rank(self, field, n=1):
         # OVERRIDE: to update ranks only on commercial entity level
         if field in ("customer_rank", "supplier_rank"):
-            res = super(Contact, self.commercial_partner_id)._increase_rank(field, n=n)
-            # The ``res.partner::_increase_rank`` method updates the rank
-            # executing a direct sql update query, so bypass ORM mechanisms.
-            # Therefore, we need to manually sync the updated rank to children.
-            self.sudo()._commercial_sync_to_children(["customer_rank", "supplier_rank"])
-            return res
+            # The rank is written through the ORM, so it is synced to the
+            # children as any other commercial field.
+            return super(Contact, self.commercial_partner_id)._increase_rank(field, n=n)
         return super()._increase_rank(field, n=n)

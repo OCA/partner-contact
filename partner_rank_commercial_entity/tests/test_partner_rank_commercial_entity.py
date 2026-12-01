@@ -47,7 +47,11 @@ class TestPartnerRankCommercialEntity(common.TransactionCase):
                 ],
             }
         )
-        return move.action_post()
+        move.action_post()
+        # Ranks of already ranked partners are increased on postcommit
+        with self.enter_registry_test_mode():
+            self.env.cr.postcommit.run()
+        self.env.invalidate_all()
 
     def _check_children_ranks(self, parent_id, field):
         child_ids = self.Partner.search([("parent_id", "=", parent_id.id)])
