@@ -22,3 +22,26 @@ class ResPartner(models.Model):
         domain=[("active", "=", True), ("is_company", "=", True)],
         context={"active_test": False},
     )
+
+    def _fields_sync(self, values):
+        # OVERRIDE: an affiliate is a company with its own address. Core treats
+        # any partner of type "contact" with a parent as sharing the parent's
+        # address: it copies the parent's address on save and pushes the
+        # affiliate's address edits up to the parent. Only keep the sync down
+        # to the affiliate's own contacts. Commercial fields are not concerned:
+        # a company is its own commercial entity.
+        if self.is_company and self.parent_id:
+            return self._children_sync(values)
+        return super()._fields_sync(values)
+
+    def _load_records_create(self, vals_list):
+        # OVERRIDE: an import does not go through _fields_sync. Core copies the
+        # parent's address on every new partner of type "contact" that has a
+        # parent, affiliates included. Put back the address read from the file
+        # on the affiliates; the address fields missing from the file keep the
+        # parent's values.
+        partners = super()._load_records_create(vals_list)
+        for partner, vals in zip(partners, vals_list, strict=True):
+            if partner.is_company and partner.parent_id:
+                partner._update_address(vals)
+        return partners
