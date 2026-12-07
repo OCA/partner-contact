@@ -1,7 +1,8 @@
 [project]
 name = "odoo-addons-oca-partner-contact"
-version = "20.0.20261207.0"
+version = "20.0.20261207.1"
 dependencies = [
+    "odoo-addon-base_location==20.0.*",
     "odoo-addon-partner_capital==20.0.*",
     "odoo-addon-partner_category_security==20.0.*",
     "odoo-addon-partner_contact_access_link==20.0.*",
