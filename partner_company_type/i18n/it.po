@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-11-21 01:49+0000\n"
-"PO-Revision-Date: 2023-12-27 09:37+0000\n"
+"PO-Revision-Date: 2026-12-07 14:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: Italian (https://www.transifex.com/oca/teams/23907/it/)\n"
 "Language: it\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.17\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_company_type
 #: model:res.partner.company.type,shortcut:partner_company_type.res_partner_company_type_sa
@@ -80,7 +80,7 @@ msgstr "Ultimo aggiornamento il"
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner__partner_company_type_id
 #: model:ir.model.fields,field_description:partner_company_type.field_res_users__partner_company_type_id
 msgid "Legal Form"
-msgstr "Modulo legale"
+msgstr "Forma giuridica"
 
 #. module: partner_company_type
 #: model:ir.model,name:partner_company_type.model_res_partner_company_type
