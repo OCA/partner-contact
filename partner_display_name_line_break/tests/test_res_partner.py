@@ -55,11 +55,19 @@ class TestBasePartnerTwoLine(TransactionCase):
         # Partner without a name.
         self.assertEqual(
             self.child_partner_no_name.display_name,
-            "Test Company Name, Invoice Address",
+            "Test Company Name, Invoice",
         )
         self.assertEqual(
             self.child_partner_no_name.with_context(
                 _keep_partner_address_type=True
             ).display_name,
-            "Test Company Name\nInvoice Address",
+            "Test Company Name\nInvoice",
+        )
+
+    def test_normal_display_name_unchanged(self):
+        self.assertEqual(
+            self.child_partner_name.with_context(
+                _two_lines_partner_address=False
+            ).display_name,
+            "Test Company Name, Test Partner Name",
         )

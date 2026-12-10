@@ -20,7 +20,7 @@ class ResPartner(models.Model):
     @api.depends_context(
         "show_address",
         "partner_show_db_id",
-        "address_inline",
+        "formatted_display_name",
         "show_email",
         "show_vat",
         "lang",
