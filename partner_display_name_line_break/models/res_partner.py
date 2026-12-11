@@ -48,6 +48,7 @@ class ResPartner(models.Model):
                 name = partner.name or ""
                 if not name and partner.type in displayed_types:
                     name = type_description[partner.type]
-                if name in partner.display_name:
+                # an empty name would turn the pattern into ",\s" and split every comma
+                if name and name in partner.display_name:
                     pattern = r",\s(?=" + re.escape(name) + ")"
                     partner.display_name = re.sub(pattern, "\n", partner.display_name)

@@ -64,6 +64,20 @@ class TestBasePartnerTwoLine(TransactionCase):
             "Test Company Name\nInvoice",
         )
 
+    def test_keep_type_unnamed_contact_keeps_company_name(self):
+        partner_model = self.env["res.partner"].with_context(
+            _two_lines_partner_address=True, _keep_partner_address_type=True
+        )
+        company = partner_model.create(
+            {"name": "Test Company, LTD", "company_type": "company"}
+        )
+        contact = partner_model.create(
+            {"name": "", "type": "contact", "parent_id": company.id}
+        )
+        self.env.flush_all()
+        # the contact type has no label, so the company name must not be split
+        self.assertEqual(contact.display_name, "Test Company, LTD,")
+
     def test_normal_display_name_unchanged(self):
         self.assertEqual(
             self.child_partner_name.with_context(
