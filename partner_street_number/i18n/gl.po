@@ -1,0 +1,210 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* partner_street_number
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.view_country_form
+msgid "(?P<street_name>...)"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_street_number_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model,name:partner_street_number.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model,name:partner_street_number.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model,name:partner_street_number.model_res_country
+msgid "Country"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__direction
+msgid "Direction"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_form
+msgid "Door..."
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.view_country_form
+msgid "Fill in a full street above to test your regex and format expression."
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_res_country__partner_street_number_format
+msgid "Format expression"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.template_test_result
+msgid "Formatted street name:"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_res_country__partner_street_number_test_value
+msgid "Full street (for testing)"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_form
+msgid "House..."
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_res_country__partner_street_number_regex
+msgid "Parse regex"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.template_test_result
+msgid "Parsed split fields:"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_res_country__partner_street_number_test_result
+msgid "Partner Street Number Test Result"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,help:partner_street_number.field_res_country__partner_street_number_regex
+msgid ""
+"Regular expression to parse street_* fields from the street field. Should "
+"contain at least a (?P<street_name>...) group."
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_street_number_wizard_form
+msgid "Select which field(s) to update:"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields.selection,name:partner_street_number.selection__partner_street_number_wizard__direction___inverse_street_data
+msgid "Set street from component fields"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields.selection,name:partner_street_number.selection__partner_street_number_wizard__direction___compute_street_data
+msgid "Set street_name, street_number, street_number2 from street"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.view_country_form
+msgid "Street names"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_form
+msgid "Street..."
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,help:partner_street_number.field_res_country__partner_street_number_format
+msgid ""
+"Template expression to fill the street field from street_* fields. Should "
+"contain at least {{object.street_name}}."
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.res_config_settings_view_form
+msgid "This allows you to manually edit the parts of a street name"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.actions.act_window,name:partner_street_number.wizard_model_action
+msgid "Update partner street fields"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_street_number_wizard_form
+msgid "Update partners"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model,name:partner_street_number.model_partner_street_number_wizard
+msgid "Update street components/street"
+msgstr ""
+
+#. module: partner_street_number
+#: model:ir.model.fields,field_description:partner_street_number.field_res_config_settings__group_partner_street_number
+#: model:res.groups,name:partner_street_number.group_edit_split_street_name
+msgid "Use split fields for street name in partner form"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.template_test_result
+msgid "street_name"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.template_test_result
+msgid "street_number"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.template_test_result
+msgid "street_number2"
+msgstr ""
+
+#. module: partner_street_number
+#: model_terms:ir.ui.view,arch_db:partner_street_number.view_country_form
+msgid "{{object.street_name}}"
+msgstr ""
