@@ -9,157 +9,186 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-03-10 03:39+0000\n"
-"PO-Revision-Date: 2017-03-10 03:39+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 16:06+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_firstname
 #. odoo-python
 #: code:addons/partner_firstname/models/res_users.py:0
+#, fuzzy
 msgid "%(login)s (copy)"
-msgstr ""
+msgstr "%(login)s (copiar)"
 
 #. module: partner_firstname
 #. odoo-python
 #: code:addons/partner_firstname/models/res_users.py:0
+#, fuzzy
 msgid "%(name)s (copy)"
-msgstr ""
+msgstr "%(name)s (copiar)"
 
 #. module: partner_firstname
 #. odoo-python
 #: code:addons/partner_firstname/models/res_partner.py:0
+#, fuzzy
 msgid "%s (copy)"
-msgstr ""
+msgstr "%s (copia)"
 
 #. module: partner_firstname
 #. odoo-python
 #: code:addons/partner_firstname/models/res_partner.py:0
+#, fuzzy
 msgid "(copy)"
-msgstr ""
+msgstr "(copia)"
 
 #. module: partner_firstname
 #: model:ir.model,name:partner_firstname.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: partner_firstname
 #: model:ir.model,name:partner_firstname.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: partner_firstname
 #: model:ir.model.constraint,message:partner_firstname.constraint_res_partner_check_name
+#, fuzzy
 msgid "Contacts require a name."
-msgstr ""
+msgstr "Os contactos requiren un nome."
 
 #. module: partner_firstname
 #: model:ir.model.fields,help:partner_firstname.field_res_config_settings__partner_names_required_fields
+#, fuzzy
 msgid "Define which fields are required or not"
-msgstr ""
+msgstr "Definir que campos son obrigatorios ou non"
 
 #. module: partner_firstname
 #. odoo-python
 #: code:addons/partner_firstname/exceptions.py:0
+#, fuzzy
 msgid "Error(s) with partner %d's name."
-msgstr ""
+msgstr "Erro(s) co nome do contacto %d."
 
 #. module: partner_firstname
 #: model:ir.model.fields,field_description:partner_firstname.field_res_partner__firstname
 #: model:ir.model.fields,field_description:partner_firstname.field_res_users__firstname
+#, fuzzy
 msgid "First name"
-msgstr ""
+msgstr "Nome"
 
 #. module: partner_firstname
 #: model:ir.model.fields,field_description:partner_firstname.field_firstname_mixin__firstname_required
 #: model:ir.model.fields,field_description:partner_firstname.field_res_partner__firstname_required
 #: model:ir.model.fields,field_description:partner_firstname.field_res_users__firstname_required
+#, fuzzy
 msgid "Firstname Required"
-msgstr ""
+msgstr "Nome obrigatorio"
 
 #. module: partner_firstname
 #: model:ir.model.fields,field_description:partner_firstname.field_firstname_mixin__form_has_lastname_first
 #: model:ir.model.fields,field_description:partner_firstname.field_res_partner__form_has_lastname_first
 #: model:ir.model.fields,field_description:partner_firstname.field_res_users__form_has_lastname_first
+#, fuzzy
 msgid "Form Has Lastname First"
-msgstr ""
+msgstr "O formulario ten primeiro o apelido"
 
 #. module: partner_firstname
 #: model:ir.model.fields,field_description:partner_firstname.field_res_partner__lastname
 #: model:ir.model.fields,field_description:partner_firstname.field_res_users__lastname
+#, fuzzy
 msgid "Last name"
-msgstr ""
+msgstr "Apelido"
 
 #. module: partner_firstname
 #: model:ir.model.fields,field_description:partner_firstname.field_firstname_mixin__lastname_required
 #: model:ir.model.fields,field_description:partner_firstname.field_res_partner__lastname_required
 #: model:ir.model.fields,field_description:partner_firstname.field_res_users__lastname_required
+#, fuzzy
 msgid "Lastname Required"
-msgstr ""
+msgstr "Apelido obrigatorio"
 
 #. module: partner_firstname
 #: model:ir.model,name:partner_firstname.model_firstname_mixin
+#, fuzzy
 msgid ""
 "Manage common things needed for models that have firstname / lastname fields."
 msgstr ""
+"Xestiona funcionalidades comúns para modelos con campos de nome / apelido."
 
 #. module: partner_firstname
 #: model:ir.model.fields,field_description:partner_firstname.field_res_partner__name
 #: model:ir.model.fields,field_description:partner_firstname.field_res_users__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: partner_firstname
 #. odoo-python
 #: code:addons/partner_firstname/exceptions.py:0
+#, fuzzy
 msgid "No name is set."
-msgstr ""
+msgstr "Non se estableceu ningún nome."
 
 #. module: partner_firstname
 #: model:ir.model.fields,help:partner_firstname.field_res_config_settings__partner_names_order
+#, fuzzy
 msgid "Order to compose partner fullname"
-msgstr ""
+msgstr "Orde para xerar o nome completo"
 
 #. module: partner_firstname
 #: model_terms:ir.ui.view,arch_db:partner_firstname.res_config_settings_view_form
+#, fuzzy
 msgid "Partner Names"
-msgstr ""
+msgstr "Nomes de contacto"
 
 #. module: partner_firstname
 #: model:ir.model.fields,field_description:partner_firstname.field_res_config_settings__partner_names_order
+#, fuzzy
 msgid "Partner Names Order"
-msgstr ""
+msgstr "Orde dos nomes dos contactos"
 
 #. module: partner_firstname
 #: model:ir.model.fields,field_description:partner_firstname.field_res_config_settings__partner_names_order_changed
+#, fuzzy
 msgid "Partner Names Order Changed"
-msgstr ""
+msgstr "Cambiouse a orde dos nomes"
 
 #. module: partner_firstname
 #: model:ir.model.fields,field_description:partner_firstname.field_res_config_settings__partner_names_required_fields
+#, fuzzy
 msgid "Partner Names Required Fields"
-msgstr ""
+msgstr "Campos obrigatorios dos nomes de contacto"
 
 #. module: partner_firstname
 #: model_terms:ir.ui.view,arch_db:partner_firstname.res_config_settings_view_form
+#, fuzzy
 msgid "Recalculate names"
-msgstr ""
+msgstr "Recalcular nomes"
 
 #. module: partner_firstname
 #: model_terms:ir.ui.view,arch_db:partner_firstname.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Recalculate names for all partners. This process could take so much time if "
 "there are more than 10,000 active partners"
 msgstr ""
+"Recalcular todos os nomes. Este proceso pode tardar se hai máis de 10.000 "
+"contactos activos"
 
 #. module: partner_firstname
 #: model:ir.model,name:partner_firstname.model_res_users
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #~ msgid "Partner"
 #~ msgstr "Empresa"
