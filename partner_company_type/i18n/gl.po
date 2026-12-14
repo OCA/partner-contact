@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-11-21 01:49+0000\n"
-"PO-Revision-Date: 2026-05-23 04:20+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_company_type
 #: model:res.partner.company.type,shortcut:partner_company_type.res_partner_company_type_sa
@@ -41,8 +41,9 @@ msgstr "Contacto"
 
 #. module: partner_company_type
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner_company_type__country_ids
+#, fuzzy
 msgid "Countries"
-msgstr ""
+msgstr "Países"
 
 #. module: partner_company_type
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner_company_type__create_uid
@@ -82,15 +83,17 @@ msgstr "Última actualización en"
 #. module: partner_company_type
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner__partner_company_type_id
 #: model:ir.model.fields,field_description:partner_company_type.field_res_users__partner_company_type_id
+#, fuzzy
 msgid "Legal Entity Type"
-msgstr ""
+msgstr "Tipo de entidade xurídica"
 
 #. module: partner_company_type
 #: model:ir.actions.act_window,name:partner_company_type.res_partner_company_type_act_window
 #: model:ir.ui.menu,name:partner_company_type.menu_partner_company_type
 #: model_terms:ir.ui.view,arch_db:partner_company_type.res_partner_company_type_form_view
+#, fuzzy
 msgid "Legal Entity Types"
-msgstr ""
+msgstr "Tipos de entidade xurídica"
 
 #. module: partner_company_type
 #: model:ir.model,name:partner_company_type.model_res_partner_company_type
@@ -99,8 +102,9 @@ msgstr "Tipo de compañía asociada"
 
 #. module: partner_company_type
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner_company_type__state_ids
+#, fuzzy
 msgid "States"
-msgstr ""
+msgstr "Provincias"
 
 #. module: partner_company_type
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner_company_type__name
@@ -110,18 +114,22 @@ msgstr "Título"
 #. module: partner_company_type
 #. odoo-python
 #: code:addons/partner_company_type/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You must select a Legal Entity Type from the country of the partner address."
 msgstr ""
+"Debe seleccionar un tipo de entidade xurídica do país do enderezo do "
+"contacto."
 
 #. module: partner_company_type
 #. odoo-python
 #: code:addons/partner_company_type/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You must select a Legal Entity Type from the state of the partner address."
 msgstr ""
+"Debe seleccionar un tipo de entidade xurídica da provincia do enderezo do "
+"contacto."
 
 #~ msgid "Partner"
 #~ msgstr "Empresa"
