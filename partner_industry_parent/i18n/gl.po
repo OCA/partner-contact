@@ -6,88 +6,103 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 19:57+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_industry_parent
 #: model:ir.model.fields,field_description:partner_industry_parent.field_res_partner_industry__partner_count
+#, fuzzy
 msgid "# Partners"
-msgstr ""
+msgstr "# Contactos"
 
 #. module: partner_industry_parent
 #: model_terms:ir.ui.view,arch_db:partner_industry_parent.partner_industry_parent_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\"> Partners</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\"> Contactos</span>"
 
 #. module: partner_industry_parent
 #: model:ir.model.fields,field_description:partner_industry_parent.field_res_partner_industry__child_ids
+#, fuzzy
 msgid "Children"
-msgstr ""
+msgstr "Fillos"
 
 #. module: partner_industry_parent
 #: model:ir.model.fields,field_description:partner_industry_parent.field_res_partner_industry__complete_name
+#, fuzzy
 msgid "Complete Name"
-msgstr ""
+msgstr "Nome completo"
 
 #. module: partner_industry_parent
 #: model:ir.model,name:partner_industry_parent.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: partner_industry_parent
 #: model_terms:ir.actions.act_window,help:partner_industry_parent.action_partners_all
+#, fuzzy
 msgid "Create a new partner"
-msgstr ""
+msgstr "Crear un novo contacto"
 
 #. module: partner_industry_parent
 #: model:ir.model,name:partner_industry_parent.model_res_partner_industry
 #: model_terms:ir.ui.view,arch_db:partner_industry_parent.partner_industry_parent_form
 #: model_terms:ir.ui.view,arch_db:partner_industry_parent.view_res_partner_filter
+#, fuzzy
 msgid "Industry"
-msgstr ""
+msgstr "Sector"
 
 #. module: partner_industry_parent
 #: model:ir.model.fields,field_description:partner_industry_parent.field_res_partner_industry__parent_id
+#, fuzzy
 msgid "Parent"
-msgstr ""
+msgstr "Pai"
 
 #. module: partner_industry_parent
 #: model:ir.model.fields,field_description:partner_industry_parent.field_res_partner_industry__parent_path
+#, fuzzy
 msgid "Parent Path"
-msgstr ""
+msgstr "Ruta pai"
 
 #. module: partner_industry_parent
 #: model:ir.actions.act_window,name:partner_industry_parent.action_partners_all
+#, fuzzy
 msgid "Partners"
-msgstr ""
+msgstr "Contactos"
 
 #. module: partner_industry_parent
 #. odoo-python
 #: code:addons/partner_industry_parent/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Partners: %(industry)s"
-msgstr ""
+msgstr "Contactos: %(industry)s"
 
 #. module: partner_industry_parent
 #: model:ir.model.fields,help:partner_industry_parent.field_res_partner_industry__partner_count
+#, fuzzy
 msgid ""
 "The number of partners under this industry (Does not consider the children "
 "categories)"
 msgstr ""
+"Número de contactos deste sector (non ten en conta as categorías fillas)"
 
 #. module: partner_industry_parent
 #. odoo-python
 #: code:addons/partner_industry_parent/models/res_partner_industry.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You cannot create recursive categories."
-msgstr ""
+msgstr "Non pode crear categorías recursivas."
 
 #. module: partner_industry_parent
 #: model_terms:ir.ui.view,arch_db:partner_industry_parent.partner_industry_parent_form
+#, fuzzy
 msgid "e.g. Health and care"
-msgstr ""
+msgstr "p. ex. Sanidade e asistencia"
