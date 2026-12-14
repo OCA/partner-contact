@@ -1,0 +1,181 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* partner_quality_log
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__attention_quality
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__attention_quality
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_users__attention_quality
+msgid "Attention given"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__attention_quality__1_bad
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__price_quality__1_bad
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__service_quality__1_bad
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__attention_quality__1_bad
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__price_quality__1_bad
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__service_quality__1_bad
+msgid "Bad"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model,name:partner_quality_log.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__attention_quality__3_good
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__price_quality__3_good
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__service_quality__3_good
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__attention_quality__3_good
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__price_quality__3_good
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__service_quality__3_good
+msgid "Good"
+msgstr ""
+
+#. module: partner_quality_log
+#: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+msgid "Happy face"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__id
+msgid "ID"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: partner_quality_log
+#: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+msgid "Neutral face"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__partner_id
+msgid "Partner"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__partner_quality
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__partner_quality
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_users__partner_quality
+msgid "Partner Quality"
+msgstr ""
+
+#. module: partner_quality_log
+#: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+msgid "Partner quality: Bad"
+msgstr ""
+
+#. module: partner_quality_log
+#: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+msgid "Partner quality: Good"
+msgstr ""
+
+#. module: partner_quality_log
+#: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+msgid "Partner quality: Regular"
+msgstr ""
+
+#. module: partner_quality_log
+#: model_terms:ir.ui.view,arch_db:partner_quality_log.view_partner_form
+msgid "Partner rating"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__qualification_date
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__qualification_date
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_users__qualification_date
+msgid "Qualification Date"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__qualification_log_ids
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_users__qualification_log_ids
+msgid "Qualification Log"
+msgstr ""
+
+#. module: partner_quality_log
+#: model_terms:ir.ui.view,arch_db:partner_quality_log.view_res_partner_filter
+msgid "Qualification date"
+msgstr ""
+
+#. module: partner_quality_log
+#: model_terms:ir.ui.view,arch_db:partner_quality_log.view_partner_form
+msgid "Qualification log"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model,name:partner_quality_log.model_quality_partner_log
+msgid "Quality Partner Log"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__attention_quality__2_regular
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__price_quality__2_regular
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__service_quality__2_regular
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__attention_quality__2_regular
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__price_quality__2_regular
+#: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__service_quality__2_regular
+msgid "Regular"
+msgstr ""
+
+#. module: partner_quality_log
+#: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+msgid "Sad face"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__service_quality
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__service_quality
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_users__service_quality
+msgid "Service"
+msgstr ""
+
+#. module: partner_quality_log
+#: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__price_quality
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__price_quality
+#: model:ir.model.fields,field_description:partner_quality_log.field_res_users__price_quality
+msgid "Value for money"
+msgstr ""
