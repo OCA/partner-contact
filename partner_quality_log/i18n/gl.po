@@ -6,20 +6,23 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 19:57+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__attention_quality
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__attention_quality
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_users__attention_quality
+#, fuzzy
 msgid "Attention given"
-msgstr ""
+msgstr "Atención prestada"
 
 #. module: partner_quality_log
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__attention_quality__1_bad
@@ -28,28 +31,33 @@ msgstr ""
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__attention_quality__1_bad
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__price_quality__1_bad
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__service_quality__1_bad
+#, fuzzy
 msgid "Bad"
-msgstr ""
+msgstr "Malo"
 
 #. module: partner_quality_log
 #: model:ir.model,name:partner_quality_log.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: partner_quality_log
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__attention_quality__3_good
@@ -58,98 +66,116 @@ msgstr ""
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__attention_quality__3_good
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__price_quality__3_good
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__service_quality__3_good
+#, fuzzy
 msgid "Good"
-msgstr ""
+msgstr "Bo"
 
 #. module: partner_quality_log
 #: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+#, fuzzy
 msgid "Happy face"
-msgstr ""
+msgstr "Cara feliz"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: partner_quality_log
 #: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+#, fuzzy
 msgid "Neutral face"
-msgstr ""
+msgstr "Cara neutral"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__partner_quality
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__partner_quality
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_users__partner_quality
+#, fuzzy
 msgid "Partner Quality"
-msgstr ""
+msgstr "Cualificación da empresa"
 
 #. module: partner_quality_log
 #: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+#, fuzzy
 msgid "Partner quality: Bad"
-msgstr ""
+msgstr "Cualificación da empresa: Mala"
 
 #. module: partner_quality_log
 #: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+#, fuzzy
 msgid "Partner quality: Good"
-msgstr ""
+msgstr "Cualificación da empresa: Boa"
 
 #. module: partner_quality_log
 #: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+#, fuzzy
 msgid "Partner quality: Regular"
-msgstr ""
+msgstr "Cualificación da empresa: Normal"
 
 #. module: partner_quality_log
 #: model_terms:ir.ui.view,arch_db:partner_quality_log.view_partner_form
+#, fuzzy
 msgid "Partner rating"
-msgstr ""
+msgstr "Cualificación da empresa"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__qualification_date
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__qualification_date
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_users__qualification_date
+#, fuzzy
 msgid "Qualification Date"
-msgstr ""
+msgstr "Data de cualificación"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__qualification_log_ids
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_users__qualification_log_ids
+#, fuzzy
 msgid "Qualification Log"
-msgstr ""
+msgstr "Rexistro de cualificación"
 
 #. module: partner_quality_log
 #: model_terms:ir.ui.view,arch_db:partner_quality_log.view_res_partner_filter
+#, fuzzy
 msgid "Qualification date"
-msgstr ""
+msgstr "Data de cualificación"
 
 #. module: partner_quality_log
 #: model_terms:ir.ui.view,arch_db:partner_quality_log.view_partner_form
+#, fuzzy
 msgid "Qualification log"
-msgstr ""
+msgstr "Rexistro de cualificación"
 
 #. module: partner_quality_log
 #: model:ir.model,name:partner_quality_log.model_quality_partner_log
+#, fuzzy
 msgid "Quality Partner Log"
-msgstr ""
+msgstr "Rexistro de cualificación de empresas"
 
 #. module: partner_quality_log
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__quality_partner_log__attention_quality__2_regular
@@ -158,24 +184,28 @@ msgstr ""
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__attention_quality__2_regular
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__price_quality__2_regular
 #: model:ir.model.fields.selection,name:partner_quality_log.selection__res_partner__service_quality__2_regular
+#, fuzzy
 msgid "Regular"
-msgstr ""
+msgstr "Regular"
 
 #. module: partner_quality_log
 #: model_terms:ir.ui.view,arch_db:partner_quality_log.res_partner_kanban_view
+#, fuzzy
 msgid "Sad face"
-msgstr ""
+msgstr "Cara triste"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__service_quality
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__service_quality
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_users__service_quality
+#, fuzzy
 msgid "Service"
-msgstr ""
+msgstr "Servizo"
 
 #. module: partner_quality_log
 #: model:ir.model.fields,field_description:partner_quality_log.field_quality_partner_log__price_quality
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_partner__price_quality
 #: model:ir.model.fields,field_description:partner_quality_log.field_res_users__price_quality
+#, fuzzy
 msgid "Value for money"
-msgstr ""
+msgstr "Relación calidade-prezo"
