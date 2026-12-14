@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-06-10 01:50+0000\n"
-"PO-Revision-Date: 2026-05-23 04:20+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_location_geonames_import
 #. odoo-python
@@ -97,18 +97,21 @@ msgstr "Columna Nomee Provincia Geonames"
 #. module: base_location_geonames_import
 #. odoo-python
 #: code:addons/base_location_geonames_import/wizard/geonames_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Got an error %(status_code)d when trying to download the file %(url)s."
 msgstr ""
+"Produciuse un erro %(status_code)d ao tentar descargar o ficheiro %(url)s."
 
 #. module: base_location_geonames_import
 #. odoo-python
 #: code:addons/base_location_geonames_import/wizard/geonames_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Got an error %(status_code)d when trying to download the file %(url)s. "
 "Searching for the file locally"
 msgstr ""
+"Produciuse un erro %(status_code)d ao tentar descargar o ficheiro %(url)s. "
+"Buscando o ficheiro localmente"
 
 #. module: base_location_geonames_import
 #: model:ir.model.fields,field_description:base_location_geonames_import.field_city_zip_geonames_import__id
