@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:16+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,17 +14,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_contact_address_default
 #: model:ir.model,name:partner_contact_address_default.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: partner_contact_address_default
 #: model:ir.model,name:partner_contact_address_default.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: partner_contact_address_default
 #: model:ir.model,name:partner_contact_address_default.model_res_partner
@@ -34,8 +36,9 @@ msgstr "Contacto"
 #. module: partner_contact_address_default
 #: model:ir.model.fields,field_description:partner_contact_address_default.field_res_company__contact_address_default_allow_all_partners
 #: model:ir.model.fields,field_description:partner_contact_address_default.field_res_config_settings__contact_address_default_allow_all_partners
+#, fuzzy
 msgid "Contact Address Default Allow All Partners"
-msgstr ""
+msgstr "Enderezo de contacto predeterminado: permitir todos os contactos"
 
 #. module: partner_contact_address_default
 #: model:ir.model.fields,field_description:partner_contact_address_default.field_res_partner__partner_contact_id
@@ -50,10 +53,14 @@ msgstr "Dirección de facturación"
 
 #. module: partner_contact_address_default
 #: model_terms:ir.ui.view,arch_db:partner_contact_address_default.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "If enabled, the default delivery, invoice, and contact addresses are not "
 "limited to the partner’s child contacts—you can select any contact."
 msgstr ""
+"Se está activado, os enderezos de entrega, factura e contacto "
+"predeterminados non se limitan aos contactos secundarios do contacto; pode "
+"seleccionar calquera contacto."
 
 #. module: partner_contact_address_default
 #: model:ir.model.fields,field_description:partner_contact_address_default.field_res_partner__partner_invoice_id
@@ -64,20 +71,23 @@ msgstr "Dirección de facturación"
 #. module: partner_contact_address_default
 #: model:ir.model.fields,field_description:partner_contact_address_default.field_res_partner__partner_contact_domain
 #: model:ir.model.fields,field_description:partner_contact_address_default.field_res_users__partner_contact_domain
+#, fuzzy
 msgid "Partner Contact Domain"
-msgstr ""
+msgstr "Dominio de contacto do contacto"
 
 #. module: partner_contact_address_default
 #: model:ir.model.fields,field_description:partner_contact_address_default.field_res_partner__partner_delivery_domain
 #: model:ir.model.fields,field_description:partner_contact_address_default.field_res_users__partner_delivery_domain
+#, fuzzy
 msgid "Partner Delivery Domain"
-msgstr ""
+msgstr "Dominio de enderezo de entrega"
 
 #. module: partner_contact_address_default
 #: model:ir.model.fields,field_description:partner_contact_address_default.field_res_partner__partner_invoice_domain
 #: model:ir.model.fields,field_description:partner_contact_address_default.field_res_users__partner_invoice_domain
+#, fuzzy
 msgid "Partner Invoice Domain"
-msgstr ""
+msgstr "Dominio de facturación do contacto"
 
 #. module: partner_contact_address_default
 #: model:ir.model.fields,field_description:partner_contact_address_default.field_res_partner__partner_delivery_id
@@ -87,7 +97,11 @@ msgstr "Dirección de envío"
 
 #. module: partner_contact_address_default
 #: model_terms:ir.ui.view,arch_db:partner_contact_address_default.view_partner_form
+#, fuzzy
 msgid ""
 "You can force contact, delivery and invoice address for this contact.\n"
 "                            If you keep these fields empty, Odoo's default behavior will apply."
 msgstr ""
+"Pode forzar o enderezo de contacto, entrega e factura para este contacto.\n"
+"Se deixa estes campos baleiros, aplicarase o comportamento predeterminado de "
+"Odoo."
