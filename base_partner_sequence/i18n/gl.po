@@ -9,25 +9,27 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-03-10 03:39+0000\n"
-"PO-Revision-Date: 2019-02-11 11:50+0000\n"
-"Last-Translator: Marta Vázquez Rodríguez <vazrodmar@gmail.com>\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 3.4\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_partner_sequence
 #: model:ir.model,name:base_partner_sequence.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: base_partner_sequence
 #: model:ir.model,name:base_partner_sequence.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: base_partner_sequence
 #: model:ir.model,name:base_partner_sequence.model_res_partner
@@ -44,25 +46,29 @@ msgstr "Debe prover algún valor ou un ID."
 #. module: base_partner_sequence
 #: model:ir.model.fields,help:base_partner_sequence.field_res_company__partner_ref_readonly
 #: model:ir.model.fields,help:base_partner_sequence.field_res_config_settings__partner_ref_readonly
+#, fuzzy
 msgid "If marked, the Reference in partners will not be editable."
-msgstr ""
+msgstr "Se está marcado, a referencia dos contactos non será editable."
 
 #. module: base_partner_sequence
 #: model:ir.model.fields,field_description:base_partner_sequence.field_res_company__partner_ref_readonly
 #: model:ir.model.fields,field_description:base_partner_sequence.field_res_config_settings__partner_ref_readonly
+#, fuzzy
 msgid "Partner Reference Readonly"
-msgstr ""
+msgstr "Referencia do contacto de só lectura"
 
 #. module: base_partner_sequence
 #: model:ir.model.fields,field_description:base_partner_sequence.field_res_partner__ref_readonly
 #: model:ir.model.fields,field_description:base_partner_sequence.field_res_users__ref_readonly
+#, fuzzy
 msgid "Ref Readonly"
-msgstr ""
+msgstr "Ref. de só lectura"
 
 #. module: base_partner_sequence
 #: model_terms:ir.ui.view,arch_db:base_partner_sequence.res_config_settings_view_form
+#, fuzzy
 msgid "Set Partner Reference field as read-only"
-msgstr ""
+msgstr "Establecer o campo Referencia do contacto como de só lectura"
 
 #~ msgid "Partner"
 #~ msgstr "Empresa"
