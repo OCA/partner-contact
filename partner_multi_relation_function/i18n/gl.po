@@ -6,90 +6,104 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 19:57+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_multi_relation_function
 #. odoo-python
 #: code:addons/partner_multi_relation_function/models/res_partner_relation_all.py:0
-#, python-format
+#, fuzzy, python-format
 msgid " with function "
-msgstr ""
+msgstr " con función "
 
 #. module: partner_multi_relation_function
 #: model:ir.model,name:partner_multi_relation_function.model_res_partner_relation_all
+#, fuzzy
 msgid "All (non-inverse + inverse) relations between partners"
-msgstr ""
+msgstr "Todas (non inversas + inversas) as relacións entre empresas"
 
 #. module: partner_multi_relation_function
 #: model:ir.model,name:partner_multi_relation_function.model_res_partner_relation_type_selection
+#, fuzzy
 msgid "All relation types"
-msgstr ""
+msgstr "Todos os tipos de relacións"
 
 #. module: partner_multi_relation_function
 #: model:ir.model.fields,field_description:partner_multi_relation_function.field_res_partner_relation_all__allow_function
 #: model:ir.model.fields,field_description:partner_multi_relation_function.field_res_partner_relation_type__allow_function
 #: model:ir.model.fields,field_description:partner_multi_relation_function.field_res_partner_relation_type_selection__allow_function
+#, fuzzy
 msgid "Allow Function"
-msgstr ""
+msgstr "Permitir función"
 
 #. module: partner_multi_relation_function
 #: model:ir.model,name:partner_multi_relation_function.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: partner_multi_relation_function
 #: model:ir.model.fields,field_description:partner_multi_relation_function.field_res_partner_relation__function
 #: model:ir.model.fields,field_description:partner_multi_relation_function.field_res_partner_relation_all__function
+#, fuzzy
 msgid "Function"
-msgstr ""
+msgstr "Función"
 
 #. module: partner_multi_relation_function
 #: model:res.partner.relation.type,name:partner_multi_relation_function.rel_type_board_member
+#, fuzzy
 msgid "Has board member"
-msgstr ""
+msgstr "Ten membro do consello"
 
 #. module: partner_multi_relation_function
 #: model:ir.model.fields,field_description:partner_multi_relation_function.field_res_partner__search_relation_function
 #: model:ir.model.fields,field_description:partner_multi_relation_function.field_res_users__search_relation_function
+#, fuzzy
 msgid "Has relation function"
-msgstr ""
+msgstr "Ten función de relación"
 
 #. module: partner_multi_relation_function
 #: model:res.partner.relation.type,name_inverse:partner_multi_relation_function.rel_type_board_member
+#, fuzzy
 msgid "Is board member of"
-msgstr ""
+msgstr "É membro do consello de"
 
 #. module: partner_multi_relation_function
 #: model:ir.model.fields,help:partner_multi_relation_function.field_res_partner_relation_type__allow_function
+#, fuzzy
 msgid "Is set, relations of this type can have a function specified"
 msgstr ""
+"Se está definido, as relacións deste tipo poden ter unha función especificada"
 
 #. module: partner_multi_relation_function
 #: model:ir.model,name:partner_multi_relation_function.model_res_partner_relation_type
+#, fuzzy
 msgid "Partner Relation Type"
-msgstr ""
+msgstr "Tipo de relación entre contactos"
 
 #. module: partner_multi_relation_function
 #: model:ir.model,name:partner_multi_relation_function.model_res_partner_relation
+#, fuzzy
 msgid "Partner relation"
-msgstr ""
+msgstr "Relación entre contactos"
 
 #. module: partner_multi_relation_function
 #. odoo-python
 #: code:addons/partner_multi_relation_function/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Unsupported search operator \"%s\""
-msgstr ""
+msgstr "Operador de busca non admitido \"%s\""
 
 #. module: partner_multi_relation_function
 #. odoo-python
 #: code:addons/partner_multi_relation_function/models/res_partner_relation.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You can not have a function on relations of type %(type)s."
-msgstr ""
+msgstr "Non se pode ter unha función nas relacións de tipo %(type)s."
