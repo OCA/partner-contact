@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-12-26 15:33+0000\n"
-"PO-Revision-Date: 2026-05-23 04:20+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
@@ -17,16 +17,18 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "%(left_partner)s already has a %(connection_type)s relation with "
 "%(right_partner)s with overlapping dates"
 msgstr ""
+"%(left_partner)s xa ten unha relación %(connection_type)s con %"
+"(right_partner)s con datas solapadas"
 
 #. module: partner_multi_relation
 #. odoo-python
@@ -37,8 +39,9 @@ msgstr "Empresa %s incompatible co tipo de relación."
 
 #. module: partner_multi_relation
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.search_res_partner_relation_all
+#, fuzzy
 msgid "+Inactive"
-msgstr ""
+msgstr "+Inactivo"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__active
@@ -74,9 +77,10 @@ msgstr ""
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Cannot change type of partner due to incompatible connections."
 msgstr ""
+"Non se pode cambiar o tipo de contacto debido a conexións incompatibles."
 
 #. module: partner_multi_relation
 #: model:ir.model,name:partner_multi_relation.model_res_partner
@@ -376,10 +380,13 @@ msgstr ""
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,help:partner_multi_relation.field_res_partner_relation_all__active
+#, fuzzy
 msgid ""
 "Records with date_end in the past are inactive,  as well as records for "
 "inactive partners."
 msgstr ""
+"Os rexistros con date_end no pasado están inactivos,  así como os rexistros "
+"de contactos inactivos."
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type__allow_self
@@ -513,8 +520,9 @@ msgstr "O obxecto de base de darvos no que esta relación está baseada."
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,help:partner_multi_relation.field_res_partner_relation_all__res_id
+#, fuzzy
 msgid "The id of the object in the model this relation is based on."
-msgstr "O ide do obxecto no modelo no que se basea esta relación."
+msgstr "O id do obxecto no modelo no que se basea esta relación."
 
 #. module: partner_multi_relation
 #. odoo-python
