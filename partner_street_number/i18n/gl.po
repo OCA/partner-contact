@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 19:57+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.view_country_form
@@ -21,188 +23,230 @@ msgstr ""
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_street_number_wizard_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: partner_street_number
 #: model:ir.model,name:partner_street_number.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: partner_street_number
 #: model:ir.model,name:partner_street_number.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: partner_street_number
 #: model:ir.model,name:partner_street_number.model_res_country
+#, fuzzy
 msgid "Country"
-msgstr ""
+msgstr "País"
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__direction
+#, fuzzy
 msgid "Direction"
-msgstr ""
+msgstr "Dirección"
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_form
+#, fuzzy
 msgid "Door..."
-msgstr ""
+msgstr "Porta..."
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.view_country_form
+#, fuzzy
 msgid "Fill in a full street above to test your regex and format expression."
 msgstr ""
+"Encha un enderezo completo arriba para probar a súa expresión regular e de "
+"formato."
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_res_country__partner_street_number_format
+#, fuzzy
 msgid "Format expression"
-msgstr ""
+msgstr "Expresión de formato"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.template_test_result
+#, fuzzy
 msgid "Formatted street name:"
-msgstr ""
+msgstr "Nome da rúa formatado:"
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_res_country__partner_street_number_test_value
+#, fuzzy
 msgid "Full street (for testing)"
-msgstr ""
+msgstr "Rúa completa (para probar)"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_form
+#, fuzzy
 msgid "House..."
-msgstr ""
+msgstr "Casa..."
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_partner_street_number_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_res_country__partner_street_number_regex
+#, fuzzy
 msgid "Parse regex"
-msgstr ""
+msgstr "Expresión regular de análise"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.template_test_result
+#, fuzzy
 msgid "Parsed split fields:"
-msgstr ""
+msgstr "Campos divididos analizados:"
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_res_country__partner_street_number_test_result
+#, fuzzy
 msgid "Partner Street Number Test Result"
-msgstr ""
+msgstr "Resultado da proba do número de rúa do cliente"
 
 #. module: partner_street_number
 #: model:ir.model.fields,help:partner_street_number.field_res_country__partner_street_number_regex
+#, fuzzy
 msgid ""
 "Regular expression to parse street_* fields from the street field. Should "
 "contain at least a (?P<street_name>...) group."
 msgstr ""
+"Expresión regular para analizar os campos street_* a partir do campo da rúa. "
+"Debe conter polo menos un grupo (?P<street_name>...)."
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_street_number_wizard_form
+#, fuzzy
 msgid "Select which field(s) to update:"
-msgstr ""
+msgstr "Seleccione que campo(s) actualizar:"
 
 #. module: partner_street_number
 #: model:ir.model.fields.selection,name:partner_street_number.selection__partner_street_number_wizard__direction___inverse_street_data
+#, fuzzy
 msgid "Set street from component fields"
-msgstr ""
+msgstr "Establecer a rúa a partir dos campos compoñentes"
 
 #. module: partner_street_number
 #: model:ir.model.fields.selection,name:partner_street_number.selection__partner_street_number_wizard__direction___compute_street_data
+#, fuzzy
 msgid "Set street_name, street_number, street_number2 from street"
-msgstr ""
+msgstr "Establecer street_name, street_number e street_number2 a partir da rúa"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.view_country_form
+#, fuzzy
 msgid "Street names"
-msgstr ""
+msgstr "Nomes de rúa"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_form
+#, fuzzy
 msgid "Street..."
-msgstr ""
+msgstr "Rúa..."
 
 #. module: partner_street_number
 #: model:ir.model.fields,help:partner_street_number.field_res_country__partner_street_number_format
+#, fuzzy
 msgid ""
 "Template expression to fill the street field from street_* fields. Should "
 "contain at least {{object.street_name}}."
 msgstr ""
+"Expresión de modelo para encher o campo da rúa a partir dos campos street_*. "
+"Debe conter polo menos {{object.street_name}}."
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.res_config_settings_view_form
+#, fuzzy
 msgid "This allows you to manually edit the parts of a street name"
-msgstr ""
+msgstr "Isto permítelle editar manualmente as partes dun nome de rúa"
 
 #. module: partner_street_number
 #: model:ir.actions.act_window,name:partner_street_number.wizard_model_action
+#, fuzzy
 msgid "Update partner street fields"
-msgstr ""
+msgstr "Actualizar os campos de rúa do cliente"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.view_partner_street_number_wizard_form
+#, fuzzy
 msgid "Update partners"
-msgstr ""
+msgstr "Actualizar clientes"
 
 #. module: partner_street_number
 #: model:ir.model,name:partner_street_number.model_partner_street_number_wizard
+#, fuzzy
 msgid "Update street components/street"
-msgstr ""
+msgstr "Actualizar os compoñentes da rúa/a rúa"
 
 #. module: partner_street_number
 #: model:ir.model.fields,field_description:partner_street_number.field_res_config_settings__group_partner_street_number
 #: model:res.groups,name:partner_street_number.group_edit_split_street_name
+#, fuzzy
 msgid "Use split fields for street name in partner form"
-msgstr ""
+msgstr "Usar campos divididos para o nome da rúa no formulario do cliente"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.template_test_result
+#, fuzzy
 msgid "street_name"
-msgstr ""
+msgstr "street_name"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.template_test_result
+#, fuzzy
 msgid "street_number"
-msgstr ""
+msgstr "street_number"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.template_test_result
+#, fuzzy
 msgid "street_number2"
-msgstr ""
+msgstr "street_number2"
 
 #. module: partner_street_number
 #: model_terms:ir.ui.view,arch_db:partner_street_number.view_country_form
