@@ -9,44 +9,51 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-03-10 03:39+0000\n"
-"PO-Revision-Date: 2017-03-10 03:39+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_contact_in_several_companies
 #: model:ir.model,name:partner_contact_in_several_companies.model_ir_actions_act_window
+#, fuzzy
 msgid "Action Window"
-msgstr ""
+msgstr "Acción de xanela"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "Address"
-msgstr ""
+msgstr "Enderezo"
 
 #. module: partner_contact_in_several_companies
 #: model:ir.actions.act_window,name:partner_contact_in_several_companies.action_partner_form
+#, fuzzy
 msgid "All Customers in All Positions"
-msgstr ""
+msgstr "Todos os clientes en todos os postos"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_res_partner_filter_contact
+#, fuzzy
 msgid "All partner positions"
-msgstr ""
+msgstr "Postos do contacto"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_res_partner_filter_contact
+#, fuzzy
 msgid "All positions"
-msgstr ""
+msgstr "Todos os postos"
 
 #. module: partner_contact_in_several_companies
 #: model:ir.model.fields.selection,name:partner_contact_in_several_companies.selection__res_partner__contact_type__attached
+#, fuzzy
 msgid "Attached to existing Contact"
-msgstr ""
+msgstr "Vinculado a un contacto existente"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
@@ -55,14 +62,16 @@ msgstr ""
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "City"
-msgstr ""
+msgstr "Cidade"
 
 #. module: partner_contact_in_several_companies
 #: model:ir.model,name:partner_contact_in_several_companies.model_res_partner
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
@@ -71,19 +80,22 @@ msgstr ""
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "Contact Name"
-msgstr ""
+msgstr "Nome do contacto"
 
 #. module: partner_contact_in_several_companies
 #: model:ir.model.fields,field_description:partner_contact_in_several_companies.field_res_partner__contact_type
 #: model:ir.model.fields,field_description:partner_contact_in_several_companies.field_res_users__contact_type
+#, fuzzy
 msgid "Contact Type"
-msgstr ""
+msgstr "Tipo de contacto"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "Country"
-msgstr ""
+msgstr "País"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
@@ -116,54 +128,64 @@ msgstr ""
 #. module: partner_contact_in_several_companies
 #: model:ir.model.fields,field_description:partner_contact_in_several_companies.field_res_partner__contact_id
 #: model:ir.model.fields,field_description:partner_contact_in_several_companies.field_res_users__contact_id
+#, fuzzy
 msgid "Main Contact"
-msgstr ""
+msgstr "Contacto principal"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "Mobile:"
-msgstr ""
+msgstr "Móbil:"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "Other Positions"
-msgstr ""
+msgstr "Outros postos"
 
 #. module: partner_contact_in_several_companies
 #: model:ir.model.fields,field_description:partner_contact_in_several_companies.field_res_partner__other_contact_ids
 #: model:ir.model.fields,field_description:partner_contact_in_several_companies.field_res_users__other_contact_ids
+#, fuzzy
 msgid "Others Positions"
-msgstr ""
+msgstr "Outros postos"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_res_partner_filter_contact
+#, fuzzy
 msgid "Person"
-msgstr ""
+msgstr "Persoa"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "Phone:"
-msgstr ""
+msgstr "Teléfono:"
 
 #. module: partner_contact_in_several_companies
 #: model:ir.model.fields.selection,name:partner_contact_in_several_companies.selection__res_partner__contact_type__standalone
+#, fuzzy
 msgid "Standalone Contact"
-msgstr ""
+msgstr "Contacto independente"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "Street 2..."
-msgstr ""
+msgstr "Rúa 2..."
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "Street..."
-msgstr ""
+msgstr "Rúa..."
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.personal_contact_information
@@ -174,38 +196,45 @@ msgstr ""
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "ZIP"
-msgstr ""
+msgstr "C.P."
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "at"
-msgstr ""
+msgstr "en"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "e.g. Mr."
-msgstr ""
+msgstr "p. ex. Sr."
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "e.g. Sales Director"
-msgstr ""
+msgstr "p. ex. director de vendas"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_partner_form_inherit
+#, fuzzy
 msgid "internal note..."
-msgstr ""
+msgstr "nota interna..."
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_res_partner_kanban_contact
+#, fuzzy
 msgid "other position"
-msgstr ""
+msgstr "outro posto"
 
 #. module: partner_contact_in_several_companies
 #: model_terms:ir.ui.view,arch_db:partner_contact_in_several_companies.view_res_partner_kanban_contact
+#, fuzzy
 msgid "other positions"
-msgstr ""
+msgstr "outros postos"
 
 #~ msgid "Partner"
 #~ msgstr "Empresa"
