@@ -6,395 +6,466 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 16:11+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: animal
 #: model:ir.model,name:animal.model_animal
 #: model:ir.module.category,name:animal.module_category_animal
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_form
+#, fuzzy
 msgid "Animal"
-msgstr ""
+msgstr "Animal"
 
 #. module: animal
 #: model:ir.model,name:animal.model_animal_breed
+#, fuzzy
 msgid "Animal Breeds"
-msgstr ""
+msgstr "Razas de animais"
 
 #. module: animal
 #: model:ir.model,name:animal.model_animal_color
+#, fuzzy
 msgid "Animal Colors"
-msgstr ""
+msgstr "Cores"
 
 #. module: animal
 #: model:ir.model,name:animal.model_animal_species
+#, fuzzy
 msgid "Animal Species"
-msgstr ""
+msgstr "Especies"
 
 #. module: animal
 #: model:ir.actions.act_window,name:animal.action_animal
 #: model:ir.ui.menu,name:animal.menu_animal
 #: model:ir.ui.menu,name:animal.menu_root
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
+#, fuzzy
 msgid "Animals"
-msgstr ""
+msgstr "Animais"
 
 #. module: animal
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_form
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: animal
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_kanban
+#, fuzzy
 msgid "Avatar"
-msgstr ""
+msgstr "Avatar"
 
 #. module: animal
 #: model:animal.breed,name:animal.beagle
+#, fuzzy
 msgid "Beagle"
-msgstr ""
+msgstr "Beagle"
 
 #. module: animal
 #: model:animal.species,name:animal.bird
+#, fuzzy
 msgid "Bird"
-msgstr ""
+msgstr "Paxaro"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__birth_date
+#, fuzzy
 msgid "Birth Date"
-msgstr ""
+msgstr "Data de nacemento"
 
 #. module: animal
 #: model:animal.breed,name:animal.boxer
+#, fuzzy
 msgid "Boxer"
-msgstr ""
+msgstr "Boxer"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__breed_id
 #: model:ir.model.fields,field_description:animal.field_animal_color__breed_id
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_breed_form
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
+#, fuzzy
 msgid "Breed"
-msgstr ""
+msgstr "Raza"
 
 #. module: animal
 #: model:ir.actions.act_window,name:animal.action_animal_breed
 #: model:ir.model.fields,field_description:animal.field_animal_species__breed_ids
 #: model:ir.ui.menu,name:animal.menu_breed
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_species_form
+#, fuzzy
 msgid "Breeds"
-msgstr ""
+msgstr "Razas"
 
 #. module: animal
 #: model:animal.breed,name:animal.bull_terrier
+#, fuzzy
 msgid "Bull Terrier"
-msgstr ""
+msgstr "Bull Terrier"
 
 #. module: animal
 #: model:animal.breed,name:animal.bulldog
+#, fuzzy
 msgid "Bulldog"
-msgstr ""
+msgstr "Bulldog"
 
 #. module: animal
 #: model:animal.species,name:animal.cat
+#, fuzzy
 msgid "Cat"
-msgstr ""
+msgstr "Gato"
 
 #. module: animal
 #: model:animal.breed,name:animal.chihuahua
+#, fuzzy
 msgid "Chihuahua"
-msgstr ""
+msgstr "Chihuahua"
 
 #. module: animal
 #: model:animal.breed,name:animal.cocker
+#, fuzzy
 msgid "Cocker"
-msgstr ""
+msgstr "Cocker"
 
 #. module: animal
 #: model:animal.breed,name:animal.collie
+#, fuzzy
 msgid "Collie"
-msgstr ""
+msgstr "Collie"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__color_id
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_color_form
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
+#, fuzzy
 msgid "Color"
-msgstr ""
+msgstr "Cor"
 
 #. module: animal
 #: model:ir.actions.act_window,name:animal.action_animal_color
 #: model:ir.ui.menu,name:animal.menu_color
+#, fuzzy
 msgid "Colors"
-msgstr ""
+msgstr "Cores"
 
 #. module: animal
 #: model:ir.ui.menu,name:animal.menu_config
+#, fuzzy
 msgid "Configuration"
-msgstr ""
+msgstr "Configuración"
 
 #. module: animal
 #: model_terms:ir.actions.act_window,help:animal.action_animal_breed
+#, fuzzy
 msgid "Create a breed."
-msgstr ""
+msgstr "Crear unha raza."
 
 #. module: animal
 #: model_terms:ir.actions.act_window,help:animal.action_animal_color
+#, fuzzy
 msgid "Create a color."
-msgstr ""
+msgstr "Crear unha cor."
 
 #. module: animal
 #: model_terms:ir.actions.act_window,help:animal.action_animal_species
+#, fuzzy
 msgid "Create a species."
-msgstr ""
+msgstr "Crear unha especie."
 
 #. module: animal
 #: model_terms:ir.actions.act_window,help:animal.action_animal
+#, fuzzy
 msgid "Create an animal"
-msgstr ""
+msgstr "Crear un animal"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__create_uid
 #: model:ir.model.fields,field_description:animal.field_animal_breed__create_uid
 #: model:ir.model.fields,field_description:animal.field_animal_color__create_uid
 #: model:ir.model.fields,field_description:animal.field_animal_species__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__create_date
 #: model:ir.model.fields,field_description:animal.field_animal_breed__create_date
 #: model:ir.model.fields,field_description:animal.field_animal_color__create_date
 #: model:ir.model.fields,field_description:animal.field_animal_species__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: animal
 #: model:animal.breed,name:animal.dachshund
+#, fuzzy
 msgid "Dachshund"
-msgstr ""
+msgstr "Dachshund"
 
 #. module: animal
 #: model:animal.breed,name:animal.dalmatian
+#, fuzzy
 msgid "Dalmatian"
-msgstr ""
+msgstr "Dálmata"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__display_name
 #: model:ir.model.fields,field_description:animal.field_animal_breed__display_name
 #: model:ir.model.fields,field_description:animal.field_animal_color__display_name
 #: model:ir.model.fields,field_description:animal.field_animal_species__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: animal
 #: model:animal.breed,name:animal.doberman
+#, fuzzy
 msgid "Doberman"
-msgstr ""
+msgstr "Doberman"
 
 #. module: animal
 #: model:animal.species,name:animal.dog
+#, fuzzy
 msgid "Dog"
-msgstr ""
+msgstr "Can"
 
 #. module: animal
 #: model:animal.breed,name:animal.english_cocker_spaniel
+#, fuzzy
 msgid "English Cocker Spaniel"
-msgstr ""
+msgstr "Cocker Spaniel Inglés"
 
 #. module: animal
 #: model:ir.model.fields.selection,name:animal.selection__animal__gender__female
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
+#, fuzzy
 msgid "Female"
-msgstr ""
+msgstr "Feminino"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: animal
 #: model:ir.model.fields,help:animal.field_animal__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: animal
 #: model:animal.breed,name:animal.french_bulldog
+#, fuzzy
 msgid "French Bulldog"
-msgstr ""
+msgstr "Bulldog Francés"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__gender
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
+#, fuzzy
 msgid "Gender"
-msgstr ""
+msgstr "Xénero"
 
 #. module: animal
 #: model:animal.breed,name:animal.german_shepard
+#, fuzzy
 msgid "German Shepard"
-msgstr ""
+msgstr "Pastor Alemán"
 
 #. module: animal
 #: model:animal.breed,name:animal.golden_retriever
+#, fuzzy
 msgid "Golden Retriever"
-msgstr ""
+msgstr "Golden Retriever"
 
 #. module: animal
 #: model:animal.breed,name:animal.great_dane
+#, fuzzy
 msgid "Great Dane"
-msgstr ""
+msgstr "Gran Danés"
 
 #. module: animal
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: animal
 #: model:ir.model.fields.selection,name:animal.selection__animal__gender__hermaphrodite
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
+#, fuzzy
 msgid "Hermaphrodite"
-msgstr ""
+msgstr "Hermafrodita"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__id
 #: model:ir.model.fields,field_description:animal.field_animal_breed__id
 #: model:ir.model.fields,field_description:animal.field_animal_color__id
 #: model:ir.model.fields,field_description:animal.field_animal_species__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: animal
 #: model:ir.model.fields,help:animal.field_animal__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: animal
 #: model:ir.model.fields,help:animal.field_animal__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: animal
 #: model:ir.model.fields,help:animal.field_animal__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__image
+#, fuzzy
 msgid "Image"
-msgstr ""
+msgstr "Imaxe"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: animal
 #: model:animal.breed,name:animal.jack_russell
+#, fuzzy
 msgid "Jack Russell"
-msgstr ""
+msgstr "Jack Russell"
 
 #. module: animal
 #: model:animal.breed,name:animal.labrador
+#, fuzzy
 msgid "Labrador"
-msgstr ""
+msgstr "Labrador"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__write_uid
 #: model:ir.model.fields,field_description:animal.field_animal_breed__write_uid
 #: model:ir.model.fields,field_description:animal.field_animal_color__write_uid
 #: model:ir.model.fields,field_description:animal.field_animal_species__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__write_date
 #: model:ir.model.fields,field_description:animal.field_animal_breed__write_date
 #: model:ir.model.fields,field_description:animal.field_animal_color__write_date
 #: model:ir.model.fields,field_description:animal.field_animal_species__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: animal
 #: model:ir.model.fields.selection,name:animal.selection__animal__gender__male
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
+#, fuzzy
 msgid "Male"
-msgstr ""
+msgstr "Masculino"
 
 #. module: animal
 #: model:res.groups,name:animal.group_animal_manager
+#, fuzzy
 msgid "Manager"
-msgstr ""
+msgstr "Xerente"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__name
@@ -402,109 +473,130 @@ msgstr ""
 #: model:ir.model.fields,field_description:animal.field_animal_color__name
 #: model:ir.model.fields,field_description:animal.field_animal_species__name
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: animal
 #: model:ir.model.fields.selection,name:animal.selection__animal__gender__neutered
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
+#, fuzzy
 msgid "Neutered"
-msgstr ""
+msgstr "Castrado/a"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__activity_calendar_event_id
+#, fuzzy
 msgid "Next Activity Calendar Event"
-msgstr ""
+msgstr "Seguinte evento no calendario de actividades."
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: animal
 #: model:ir.model.fields,help:animal.field_animal__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: animal
 #: model:ir.model.fields,help:animal.field_animal__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: animal
 #: model:animal.breed,name:animal.pomeranian
+#, fuzzy
 msgid "Pomeranian"
-msgstr ""
+msgstr "Pomerania"
 
 #. module: animal
 #: model:animal.breed,name:animal.pug
+#, fuzzy
 msgid "Pug"
-msgstr ""
+msgstr "Pug"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__ref
+#, fuzzy
 msgid "Reference"
-msgstr ""
+msgstr "Referencia"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: animal
 #: model:animal.breed,name:animal.rottweiler
+#, fuzzy
 msgid "Rottweiler"
-msgstr ""
+msgstr "Rottweiler"
 
 #. module: animal
 #: model:animal.color,name:animal.salt
+#, fuzzy
 msgid "Salt and pepper"
-msgstr ""
+msgstr "Sal e pementa"
 
 #. module: animal
 #: model:animal.breed,name:animal.schnauzer
+#, fuzzy
 msgid "Schnauzer"
-msgstr ""
+msgstr "Schnauzer"
 
 #. module: animal
 #: model:ir.ui.menu,name:animal.menu_settings
+#, fuzzy
 msgid "Settings"
-msgstr ""
+msgstr "Axustes"
 
 #. module: animal
 #: model:animal.breed,name:animal.shih_tzu
+#, fuzzy
 msgid "Shih Tzu"
-msgstr ""
+msgstr "Shih Tzu"
 
 #. module: animal
 #: model:animal.breed,name:animal.siberian_husky
+#, fuzzy
 msgid "Siberian Husky"
-msgstr ""
+msgstr "Husky Siberiano"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__size
+#, fuzzy
 msgid "Size"
-msgstr ""
+msgstr "Tamaño"
 
 #. module: animal
 #: model:ir.actions.act_window,name:animal.action_animal_species
@@ -514,44 +606,56 @@ msgstr ""
 #: model:ir.ui.menu,name:animal.menu_species
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_search
 #: model_terms:ir.ui.view,arch_db:animal.view_animal_species_form
+#, fuzzy
 msgid "Species"
-msgstr ""
+msgstr "Especies"
 
 #. module: animal
 #: model:ir.model.fields,help:animal.field_animal__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: animal
 #: model:ir.model.fields,help:animal.field_animal__image
+#, fuzzy
 msgid "This field holds the photo of the animal."
-msgstr ""
+msgstr "Foto do animal."
 
 #. module: animal
 #: model:ir.model.fields,help:animal.field_animal__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: animal
 #: model:ir.model.fields,help:animal.field_animal__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: animal
 #: model:ir.model.fields,field_description:animal.field_animal__weight
+#, fuzzy
 msgid "Weight (in kg)"
-msgstr ""
+msgstr "Peso (en kg)"
 
 #. module: animal
 #: model:animal.breed,name:animal.yorkshire_terrier
+#, fuzzy
 msgid "Yorkshire Terrier"
-msgstr ""
+msgstr "Yorkshire Terrier"
