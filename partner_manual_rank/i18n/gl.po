@@ -6,63 +6,77 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_manual_rank
 #: model:ir.model.fields,field_description:partner_manual_rank.field_res_config_settings__partner_rank_auto
+#, fuzzy
 msgid "Automatic Partner Rank Management"
-msgstr ""
+msgstr "Xestión automática de rango de contacto"
 
 #. module: partner_manual_rank
 #: model_terms:ir.ui.view,arch_db:partner_manual_rank.res_config_settings_view_form
+#, fuzzy
 msgid "Automatically rank partners as customers or suppliers"
-msgstr ""
+msgstr "Clasificar automaticamente os contactos como clientes ou provedores"
 
 #. module: partner_manual_rank
 #: model_terms:ir.ui.view,arch_db:partner_manual_rank.res_config_settings_view_form
+#, fuzzy
 msgid "Automatically rank partners when sale or purchase invoices are posted"
 msgstr ""
+"Clasificar automaticamente os contactos cando se publican facturas de venda "
+"ou compra"
 
 #. module: partner_manual_rank
 #: model:ir.model,name:partner_manual_rank.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: partner_manual_rank
 #: model:ir.model,name:partner_manual_rank.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: partner_manual_rank
 #: model_terms:ir.ui.view,arch_db:partner_manual_rank.view_res_partner_filter
+#, fuzzy
 msgid "Customers"
-msgstr ""
+msgstr "Clientes"
 
 #. module: partner_manual_rank
 #: model:ir.model.fields,field_description:partner_manual_rank.field_res_partner__is_customer
 #: model:ir.model.fields,field_description:partner_manual_rank.field_res_users__is_customer
+#, fuzzy
 msgid "Is a Customer"
-msgstr ""
+msgstr "É cliente"
 
 #. module: partner_manual_rank
 #: model:ir.model.fields,field_description:partner_manual_rank.field_res_partner__is_supplier
 #: model:ir.model.fields,field_description:partner_manual_rank.field_res_users__is_supplier
+#, fuzzy
 msgid "Is a Supplier"
-msgstr ""
+msgstr "É provedor"
 
 #. module: partner_manual_rank
 #. odoo-python
 #: code:addons/partner_manual_rank/models/res_partner.py:0
+#, fuzzy
 msgid "Operation not supported"
-msgstr ""
+msgstr "Operación non admitida"
 
 #. module: partner_manual_rank
 #: model_terms:ir.ui.view,arch_db:partner_manual_rank.view_res_partner_filter
+#, fuzzy
 msgid "Suppliers"
-msgstr ""
+msgstr "Provedores"
