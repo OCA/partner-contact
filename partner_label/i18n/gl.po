@@ -6,146 +6,171 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_label
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "<span> mm</span>"
-msgstr ""
+msgstr "<span> mm</span>"
 
 #. module: partner_label
 #: model:ir.model,name:partner_label.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: partner_label
 #: model:ir.model,name:partner_label.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: partner_label
 #: model:ir.model.fields,field_description:partner_label.field_res_company__partner_labels_height
 #: model:ir.model.fields,field_description:partner_label.field_res_config_settings__partner_labels_height
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "Height"
-msgstr ""
+msgstr "Altura"
 
 #. module: partner_label
 #: model:ir.model.fields,help:partner_label.field_res_company__partner_labels_height
 #: model:ir.model.fields,help:partner_label.field_res_config_settings__partner_labels_height
+#, fuzzy
 msgid "Height in millimeters"
-msgstr ""
+msgstr "Alto en milímetros"
 
 #. module: partner_label
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "Label Margins"
-msgstr ""
+msgstr "Marxes da etiqueta"
 
 #. module: partner_label
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "Label Size"
-msgstr ""
+msgstr "Tamaño da etiqueta"
 
 #. module: partner_label
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "Labels Configuration"
-msgstr ""
+msgstr "Configuración das etiquetas"
 
 #. module: partner_label
 #: model:ir.model.fields,field_description:partner_label.field_res_company__partner_labels_margin_bottom
 #: model:ir.model.fields,field_description:partner_label.field_res_config_settings__partner_labels_margin_bottom
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "Margin Bottom"
-msgstr ""
+msgstr "Marxe inferior"
 
 #. module: partner_label
 #: model:ir.model.fields,field_description:partner_label.field_res_company__partner_labels_margin_left
 #: model:ir.model.fields,field_description:partner_label.field_res_config_settings__partner_labels_margin_left
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "Margin Left"
-msgstr ""
+msgstr "Marxe esquerda"
 
 #. module: partner_label
 #: model:ir.model.fields,field_description:partner_label.field_res_company__partner_labels_margin_right
 #: model:ir.model.fields,field_description:partner_label.field_res_config_settings__partner_labels_margin_right
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "Margin Right"
-msgstr ""
+msgstr "Marxe dereita"
 
 #. module: partner_label
 #: model:ir.model.fields,field_description:partner_label.field_res_company__partner_labels_margin_top
 #: model:ir.model.fields,field_description:partner_label.field_res_config_settings__partner_labels_margin_top
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "Margin Top"
-msgstr ""
+msgstr "Marxe superior"
 
 #. module: partner_label
 #: model:ir.model.fields,help:partner_label.field_res_company__partner_labels_margin_bottom
 #: model:ir.model.fields,help:partner_label.field_res_config_settings__partner_labels_margin_bottom
+#, fuzzy
 msgid "Margin bottom in millimeters"
-msgstr ""
+msgstr "Marxe inferior en milímetros"
 
 #. module: partner_label
 #: model:ir.model.fields,help:partner_label.field_res_company__partner_labels_margin_left
 #: model:ir.model.fields,help:partner_label.field_res_config_settings__partner_labels_margin_left
+#, fuzzy
 msgid "Margin left in millimeters"
-msgstr ""
+msgstr "Marxe esquerda en milímetros"
 
 #. module: partner_label
 #: model:ir.model.fields,help:partner_label.field_res_company__partner_labels_margin_right
 #: model:ir.model.fields,help:partner_label.field_res_config_settings__partner_labels_margin_right
+#, fuzzy
 msgid "Margin right in millimeters"
-msgstr ""
+msgstr "Marxe dereita en milímetros"
 
 #. module: partner_label
 #: model:ir.model.fields,help:partner_label.field_res_company__partner_labels_margin_top
 #: model:ir.model.fields,help:partner_label.field_res_config_settings__partner_labels_margin_top
+#, fuzzy
 msgid "Margin top in millimeters"
-msgstr ""
+msgstr "Marxe superior en milímetros"
 
 #. module: partner_label
 #: model:ir.model.fields,field_description:partner_label.field_res_company__partner_labels_padding
 #: model:ir.model.fields,field_description:partner_label.field_res_config_settings__partner_labels_padding
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "Padding"
-msgstr ""
+msgstr "Recheo"
 
 #. module: partner_label
 #: model:ir.model.fields,help:partner_label.field_res_company__partner_labels_padding
 #: model:ir.model.fields,help:partner_label.field_res_config_settings__partner_labels_padding
+#, fuzzy
 msgid "Padding in millimeters"
-msgstr ""
+msgstr "Espazado en milímetros"
 
 #. module: partner_label
 #: model:ir.model.fields,field_description:partner_label.field_res_config_settings__partner_labels_paperformat_id
+#, fuzzy
 msgid "Paperformat"
-msgstr ""
+msgstr "Formato do papel"
 
 #. module: partner_label
 #: model:ir.actions.report,name:partner_label.report_res_partner_label
+#, fuzzy
 msgid "Partner Labels"
-msgstr ""
+msgstr "Etiquetas de contactos"
 
 #. module: partner_label
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "Preview"
-msgstr ""
+msgstr "Vista previa"
 
 #. module: partner_label
 #: model:ir.model.fields,field_description:partner_label.field_res_company__partner_labels_width
 #: model:ir.model.fields,field_description:partner_label.field_res_config_settings__partner_labels_width
 #: model_terms:ir.ui.view,arch_db:partner_label.view_general_configuration
+#, fuzzy
 msgid "Width"
-msgstr ""
+msgstr "Largura"
 
 #. module: partner_label
 #: model:ir.model.fields,help:partner_label.field_res_company__partner_labels_width
 #: model:ir.model.fields,help:partner_label.field_res_config_settings__partner_labels_width
+#, fuzzy
 msgid "Width in millimeters"
-msgstr ""
+msgstr "Largura en milímetros"
