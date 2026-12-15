@@ -9,20 +9,22 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-12-26 15:33+0000\n"
-"PO-Revision-Date: 2017-12-26 15:33+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 16:11+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation_all.py:0
+#, fuzzy
 msgid "%s partner incompatible with relation type."
-msgstr ""
+msgstr "Empresa %s incompatible co tipo de relación."
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__active
@@ -31,29 +33,35 @@ msgstr "Activo"
 
 #. module: partner_multi_relation
 #: model:ir.model,name:partner_multi_relation.model_res_partner_relation_all
+#, fuzzy
 msgid "All (non-inverse + inverse) relations between partners"
-msgstr ""
+msgstr "Todas (non inversas + inversas) as relacións entre empresas"
 
 #. module: partner_multi_relation
 #: model:ir.model,name:partner_multi_relation.model_res_partner_relation_type_selection
+#, fuzzy
 msgid "All relation types"
-msgstr ""
+msgstr "Todos os tipos de relacións"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner__relation_all_ids
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_users__relation_all_ids
+#, fuzzy
 msgid "All relations with current partner"
-msgstr ""
+msgstr "Todas as relacións coa empresa actual"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields.selection,name:partner_multi_relation.selection__res_partner_relation_type__handle_invalid_onchange__ignore
+#, fuzzy
 msgid "Allow existing relations that do not fit changed conditions"
 msgstr ""
+"Permitir relacións existentes que non encaixan coas condicións cambiadas"
 
 #. module: partner_multi_relation
 #: model:ir.model,name:partner_multi_relation.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation__create_uid
@@ -69,47 +77,56 @@ msgstr "Creado en"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type_selection__partner_category_this
+#, fuzzy
 msgid "Current record's category"
-msgstr ""
+msgstr "Etiqueta do rexistro actual"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type_selection__contact_type_this
+#, fuzzy
 msgid "Current record's partner type"
-msgstr ""
+msgstr "Tipo de empresa do rexistro actual"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields.selection,name:partner_multi_relation.selection__res_partner_relation_type__handle_invalid_onchange__delete
+#, fuzzy
 msgid "Delete relations that do not fit changed conditions"
-msgstr ""
+msgstr "Eliminar relacións que non encaixan coas condicións cambiadas"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation__right_partner_id
+#, fuzzy
 msgid "Destination Partner"
-msgstr ""
+msgstr "Empresa de destino"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation__display_name
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__display_name
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type__display_name
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type_selection__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields.selection,name:partner_multi_relation.selection__res_partner_relation_type__handle_invalid_onchange__restrict
+#, fuzzy
 msgid "Do not allow change that will result in invalid relations"
-msgstr ""
+msgstr "Non permitir cambios que resulten en relacións inválidas"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields.selection,name:partner_multi_relation.selection__res_partner_relation_type__handle_invalid_onchange__end
+#, fuzzy
 msgid "End relations per today, if they do not fit changed conditions"
 msgstr ""
+"Terminar relacións a día de hoxe, se non encaixan coas condicións cambiadas"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation__date_end
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__date_end
+#, fuzzy
 msgid "Ending date"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: partner_multi_relation
 #. odoo-python
@@ -124,36 +141,42 @@ msgstr "Agrupar por"
 
 #. module: partner_multi_relation
 #: model:res.partner.relation.type,name_inverse:partner_multi_relation.rel_type_assistant
+#, fuzzy
 msgid "Has assistant"
-msgstr ""
+msgstr "Ten asistente"
 
 #. module: partner_multi_relation
 #: model:res.partner.relation.type,name_inverse:partner_multi_relation.rel_type_has_worked_for
+#, fuzzy
 msgid "Has former employee"
-msgstr ""
+msgstr "Ten exempregado"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner__search_relation_type_id
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_users__search_relation_type_id
+#, fuzzy
 msgid "Has relation of type"
-msgstr ""
+msgstr "Ten unha relación de tipo"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner__search_relation_partner_id
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_users__search_relation_partner_id
+#, fuzzy
 msgid "Has relation with"
-msgstr ""
+msgstr "Ten unha relación con"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner__search_relation_partner_category_id
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_users__search_relation_partner_category_id
+#, fuzzy
 msgid "Has relation with a partner in category"
-msgstr ""
+msgstr "Ten unha relación coas empresas coa etiqueta"
 
 #. module: partner_multi_relation
 #: model:res.partner.relation.type,name:partner_multi_relation.rel_type_has_worked_for
+#, fuzzy
 msgid "Has worked for"
-msgstr ""
+msgstr "Traballou para"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation__id
@@ -165,41 +188,48 @@ msgstr "ID"
 
 #. module: partner_multi_relation
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.search_res_partner_relation_all
+#, fuzzy
 msgid "Include past records"
-msgstr ""
+msgstr "Incluír rexistros anteriores"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type__handle_invalid_onchange
+#, fuzzy
 msgid "Invalid relation handling"
-msgstr ""
+msgstr "Xestión de relacións inválidas"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type__name_inverse
+#, fuzzy
 msgid "Inverse name"
-msgstr ""
+msgstr "Nome inverso"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,help:partner_multi_relation.field_res_partner_relation_all__is_inverse
 #: model:ir.model.fields,help:partner_multi_relation.field_res_partner_relation_type_selection__is_inverse
+#, fuzzy
 msgid "Inverse relations are from right to left partner."
-msgstr ""
+msgstr "Relacións inversas desde o contacto dereito ao esquerdo."
 
 #. module: partner_multi_relation
 #: model:res.partner.relation.type,name:partner_multi_relation.rel_type_assistant
+#, fuzzy
 msgid "Is assistant of"
-msgstr ""
+msgstr "É asistente de"
 
 #. module: partner_multi_relation
 #: model:res.partner.relation.type,name:partner_multi_relation.rel_type_competitor
 #: model:res.partner.relation.type,name_inverse:partner_multi_relation.rel_type_competitor
+#, fuzzy
 msgid "Is competitor of"
-msgstr ""
+msgstr "É competidor de"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__is_inverse
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type_selection__is_inverse
+#, fuzzy
 msgid "Is reverse type?"
-msgstr ""
+msgstr "Tipo inverso?"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation__write_uid
@@ -215,23 +245,27 @@ msgstr "Última actualización en"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type__partner_category_left
+#, fuzzy
 msgid "Left partner category"
-msgstr ""
+msgstr "Etiqueta da empresa esquerda"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type__contact_type_left
+#, fuzzy
 msgid "Left partner type"
-msgstr ""
+msgstr "Tipo da empresa esquerda"
 
 #. module: partner_multi_relation
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.form_res_partner_relation_type
+#, fuzzy
 msgid "Left side of relation"
-msgstr ""
+msgstr "Lado esquerdo da relación"
 
 #. module: partner_multi_relation
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.search_res_partner_relation_all
+#, fuzzy
 msgid "Left to right"
-msgstr ""
+msgstr "De esquerda a dereita"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type__name
@@ -242,42 +276,49 @@ msgstr "Nome"
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation_all.py:0
+#, fuzzy
 msgid "No %s partner available for relation type."
-msgstr ""
+msgstr "Non hai %s contacto dispoñible para este tipo de relación."
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation_all.py:0
+#, fuzzy
 msgid "No relation type specified in vals: %s."
-msgstr ""
+msgstr "Non existe ningún tipo de relación especificado en vals: %s."
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__this_partner_id
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.search_res_partner_relation_all
+#, fuzzy
 msgid "One Partner"
-msgstr ""
+msgstr "Un contacto"
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation_type.py:0
+#, fuzzy
 msgid "Organisation"
-msgstr ""
+msgstr "Organización"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__other_partner_id
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.search_res_partner_relation_all
+#, fuzzy
 msgid "Other Partner"
-msgstr ""
+msgstr "Outro contacto"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type_selection__partner_category_other
+#, fuzzy
 msgid "Other record's category"
-msgstr ""
+msgstr "Etiqueta do outro rexistro"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type_selection__contact_type_other
+#, fuzzy
 msgid "Other record's partner type"
-msgstr ""
+msgstr "Tipo de contacto do outro rexistro"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__any_partner_id
@@ -286,38 +327,46 @@ msgstr "Empresa"
 
 #. module: partner_multi_relation
 #: model:ir.model,name:partner_multi_relation.model_res_partner_relation_type
+#, fuzzy
 msgid "Partner Relation Type"
-msgstr ""
+msgstr "Tipo de relación entre contactos"
 
 #. module: partner_multi_relation
 #: model:ir.actions.act_window,name:partner_multi_relation.action_res_partner_relation_type
+#, fuzzy
 msgid "Partner Relations Types"
-msgstr ""
+msgstr "Tipos de relacións entre contactos"
 
 #. module: partner_multi_relation
 #: model:ir.model,name:partner_multi_relation.model_res_partner_relation
+#, fuzzy
 msgid "Partner relation"
-msgstr ""
+msgstr "Relación entre contactos"
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation.py:0
+#, fuzzy
 msgid "Partners cannot have a relation with themselves."
-msgstr ""
+msgstr "Os contactos non poden ter unha relación consigo mesmos."
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation_type.py:0
+#, fuzzy
 msgid "Person"
-msgstr ""
+msgstr "Persoa"
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation.py:0
+#, fuzzy
 msgid ""
 "Programming error: Argument \"side\" of method \"_check_partner\" can just "
 "be called with a value of \"left\" or \"right\"."
 msgstr ""
+"Erro de programación: o argumento \"side\" do método \"_check_partner\" só "
+"se pode chamar cun valor \"left\" ou \"right\"."
 
 #. module: partner_multi_relation
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.form_res_partner_relation_type
@@ -326,180 +375,220 @@ msgstr "Propiedades"
 
 #. module: partner_multi_relation
 #: model_terms:ir.actions.act_window,help:partner_multi_relation.action_res_partner_relation_all
+#, fuzzy
 msgid ""
 "Record and track your partners' relations. Relations may\n"
 "                be linked to other partners with a type either directly\n"
 "                or inversely."
 msgstr ""
+"Rexistre e siga as relacións dos seus contactos. As relacións poden\n"
+"                estar ligadas a outros contactos cun tipo, xa sexa "
+"directamente\n"
+"                ou inversamente."
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,help:partner_multi_relation.field_res_partner_relation_all__active
+#, fuzzy
 msgid "Records with date_end in the past are inactive"
-msgstr ""
+msgstr "Os rexistros coa date_end no pasado están inactivos"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type__allow_self
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type_selection__allow_self
+#, fuzzy
 msgid "Reflexive"
-msgstr ""
+msgstr "Reflexiva"
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation_type.py:0
+#, fuzzy
 msgid ""
 "Reflexivity could not be disabled for the relation type %s. There are "
 "existing reflexive relations defined for the following partners: %s"
 msgstr ""
+"Non se puido desactivar a reflexividade para o tipo de relación %s. Existen "
+"relacións reflexivas definidas para os seguintes contactos: %s"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner__relation_count
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_users__relation_count
+#, fuzzy
 msgid "Relation Count"
-msgstr ""
+msgstr "Contador de relacións"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__type_selection_id
+#, fuzzy
 msgid "Relation Type"
-msgstr ""
+msgstr "Tipo de relación"
 
 #. module: partner_multi_relation
 #: model:ir.ui.menu,name:partner_multi_relation.menu_res_partner_relation_type
+#, fuzzy
 msgid "Relation Types"
-msgstr ""
+msgstr "Tipos de relación"
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation_all.py:0
+#, fuzzy
 msgid "Relation type incompatible with selected partner(s)."
-msgstr ""
+msgstr "Tipo de relación incompatible cos contactos seleccionados."
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner__search_relation_date
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_users__search_relation_date
+#, fuzzy
 msgid "Relation valid"
-msgstr ""
+msgstr "Relación válida"
 
 #. module: partner_multi_relation
 #: model:ir.actions.act_window,name:partner_multi_relation.action_res_partner_relation_all
 #: model:ir.ui.menu,name:partner_multi_relation.menu_res_partner_relation
 #: model:ir.ui.menu,name:partner_multi_relation.menu_res_partner_relation_all
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.view_partner_form
+#, fuzzy
 msgid "Relations"
-msgstr ""
+msgstr "Relacións"
 
 #. module: partner_multi_relation
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.search_res_partner_relation_all
+#, fuzzy
 msgid "Relationship Type"
-msgstr ""
+msgstr "Tipo de relación"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__res_id
+#, fuzzy
 msgid "Resource ID"
-msgstr ""
+msgstr "ID do recurso"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__res_model
+#, fuzzy
 msgid "Resource Model"
-msgstr ""
+msgstr "Modelo do recurso"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type__partner_category_right
+#, fuzzy
 msgid "Right partner category"
-msgstr ""
+msgstr "Etiqueta do contacto da dereita"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type__contact_type_right
+#, fuzzy
 msgid "Right partner type"
-msgstr ""
+msgstr "Tipo de contacto da dereita"
 
 #. module: partner_multi_relation
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.form_res_partner_relation_type
+#, fuzzy
 msgid "Right side of relation"
-msgstr ""
+msgstr "Lado dereito da relación"
 
 #. module: partner_multi_relation
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.search_res_partner_relation_all
+#, fuzzy
 msgid "Right to left"
-msgstr ""
+msgstr "De dereita a esquerda"
 
 #. module: partner_multi_relation
 #: model_terms:ir.ui.view,arch_db:partner_multi_relation.search_res_partner_relation_all
+#, fuzzy
 msgid "Search Relations"
-msgstr ""
+msgstr "Buscar relacións"
 
 #. module: partner_multi_relation
 #: model:ir.actions.act_window,name:partner_multi_relation.action_show_partner_multi_relation
+#, fuzzy
 msgid "Show partner's relations"
-msgstr ""
+msgstr "Mostrar as relacións do contacto"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation__left_partner_id
+#, fuzzy
 msgid "Source Partner"
-msgstr ""
+msgstr "Contacto de orixe"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation__date_start
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__date_start
+#, fuzzy
 msgid "Starting date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type__is_symmetric
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_type_selection__is_symmetric
+#, fuzzy
 msgid "Symmetric"
-msgstr ""
+msgstr "Simétrica"
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation.py:0
+#, fuzzy
 msgid "The %s partner does not have category %s."
-msgstr ""
+msgstr "O contacto %s non ten a categoría %s."
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation.py:0
+#, fuzzy
 msgid "The %s partner is not applicable for this relation type."
-msgstr ""
+msgstr "O contacto %s non é aplicable para este tipo de relación."
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,help:partner_multi_relation.field_res_partner_relation_all__res_model
+#, fuzzy
 msgid "The database object this relation is based on."
-msgstr ""
+msgstr "O obxecto da base de datos no que se basea esta relación."
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,help:partner_multi_relation.field_res_partner_relation_all__res_id
+#, fuzzy
 msgid "The id of the object in the model this relation is based on."
-msgstr ""
+msgstr "O id do obxecto no modelo no que se basea esta relación."
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation.py:0
+#, fuzzy
 msgid "The starting date cannot be after the ending date."
-msgstr ""
+msgstr "A data de inicio non pode ser posterior á data de fin."
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation_type.py:0
+#, fuzzy
 msgid ""
 "There are already relations not satisfying the conditions for partner type "
 "or category."
 msgstr ""
+"Xa existen relacións que non cumpren as condicións de tipo ou categoría de "
+"contacto."
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation.py:0
+#, fuzzy
 msgid "There is already a similar relation with overlapping dates"
-msgstr ""
+msgstr "Xa existe unha relación similar que se solapa en datas"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,help:partner_multi_relation.field_res_partner_relation_type__allow_self
+#, fuzzy
 msgid "This relation can be set up with the same partner left and right"
 msgstr ""
+"Esta relación pódese establecer co mesmo contacto á esquerda e á dereita"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,help:partner_multi_relation.field_res_partner_relation_type__is_symmetric
+#, fuzzy
 msgid "This relation is the same from right to left as from left to right"
-msgstr ""
+msgstr "Esta relación é a mesma de dereita a esquerda que de esquerda a dereita"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation__type_id
@@ -509,55 +598,69 @@ msgstr "Tipo"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,field_description:partner_multi_relation.field_res_partner_relation_all__type_id
+#, fuzzy
 msgid "Underlying Relation Type"
-msgstr ""
+msgstr "Tipo de relación subxacente"
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner.py:0
+#, fuzzy
 msgid "Unsupported search operator \"%s\""
-msgstr ""
+msgstr "Operador de busca non admitido \"%s\""
 
 #. module: partner_multi_relation
 #: model:res.partner.category,name:partner_multi_relation.res_partner_category_pmr_0
+#, fuzzy
 msgid "Washing Companies"
-msgstr ""
+msgstr "Empresas de branqueo"
 
 #. module: partner_multi_relation
 #: model:res.partner.category,name:partner_multi_relation.res_partner_category_pmr_4
+#, fuzzy
 msgid "Washing Gold"
-msgstr ""
+msgstr "Branqueo de ouro"
 
 #. module: partner_multi_relation
 #: model:res.partner.category,name:partner_multi_relation.res_partner_category_pmr_11
+#, fuzzy
 msgid "Washing Services"
-msgstr ""
+msgstr "Servizos de branqueo"
 
 #. module: partner_multi_relation
 #: model:res.partner.category,name:partner_multi_relation.res_partner_category_pmr_5
+#, fuzzy
 msgid "Washing Silver"
-msgstr ""
+msgstr "Branqueo de prata"
 
 #. module: partner_multi_relation
 #: model:ir.model.fields,help:partner_multi_relation.field_res_partner_relation_type__handle_invalid_onchange
+#, fuzzy
 msgid ""
 "When adding relations criteria like partner type and category are checked.\n"
 "However when you change the criteria, there might be relations that do not "
 "fit the new criteria.\n"
 "Specify how this situation should be handled."
 msgstr ""
+"Ao engadir relacións, compróbanse criterios como o tipo de socio e a "
+"categoría.\n"
+"No entanto, ao cambiar os criterios, pode haber relacións que non se axusten "
+"aos novos criterios.\n"
+"Especifique como debe xestionarse esta situación."
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation_all.py:0
+#, fuzzy
 msgid "other"
-msgstr ""
+msgstr "outr@"
 
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation_all.py:0
+#, fuzzy
 msgid "this"
-msgstr ""
+msgstr "est@"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Modificado por última vez o"

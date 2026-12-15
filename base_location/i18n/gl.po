@@ -9,32 +9,38 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-11-22 03:38+0000\n"
-"PO-Revision-Date: 2017-11-22 03:38+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 16:06+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_location
 #: model:res.city,name:base_location.demo_brussels_city
+#, fuzzy
 msgid "Brussels"
-msgstr ""
+msgstr "Bruxelas"
 
 #. module: base_location
 #: model:ir.model.fields,help:base_location.field_res_company__country_enforce_cities
+#, fuzzy
 msgid ""
 "Check this box to ensure every address created in that country has a 'City' "
 "chosen in the list of the country's cities."
 msgstr ""
+"Marque esta caixa para asegurarse de que cada enderezo creado nese país teña "
+"unha 'cidade' elixida entre as que se atopan na lista de cidades do país."
 
 #. module: base_location
 #: model:ir.actions.act_window,name:base_location.action_res_city_full
 #: model:ir.ui.menu,name:base_location.locations_menu_cities
+#, fuzzy
 msgid "Cities"
-msgstr ""
+msgstr "Cidades"
 
 #. module: base_location
 #: model:ir.model,name:base_location.model_res_city
@@ -42,49 +48,57 @@ msgstr ""
 #: model:ir.model.fields,field_description:base_location.field_res_partner__city
 #: model:ir.model.fields,field_description:base_location.field_res_users__city
 #: model_terms:ir.ui.view,arch_db:base_location.view_company_form_city
+#, fuzzy
 msgid "City"
-msgstr ""
+msgstr "Cidade"
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_company__city_id
 #: model:ir.model.fields,field_description:base_location.field_res_partner__city_id
 #: model:ir.model.fields,field_description:base_location.field_res_users__city_id
+#, fuzzy
 msgid "City ID"
-msgstr ""
+msgstr "ID da cidade"
 
 #. module: base_location
 #: model_terms:ir.ui.view,arch_db:base_location.view_company_form_city
 #: model_terms:ir.ui.view,arch_db:base_location.view_partner_form
+#, fuzzy
 msgid "City completion"
-msgstr ""
+msgstr "Autocompletado a partir da cidade"
 
 #. module: base_location
 #: model:ir.model,name:base_location.model_res_city_zip
+#, fuzzy
 msgid "City/locations completion object"
-msgstr ""
+msgstr "Obxecto de completado de cidades/localizacións"
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_city__code
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: base_location
 #: model:ir.model,name:base_location.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: base_location
 #: model:ir.model,name:base_location.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_city_zip__country_id
 #: model:ir.model.fields,field_description:base_location.field_res_partner__country_id
 #: model:ir.model.fields,field_description:base_location.field_res_users__country_id
 #: model_terms:ir.ui.view,arch_db:base_location.view_country_search
+#, fuzzy
 msgid "Country"
-msgstr ""
+msgstr "País"
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_city_zip__create_uid
@@ -98,11 +112,13 @@ msgstr "Creado en"
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_city_zip__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: base_location
 #: model_terms:ir.actions.act_window,help:base_location.action_res_city_full
+#, fuzzy
 msgid ""
 "Display and manage the list of all cities that can be assigned to\n"
 "            your partner records. Note that an option can be set on each "
@@ -110,11 +126,16 @@ msgid ""
 "            separately\n"
 "            to enforce any address of it to have a city in this list."
 msgstr ""
+"Mostra e administra a lista de todas as cidades que poden ser \n"
+"asignadas aos seus contactos. Teña en conta que en cada país se pode\n"
+"establecer por separado unha opción para forzar que calquera enderezo\n"
+"dese país teña que ter a cidade cuberta."
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_company__country_enforce_cities
+#, fuzzy
 msgid "Enforce Cities"
-msgstr ""
+msgstr "Forzar cidades"
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_city_zip__id
@@ -133,106 +154,129 @@ msgstr "Última actualización en"
 
 #. module: base_location
 #: model_terms:ir.ui.view,arch_db:base_location.view_partner_form
+#, fuzzy
 msgid "Location completion"
-msgstr ""
+msgstr "Completado de localización"
 
 #. module: base_location
 #: model:ir.actions.act_window,name:base_location.action_zip_tree
+#, fuzzy
 msgid "Locations"
-msgstr ""
+msgstr "Localizacións"
 
 #. module: base_location
 #: model_terms:ir.ui.view,arch_db:base_location.view_city_zip_filter
+#, fuzzy
 msgid "Search zip"
-msgstr ""
+msgstr "Buscar código postal"
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_city_zip__state_id
 #: model:ir.model.fields,field_description:base_location.field_res_partner__state_id
 #: model:ir.model.fields,field_description:base_location.field_res_users__state_id
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: base_location
 #. odoo-python
 #: code:addons/base_location/models/res_partner.py:0
+#, fuzzy
 msgid ""
 "The city of the partner %(partner)s differs from that in location "
 "%(location)s"
-msgstr ""
+msgstr "A cidade do contacto %(partner)s difire da da localización %(location)s"
 
 #. module: base_location
 #. odoo-python
 #: code:addons/base_location/models/res_partner.py:0
+#, fuzzy
 msgid ""
 "The country of the partner %(partner)s differs from that in location "
 "%(location)s"
-msgstr ""
+msgstr "O país do contacto %(partner)s difire do da localización %(location)s"
 
 #. module: base_location
 #. odoo-python
 #: code:addons/base_location/models/res_partner.py:0
+#, fuzzy
 msgid ""
 "The state of the partner %(partner)s differs from that in location "
 "%(location)s"
 msgstr ""
+"A provincia do contacto %(partner)s difire da da localización %(location)s"
 
 #. module: base_location
 #. odoo-python
 #: code:addons/base_location/models/res_partner.py:0
+#, fuzzy
 msgid ""
 "The zip of the partner %(partner)s differs from that in location %(location)s"
 msgstr ""
+"O código postal do contacto %(partner)s difire do da localización %(location)"
+"s"
 
 #. module: base_location
 #: model:ir.model.fields,help:base_location.field_res_company__zip_id
+#, fuzzy
 msgid "Use the city name or the zip code to search the location"
-msgstr ""
+msgstr "Utilice o nome da cidade ou o código postal para buscar a localización"
 
 #. module: base_location
 #: model:ir.model.constraint,message:base_location.constraint_res_city_name_state_country_uniq
+#, fuzzy
 msgid ""
 "You already have a city with that name in the same state.The city must have "
 "a unique name within it's state and it's country"
 msgstr ""
+"Xa ten unha cidade con ese nome na mesma provincia. A cidade debe ter un "
+"nome único para a mesma provincia e país."
 
 #. module: base_location
 #: model:ir.model.constraint,message:base_location.constraint_res_city_zip_name_city_uniq
+#, fuzzy
 msgid ""
 "You already have a zip with that code in the same city. The zip code must be "
 "unique within it's city"
 msgstr ""
+"Xa ten ese código postal na mesma cidade. O código postal debe ser único "
+"para unha mesma cidade."
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_city_zip__name
+#, fuzzy
 msgid "ZIP"
-msgstr ""
+msgstr "C.P."
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_company__zip_id
 #: model:ir.model.fields,field_description:base_location.field_res_partner__zip_id
 #: model:ir.model.fields,field_description:base_location.field_res_users__zip_id
+#, fuzzy
 msgid "ZIP Location"
-msgstr ""
+msgstr "Localización do código postal"
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_partner__zip
 #: model:ir.model.fields,field_description:base_location.field_res_users__zip
 #: model_terms:ir.ui.view,arch_db:base_location.city_zip_form
+#, fuzzy
 msgid "Zip"
-msgstr ""
+msgstr "C.P."
 
 #. module: base_location
 #: model:ir.ui.menu,name:base_location.locations_menu_zips
 #: model_terms:ir.ui.view,arch_db:base_location.view_city_form
 #: model_terms:ir.ui.view,arch_db:base_location.view_res_country_city_better_zip_form
+#, fuzzy
 msgid "Zips"
-msgstr ""
+msgstr "CPs"
 
 #. module: base_location
 #: model:ir.model.fields,field_description:base_location.field_res_city__zip_ids
+#, fuzzy
 msgid "Zips in this city"
-msgstr ""
+msgstr "CPs nesta cidade"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Modificado por última vez o"

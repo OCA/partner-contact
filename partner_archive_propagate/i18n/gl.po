@@ -1,0 +1,239 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* partner_archive_propagate
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:27+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: partner_archive_propagate
+#: model_terms:ir.ui.view,arch_db:partner_archive_propagate.view_archive_propagate_wizard_form
+#, fuzzy
+msgid "Archive"
+msgstr "Arquivar"
+
+#. module: partner_archive_propagate
+#: model_terms:ir.ui.view,arch_db:partner_archive_propagate.view_partner_form_inherit_archive_propagate
+#, fuzzy
+msgid "Archive Contact and Children"
+msgstr "Arquivar o contacto e os fillos"
+
+#. module: partner_archive_propagate
+#. odoo-python
+#: code:addons/partner_archive_propagate/models/res_partner.py:0
+#: model_terms:ir.ui.view,arch_db:partner_archive_propagate.view_archive_propagate_wizard_form
+#, fuzzy
+msgid "Archive Contacts"
+msgstr "Arquivar contactos"
+
+#. module: partner_archive_propagate
+#: model:ir.model,name:partner_archive_propagate.model_res_partner_archive_propagate_wizard
+#, fuzzy
+msgid "Archive partner and children of partner "
+msgstr "Arquivar o contacto e os fillos do contacto "
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner__propagated_from_id
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_users__propagated_from_id
+#, fuzzy
+msgid "Archived Due To"
+msgstr "Arquivado debido a"
+
+#. module: partner_archive_propagate
+#: model_terms:ir.ui.view,arch_db:partner_archive_propagate.view_archive_propagate_wizard_form
+#, fuzzy
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: partner_archive_propagate
+#: model:ir.model,name:partner_archive_propagate.model_res_config_settings
+#, fuzzy
+msgid "Config Settings"
+msgstr "Axustes de configuración"
+
+#. module: partner_archive_propagate
+#: model:ir.model,name:partner_archive_propagate.model_res_partner
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_line__partner_id
+#, fuzzy
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_wizard__line_ids
+#, fuzzy
+msgid "Contacts to archive"
+msgstr "Contactos para arquivar"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_line__create_uid
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_wizard__create_uid
+#, fuzzy
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_line__create_date
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_wizard__create_date
+#, fuzzy
+msgid "Created on"
+msgstr "Creado o"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_line__display_name
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_wizard__display_name
+#, fuzzy
+msgid "Display Name"
+msgstr "Nome para mostrar"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_line__email
+#, fuzzy
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. module: partner_archive_propagate
+#: model_terms:ir.ui.view,arch_db:partner_archive_propagate.view_res_config_settings_partner_archive
+#, fuzzy
+msgid "Force partner archive propagation outside UI"
+msgstr "Forzar a propagación do arquivado de contactos fóra da interface"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_config_settings__partner_archive_force_outside_ui
+#, fuzzy
+msgid "Force propagation outside UI"
+msgstr "Forzar a propagación fóra da interface"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_line__id
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_wizard__id
+#, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,help:partner_archive_propagate.field_res_config_settings__partner_archive_force_outside_ui
+#: model_terms:ir.ui.view,arch_db:partner_archive_propagate.view_res_config_settings_partner_archive
+#, fuzzy
+msgid ""
+"If enabled, archiving a partner via any non-UI method (imports, RPC, "
+"automated) will also archive all descendants and mark them as propagated."
+msgstr ""
+"Se está activado, arquivar un contacto mediante calquera método alleo á "
+"interface (importacións, RPC, automatizado) tamén arquivará todos os "
+"descendentes e marcaráos como propagados."
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_line__write_uid
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_wizard__write_uid
+#, fuzzy
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_line__write_date
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_wizard__write_date
+#, fuzzy
+msgid "Last Updated on"
+msgstr "Última actualización o"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_line__name
+#, fuzzy
+msgid "Name"
+msgstr "Nome"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_wizard__partner_id
+#, fuzzy
+msgid "Partner"
+msgstr "Contacto"
+
+#. module: partner_archive_propagate
+#: model:ir.model,name:partner_archive_propagate.model_res_partner_archive_propagate_line
+#, fuzzy
+msgid "Partner Archive Propagate Line"
+msgstr "Liña de propagación do arquivado de contactos"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_line__phone
+#, fuzzy
+msgid "Phone"
+msgstr "Teléfono"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner__show_prop_wizard_button
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_users__show_prop_wizard_button
+#, fuzzy
+msgid "Show Prop Wizard Button"
+msgstr "Mostrar o botón do asistente de propagación"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,help:partner_archive_propagate.field_res_partner__show_prop_wizard_button
+#: model:ir.model.fields,help:partner_archive_propagate.field_res_users__show_prop_wizard_button
+#, fuzzy
+msgid "Show or hide the wizard button, depending on child_ids"
+msgstr "Mostrar ou agochar o botón do asistente, segundo child_ids"
+
+#. module: partner_archive_propagate
+#. odoo-python
+#: code:addons/partner_archive_propagate/models/res_partner.py:0
+#, fuzzy
+msgid ""
+"Skipped archiving the following contacts because they are linked to active "
+"users: %s"
+msgstr ""
+"Omitiuse o arquivado dos seguintes contactos porque están ligados a usuarios "
+"activos: %s"
+
+#. module: partner_archive_propagate
+#. odoo-python
+#: code:addons/partner_archive_propagate/wizard/archive_propagate_wizard.py:0
+#, fuzzy
+msgid "Skipped contacts linked to active users: %s"
+msgstr "Omitíronse os contactos ligados a usuarios activos: %s"
+
+#. module: partner_archive_propagate
+#. odoo-python
+#: code:addons/partner_archive_propagate/wizard/archive_propagate_wizard.py:0
+#, fuzzy
+msgid "Some contacts were skipped"
+msgstr "Omitíronse algúns contactos"
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,help:partner_archive_propagate.field_res_partner__propagated_from_id
+#: model:ir.model.fields,help:partner_archive_propagate.field_res_users__propagated_from_id
+#, fuzzy
+msgid ""
+"Technical field. Set when this partner was archived automatically because "
+"the source partner was archived. Cleared again when it is unarchived by the "
+"opposite propagation."
+msgstr ""
+"Campo técnico. Establécese cando este contacto se arquivou automaticamente "
+"porque o contacto de orixe foi arquivado. Bórrase de novo cando se "
+"desarquiva mediante a propagación oposta."
+
+#. module: partner_archive_propagate
+#: model_terms:ir.ui.view,arch_db:partner_archive_propagate.view_archive_propagate_wizard_form
+#, fuzzy
+msgid ""
+"The following contact-type descendants will be archived as well.\n"
+"                        Remove any you want to keep active."
+msgstr ""
+"Os seguintes descendentes de tipo contacto tamén se arquivarán.\n"
+"                        Retire os que queira manter activos."
+
+#. module: partner_archive_propagate
+#: model:ir.model.fields,field_description:partner_archive_propagate.field_res_partner_archive_propagate_line__wizard_id
+#, fuzzy
+msgid "Wizard"
+msgstr "Asistente"

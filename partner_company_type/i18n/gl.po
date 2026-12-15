@@ -9,41 +9,47 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-11-21 01:49+0000\n"
-"PO-Revision-Date: 2017-11-21 01:49+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 16:06+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: partner_company_type
 #: model:res.partner.company.type,shortcut:partner_company_type.res_partner_company_type_sa
+#, fuzzy
 msgid "AC"
-msgstr ""
+msgstr "SA"
 
 #. module: partner_company_type
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner_company_type__shortcut
+#, fuzzy
 msgid "Abbreviation"
-msgstr ""
+msgstr "Abreviatura"
 
 #. module: partner_company_type
 #: model:res.partner.company.type,name:partner_company_type.res_partner_company_type_sa
+#, fuzzy
 msgid "Anonymous Company"
-msgstr ""
+msgstr "Sociedade anónima"
 
 #. module: partner_company_type
 #: model:ir.actions.act_window,name:partner_company_type.res_partner_company_type_act_window
 #: model:ir.ui.menu,name:partner_company_type.menu_partner_company_type
 #: model_terms:ir.ui.view,arch_db:partner_company_type.res_partner_company_type_form_view
+#, fuzzy
 msgid "Company Types"
-msgstr ""
+msgstr "Tipos de sociedade"
 
 #. module: partner_company_type
 #: model:ir.model,name:partner_company_type.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: partner_company_type
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner_company_type__create_uid
@@ -57,8 +63,9 @@ msgstr "Creado en"
 
 #. module: partner_company_type
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner_company_type__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: partner_company_type
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner_company_type__id
@@ -78,23 +85,27 @@ msgstr "Última actualización en"
 #. module: partner_company_type
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner__partner_company_type_id
 #: model:ir.model.fields,field_description:partner_company_type.field_res_users__partner_company_type_id
+#, fuzzy
 msgid "Legal Form"
-msgstr ""
+msgstr "Forma xurídica"
 
 #. module: partner_company_type
 #: model:ir.model,name:partner_company_type.model_res_partner_company_type
+#, fuzzy
 msgid "Partner Company Type"
-msgstr ""
+msgstr "Tipo de sociedade do contacto"
 
 #. module: partner_company_type
 #: model:ir.model.constraint,message:partner_company_type.constraint_res_partner_company_type_name_uniq
+#, fuzzy
 msgid "Partner Company Type already exists!"
-msgstr ""
+msgstr "O tipo de empresa asociada xa existe!"
 
 #. module: partner_company_type
 #: model:ir.model.fields,field_description:partner_company_type.field_res_partner_company_type__name
+#, fuzzy
 msgid "Title"
-msgstr ""
+msgstr "Título"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Modificado por última vez o"
