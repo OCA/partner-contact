@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2015-2016 Akretion (Alexis de Lattre <alexis.delattre@akretion.com>)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl-3). -->
+<odoo noupdate="1">
+    <record id="google_maps" model="map.website">
+        <field name="name">Google Maps</field>
+        <field
+            name="address_url"
+        >https://www.google.com/maps/search/?api=1&amp;query={ADDRESS}</field>
+        <field
+            name="lat_lon_url"
+        >https://www.google.com/maps/search/?api=1&amp;query={LATITUDE}%2C{LONGITUDE}</field>
+        <field
+            name="route_address_url"
+        >https://www.google.com/maps/dir/?api=1&amp;origin={START_ADDRESS}&amp;destination={DEST_ADDRESS}&amp;travelmode=driving</field>
+        <field
+            name="route_lat_lon_url"
+        >https://www.google.com/maps/dir/?api=1&amp;origin={START_LATITUDE}%2C{START_LONGITUDE}&amp;destination={DEST_LATITUDE}%2C{DEST_LONGITUDE}&amp;travelmode=driving</field>
+    </record>
+    <record id="openstreetmap" model="map.website">
+        <field name="name">OpenStreetMap</field>
+        <field
+            name="address_url"
+        >https://www.openstreetmap.org/search?query={ADDRESS}</field>
+        <field
+            name="lat_lon_url"
+        >https://www.openstreetmap.org/?zoom=15&amp;mlat={LATITUDE}&amp;mlon={LONGITUDE}</field>
+        <field
+            name="route_lat_lon_url"
+        >https://www.openstreetmap.org/directions/?engine=fossgis_osrm_car&amp;route={START_LATITUDE},{START_LONGITUDE};{DEST_LATITUDE},{DEST_LONGITUDE}</field>
+    </record>
+    <record id="bing_maps" model="map.website">
+        <field name="name">Bing Maps</field>
+        <field name="address_url">https://www.bing.com/maps?where1={ADDRESS}</field>
+        <field
+            name="lat_lon_url"
+        >https://www.bing.com/maps?cp={LATITUDE}~{LONGITUDE}&amp;lvl=15</field>
+    </record>
+    <record id="here" model="map.website">
+        <field name="name">HERE WeGo</field>
+        <field
+            name="lat_lon_url"
+        >https://share.here.com/l/{LATITUDE},{LONGITUDE}?z=15&amp;p=yes</field>
+        <field
+            name="route_lat_lon_url"
+        >https://share.here.com/r/{START_LATITUDE},{START_LONGITUDE}/{DEST_LATITUDE},{DEST_LONGITUDE}?m=d</field>
+    </record>
+    <record id="mapquest" model="map.website">
+        <field name="name">MapQuest</field>
+        <field name="address_url">https://www.mapquest.com/search/{ADDRESS}</field>
+        <field
+            name="lat_lon_url"
+        >https://www.mapquest.com/latlng/{LATITUDE},{LONGITUDE}</field>
+    </record>
+</odoo>
