@@ -9,8 +9,12 @@ import isodate
 
 from odoo import api, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools.business_data import split_vat
 
-from odoo.addons.base.models.res_partner import EU_EXTRA_VAT_CODES
+from odoo.addons.base.models.res_partner import (
+    EU_EXTRA_VAT_CODES,
+    EU_EXTRA_VAT_CODES_INV,
+)
 
 _logger = logging.getLogger(__name__)
 
@@ -69,7 +73,7 @@ class ResPartner(models.Model):
         res = {}
         try:
             result = check_vies(vat)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - VIES client errors are diverse
             _logger.warning("Failed to query VIES: %s", e)
             self._vies_notify("danger", self.env._("Failed to query VIES.\n%s", e))
             if raise_if_fail:
@@ -88,7 +92,15 @@ class ResPartner(models.Model):
             res.update(self._parse_vies_address(result.address))
             # Get country by country code
             country = self.env["res.country"].search(
-                [("code", "ilike", result.countryCode)]
+                [
+                    (
+                        "code",
+                        "ilike",
+                        EU_EXTRA_VAT_CODES_INV.get(
+                            result.countryCode, result.countryCode
+                        ),
+                    )
+                ]
             )
             if country:
                 res["country_id"] = country[0].id
@@ -107,21 +119,27 @@ class ResPartner(models.Model):
         vat = (self.vat or "").strip().upper()
         if not vat or not self.is_company:
             return {}
-        vat_country, _vat_number = self._split_vat(vat)
+        vat_country, _vat_number = split_vat(vat)
         country = self.country_id
         if vat_country:
             # A country prefix in the VAT wins over the partner's country
             country = (
                 self.env["res.country"].search(
-                    [("code", "=ilike", vat_country)], limit=1
+                    [
+                        (
+                            "code",
+                            "=ilike",
+                            EU_EXTRA_VAT_CODES_INV.get(vat_country, vat_country),
+                        )
+                    ],
+                    limit=1,
                 )
                 or country
             )
         if not country:
             return {}
         try:
-            # _run_vat_checks also prefixes unprefixed VATs from EU_PREFIX
-            # countries, e.g. a Portuguese '516094564' -> 'PT516094564'
+            # Use Odoo's VAT validation and normalization before querying VIES.
             vat_full, country_code = self._run_vat_checks(
                 country, vat, validation="error"
             )
@@ -134,7 +152,13 @@ class ResPartner(models.Model):
             and country_code not in EU_EXTRA_VAT_CODES.values()
         ):
             return {}
-        return self._get_vies_data(vat_full)
+        # VIES requires a prefix even when Odoo stores a national VAT number.
+        prefix = EU_EXTRA_VAT_CODES.get(country_code, country_code)
+        vies_vat = vat_full if vat_full.startswith(prefix) else prefix + vat_full
+        result = self._get_vies_data(vies_vat)
+        if result:
+            result["vat"] = vat_full
+        return result
 
     def _vies_populate(self):
         for partner in self:
