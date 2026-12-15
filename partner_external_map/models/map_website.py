@@ -37,33 +37,18 @@ class MapWebsite(models.Model):
     sequence = fields.Integer(default=10)
 
     @api.model
+    def _get_default_website(self, parameter):
+        website_id = self.env["ir.config_parameter"].sudo().get_param(parameter)
+        if website_id and website_id.isdecimal():
+            return self.search([("id", "=", int(website_id))], limit=1)
+        return self.browse()
+
+    @api.model
     def get_default_map_website(self):
-        default_map_website_id = (
-            self.env["ir.config_parameter"]
-            .sudo()
-            .get_param("partner_external_map.default_map_website_id")
-        )
-        if default_map_website_id:
-            default_map_website = self.env["map.website"].browse(
-                int(default_map_website_id)
-            )
-            if default_map_website:
-                return default_map_website
-        # Don't return the first map website found, to allow
-        # prompting the user to choose one deliberately / consiously
-        return False
+        return self._get_default_website("partner_external_map.default_map_website_id")
 
     @api.model
     def get_default_route_map_website(self):
-        default_route_map_website_id = (
-            self.env["ir.config_parameter"]
-            .sudo()
-            .get_param("partner_external_map.default_route_map_website_id")
+        return self._get_default_website(
+            "partner_external_map.default_route_map_website_id"
         )
-        if default_route_map_website_id:
-            default_route_map_website = self.env["map.website"].browse(
-                int(default_route_map_website_id)
-            )
-            if default_route_map_website:
-                return default_route_map_website
-        return False

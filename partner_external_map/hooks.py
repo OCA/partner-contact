@@ -13,17 +13,14 @@ def set_default_map_settings(env):
     before loading map_website_data.xml, so it would not be able to set a
     value"""
     user_model = env["res.users"]
-    users = user_model.search([("context_map_website_id", "=", False)])
     logger.info("Updating user settings for maps...")
-    users.write(
-        {
-            "context_map_website_id": user_model._default_map_website().id,
-            "context_route_map_website_id": (
-                user_model._default_route_map_website().id
-            ),
-        }
-    )
-    # Update the starting partner this way that is faster
+    for field, website in (
+        ("context_map_website_id", user_model._default_map_website()),
+        ("context_route_map_website_id", user_model._default_route_map_website()),
+    ):
+        users = user_model.search([(field, "=", False)])
+        users.write({field: website.id})
+    user_model.flush_model(["context_route_start_partner_id", "partner_id"])
     env.cr.execute(
         """
         UPDATE res_users
@@ -31,3 +28,4 @@ def set_default_map_settings(env):
         WHERE context_route_start_partner_id IS NULL;
         """
     )
+    user_model.invalidate_model(["context_route_start_partner_id"])

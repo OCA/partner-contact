@@ -10,4 +10,5 @@
   - Bhavesh Heliconia
 - [Onestein](https://onestein.nl)
   - Dennis Sluijk
-
+- [uncannycs](https://github.com/uncannycs)
+- [zurbaran](https://github.com/zurbaran)

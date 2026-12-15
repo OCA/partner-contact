@@ -8,13 +8,13 @@ map or the route to the address of the partner.
   itinerary map from the start address configured in the preferences of
   the user to the address of the partner.
 
-This module supports several map websites:
+The default providers support the following links:
 
-- Google Maps \<https://www.google.com/maps\>
-- OpenStreetMap \<https://www.openstreetmap.org/\>
-- Bing Maps \<https://www.bing.com/maps/\>
-- Here Maps \<https://www.here.com/\>
-- MapQuest \<http://www.mapquest.com/\>
+- Google Maps supports maps and routes by address or coordinates.
+- OpenStreetMap supports maps by address or coordinates and routes by
+  coordinates.
+- Bing Maps and MapQuest support maps by address or coordinates.
+- HERE WeGo supports maps and routes by coordinates.
 
-If partner has the latitude and longitude information, Odoo will use
-that information instead of the address.
+Coordinates take priority when available for all required locations.
+Odoo treats a pair of zero coordinates as an unset location.

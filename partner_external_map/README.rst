@@ -42,19 +42,16 @@ map or the route to the address of the partner.
   itinerary map from the start address configured in the preferences of
   the user to the address of the partner.
 
-This module supports several map websites:
+The default providers support the following links:
 
-- Google Maps
-  <`https://www.google.com/maps\\> <https://www.google.com/maps\>>`__
-- OpenStreetMap
-  <`https://www.openstreetmap.org/\\> <https://www.openstreetmap.org/\>>`__
-- Bing Maps
-  <`https://www.bing.com/maps/\\> <https://www.bing.com/maps/\>>`__
-- Here Maps <`https://www.here.com/\\> <https://www.here.com/\>>`__
-- MapQuest <`http://www.mapquest.com/\\> <http://www.mapquest.com/\>>`__
+- Google Maps supports maps and routes by address or coordinates.
+- OpenStreetMap supports maps by address or coordinates and routes by
+  coordinates.
+- Bing Maps and MapQuest support maps by address or coordinates.
+- HERE WeGo supports maps and routes by coordinates.
 
-If partner has the latitude and longitude information, Odoo will use
-that information instead of the address.
+Coordinates take priority when available for all required locations.
+Odoo treats a pair of zero coordinates as an unset location.
 
 **Table of contents**
 
@@ -71,7 +68,14 @@ authors of the module, so that the module can be updated with more
 pre-configured map websites.
 
 To configure the default map website go to *Settings > General Settings
-> Default External Map*
+> Default External Map*.
+
+On upgrade, only unchanged provider defaults are replaced. Custom URLs
+are preserved. The old HERE address link no longer runs a search, and
+the MapQuest directions links no longer populate the route stops. Users
+who relied on these links can choose another provider in their
+preferences. No address is redirected to a different provider
+automatically.
 
 Usage
 =====
@@ -134,6 +138,9 @@ Contributors
 - `Onestein <https://onestein.nl>`__
 
   - Dennis Sluijk
+
+- `uncannycs <https://github.com/uncannycs>`__
+- `zurbaran <https://github.com/zurbaran>`__
 
 Maintainers
 -----------

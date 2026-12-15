@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
-<title>README.rst</title>
+<title>Partner External Maps</title>
 <style type="text/css">
 
 /*
@@ -385,19 +385,16 @@ regular map on the address of the partner, and another one to open an
 itinerary map from the start address configured in the preferences of
 the user to the address of the partner.</li>
 </ul>
-<p>This module supports several map websites:</p>
+<p>The default providers support the following links:</p>
 <ul class="simple">
-<li>Google Maps
-&lt;<a class="reference external" href="https://www.google.com/maps&gt;">https://www.google.com/maps\&gt;</a></li>
-<li>OpenStreetMap
-&lt;<a class="reference external" href="https://www.openstreetmap.org/&gt;">https://www.openstreetmap.org/\&gt;</a></li>
-<li>Bing Maps
-&lt;<a class="reference external" href="https://www.bing.com/maps/&gt;">https://www.bing.com/maps/\&gt;</a></li>
-<li>Here Maps &lt;<a class="reference external" href="https://www.here.com/&gt;">https://www.here.com/\&gt;</a></li>
-<li>MapQuest &lt;<a class="reference external" href="http://www.mapquest.com/&gt;">http://www.mapquest.com/\&gt;</a></li>
+<li>Google Maps supports maps and routes by address or coordinates.</li>
+<li>OpenStreetMap supports maps by address or coordinates and routes by
+coordinates.</li>
+<li>Bing Maps and MapQuest support maps by address or coordinates.</li>
+<li>HERE WeGo supports maps and routes by coordinates.</li>
 </ul>
-<p>If partner has the latitude and longitude information, Odoo will use
-that information instead of the address.</p>
+<p>Coordinates take priority when available for all required locations.
+Odoo treats a pair of zero coordinates as an unset location.</p>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
@@ -421,7 +418,13 @@ configuration information of your additional map websites to one of the
 authors of the module, so that the module can be updated with more
 pre-configured map websites.</p>
 <p>To configure the default map website go to <em>Settings &gt; General Settings
-&gt; Default External Map</em></p>
+&gt; Default External Map</em>.</p>
+<p>On upgrade, only unchanged provider defaults are replaced. Custom URLs
+are preserved. The old HERE address link no longer runs a search, and
+the MapQuest directions links no longer populate the route stops. Users
+who relied on these links can choose another provider in their
+preferences. No address is redirected to a different provider
+automatically.</p>
 </div>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-2">Usage</a></h2>
@@ -483,6 +486,8 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <li>Dennis Sluijk</li>
 </ul>
 </li>
+<li><a class="reference external" href="https://github.com/uncannycs">uncannycs</a></li>
+<li><a class="reference external" href="https://github.com/zurbaran">zurbaran</a></li>
 </ul>
 </div>
 <div class="section" id="maintainers">

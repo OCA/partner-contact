@@ -38,7 +38,14 @@ class ResUsers(models.Model):
             limit=1,
         )
 
-    # begin with context_ to allow user to change it by himself
+    @property
+    def SELF_WRITEABLE_FIELDS(self):
+        return super().SELF_WRITEABLE_FIELDS + [
+            "context_map_website_id",
+            "context_route_map_website_id",
+            "context_route_start_partner_id",
+        ]
+
     context_map_website_id = fields.Many2one(
         "map.website",
         string="Map Website",

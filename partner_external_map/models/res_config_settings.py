@@ -8,14 +8,12 @@ class ResConfigSettings(models.TransientModel):
     # apply it as the default for existing users
     map_website_id = fields.Many2one(
         comodel_name="map.website",
-        string="Map Website",
         config_parameter="partner_external_map.default_map_website_id",
         domain=["|", ("address_url", "!=", False), ("lat_lon_url", "!=", False)],
     )
 
     route_map_website_id = fields.Many2one(
         comodel_name="map.website",
-        string="Route Map Website",
         config_parameter="partner_external_map.default_route_map_website_id",
         domain=[
             "|",

@@ -3,6 +3,8 @@
 # Copyright 2016 Pedro M. Baeza <pedro.baeza@tecnativa.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from urllib.parse import quote
+
 from odoo import api, models
 from odoo.exceptions import UserError
 
@@ -23,6 +25,8 @@ class ResPartner(models.Model):
             addr.append(self.city)
         if self.state_id:
             addr.append(self.state_id.name)
+        if self.zip:
+            addr.append(self.zip)
         if self.country_id:
             addr.append(self.country_id.name)
         if not addr:
@@ -39,13 +43,15 @@ class ResPartner(models.Model):
                     value = f"{value:.5f}"
                 else:
                     value = ""
-            url = url.replace(key, value)
+            url = url.replace(key, quote(value, safe=""))
         return url
+
+    def _has_map_coordinates(self):
+        # Odoo uses (0, 0) for an unset location. Either axis can be zero.
+        return bool(self.partner_latitude or self.partner_longitude)
 
     def open_map(self):
         self.ensure_one()
-        # First try to get the default map website defined in the system parameters,
-        # otherwise prompt the user to set one.
         map_website = self.env.user.context_map_website_id
         if not map_website:
             map_website = self.env["map.website"].get_default_map_website()
@@ -55,9 +61,7 @@ class ResPartner(models.Model):
                     "Missing map provider: you should set it in your preferences."
                 )
             )
-        # Since v13, fields partner_latitude and partner_longitude are
-        # in the "base" module
-        if map_website.lat_lon_url and self.partner_latitude and self.partner_longitude:
+        if map_website.lat_lon_url and self._has_map_coordinates():
             url = self._prepare_url(
                 map_website.lat_lon_url,
                 {
@@ -86,8 +90,6 @@ class ResPartner(models.Model):
     def open_route_map(self):
         self.ensure_one()
         map_website = self.env.user.context_route_map_website_id
-        # First try to get the default route map website defined in the
-        # system parameters, otherwise prompt the user to set one.
         if not map_website:
             map_website = self.env["map.website"].get_default_route_map_website()
         if not map_website:
@@ -106,12 +108,10 @@ class ResPartner(models.Model):
         start_partner = self.env.user.context_route_start_partner_id
         if (
             map_website.route_lat_lon_url
-            and self.partner_latitude
-            and self.partner_longitude
-            and start_partner.partner_latitude
-            and start_partner.partner_longitude
+            and self._has_map_coordinates()
+            and start_partner._has_map_coordinates()
         ):
-            url = self._prepare_url(  # pragma: no cover
+            url = self._prepare_url(
                 map_website.route_lat_lon_url,
                 {
                     "{START_LATITUDE}": start_partner.partner_latitude,
