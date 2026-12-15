@@ -1,0 +1,21 @@
+[project]
+name = "odoo-addons-oca-partner-contact"
+version = "20.0.20261215.0"
+dependencies = [
+    "odoo-addon-base_location==20.0.*",
+    "odoo-addon-partner_capital==20.0.*",
+    "odoo-addon-partner_category_security==20.0.*",
+    "odoo-addon-partner_contact_access_link==20.0.*",
+    "odoo-addon-partner_contact_department==20.0.*",
+    "odoo-addon-partner_contact_gender==20.0.*",
+    "odoo-addon-partner_contact_personal_information_page==20.0.*",
+    "odoo-addon-partner_employee_quantity==20.0.*",
+    "odoo-addon-partner_firstname==20.0.*",
+    "odoo-addon-partner_industry_secondary==20.0.*",
+    "odoo-addon-partner_title==20.0.*",
+]
+classifiers=[
+    "Programming Language :: Python",
+    "Framework :: Odoo",
+    "Framework :: Odoo :: 20.0",
+]
