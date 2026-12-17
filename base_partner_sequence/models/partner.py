@@ -14,6 +14,21 @@ class ResPartner(models.Model):
 
     # Configure field not to be copied by default
     ref = fields.Char(copy=False)
+    ref_readonly = fields.Boolean(compute="_compute_ref_readonly")
+
+    @api.depends("company_id", "is_company", "parent_id")
+    @api.depends_context("company")
+    def _compute_ref_readonly(self):
+        for rec in self:
+            ref_readonly = False
+            if (
+                not rec.is_company
+                and rec.parent_id
+                or (rec.company_id and rec.company_id.partner_ref_readonly)
+                or self.env.company.partner_ref_readonly
+            ):
+                ref_readonly = True
+            rec.ref_readonly = ref_readonly
 
     def _get_next_ref(self, vals=None):
         return self.env["ir.sequence"].next_by_code("res.partner")

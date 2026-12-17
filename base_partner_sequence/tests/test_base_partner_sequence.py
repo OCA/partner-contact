@@ -80,3 +80,25 @@ class TestBasePartnerSequence(BaseCommon):
         contact.write({"parent_id": False})
         self.assertTrue(contact.ref)
         self.assertFalse(contact.ref == self.partner.ref)
+
+    def test_ref_readonly(self):
+        company_partner = self.env["res.partner"].create(
+            {"name": "Company", "is_company": True}
+        )
+        contact = self.env["res.partner"].create(
+            {"name": "Contact", "parent_id": company_partner.id}
+        )
+        self.env.company.partner_ref_readonly = False
+        self.assertFalse(company_partner.ref_readonly)
+        # Contacts of a company always take the reference of the company
+        self.assertTrue(contact.ref_readonly)
+        self.env.company.partner_ref_readonly = True
+        company_partner.invalidate_recordset(["ref_readonly"])
+        self.assertTrue(company_partner.ref_readonly)
+
+    def test_ref_readonly_setting(self):
+        settings = self.env["res.config.settings"].create(
+            {"partner_ref_readonly": True}
+        )
+        settings.execute()
+        self.assertTrue(self.env.company.partner_ref_readonly)

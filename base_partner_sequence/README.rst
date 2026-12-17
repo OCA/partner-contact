@@ -44,6 +44,9 @@ modified from the commercial partner.
 No references are assigned for contacts such as shipping and invoice
 addresses.
 
+A setting in Settings > General Settings > Contacts makes the partner
+reference read-only, so that it can only be set by the sequence.
+
 **Table of contents**
 
 .. contents::
