@@ -9,6 +9,7 @@ import isodate
 
 from odoo import api, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import config
 from odoo.tools.business_data import split_vat
 
 from odoo.addons.base.models.res_partner import (
@@ -116,6 +117,12 @@ class ResPartner(models.Model):
 
     def _vies_fetch_result(self):
         self.ensure_one()
+        if config["test_enable"] and not self.env.context.get(
+            "test_partner_data_vies_populator"
+        ):
+            # Partner create/write hooks run in other addons' tests too. Do not
+            # call external services there unless the test explicitly opts in.
+            return {}
         vat = (self.vat or "").strip().upper()
         if not vat or not self.is_company:
             return {}
