@@ -4,7 +4,8 @@
 
 from unittest.mock import MagicMock, patch
 
-from odoo.tests import Form, TransactionCase
+from odoo.tests import Form, TransactionCase, tagged
+from odoo.tools import mute_logger
 
 
 def mocked_check_vies(vat):
@@ -45,9 +46,12 @@ class TestPartnerCreateByVAT(TransactionCase):
             side_effect=mocked_check_vies,
         )
         cls.patcher.start()
-        # Context needed for compatibility with
-        # partner_country_state_required.
-        cls.partner_model = cls.env["res.partner"].with_context(no_state_required=True)
+        # no_state_required is needed for compatibility with
+        # partner_country_state_required; test_partner_data_vies_populator opts into the
+        # mocked VIES lookups while running under Odoo's test mode.
+        cls.partner_model = cls.env["res.partner"].with_context(
+            no_state_required=True, test_partner_data_vies_populator=True
+        )
         cls.be_country_id = cls.env.ref("base.be").id
         cls.sample_1 = {
             "name": "SA ODOO",
@@ -160,6 +164,20 @@ class TestPartnerCreateByVAT(TransactionCase):
         self.assertEqual(partner.country_id.code, self.sample_1["country_code"])
         self.assertEqual(partner.vat, "BE0477472701")
 
+    def test_vies_disabled_in_tests_without_opt_in(self):
+        """Partners created by other addons' tests do not query VIES."""
+        partner_model = self.env["res.partner"].with_context(no_state_required=True)
+        with patch(
+            "odoo.addons.partner_data_vies_populator.models.res_partner.check_vies",
+            side_effect=mocked_check_vies,
+        ) as check_vies_mock:
+            partner = partner_model.create(
+                {"name": "No Enrichment", "is_company": True}
+            )
+            partner.vat = "BE0477472701"
+        check_vies_mock.assert_not_called()
+        self.assertEqual(partner.name, "No Enrichment")
+
     def test_write_vat(self):
         # Setting the VAT on an existing partner populates the VIES data
         partner = self.partner_model.create(
@@ -185,3 +203,25 @@ class TestPartnerCreateByVAT(TransactionCase):
         with Form(partner) as partner_form:
             partner_form.vat = "GT1234567 - 1"
             self.assertEqual(partner_form.name, partner.name)
+
+
+@tagged("external", "post_install", "-at_install", "-standard")
+class TestPartnerViesLive(TransactionCase):
+    # zeep warns that the HTTPS WSDL publishes an HTTP SOAP address.
+    @mute_logger("zeep.wsdl.bindings.soap")
+    def test_live_vies_lookup(self):
+        """A company partner created with a VAT is enriched by VIES."""
+        partner_model = self.env["res.partner"].with_context(
+            no_state_required=True, test_partner_data_vies_populator=True
+        )
+        partner = partner_model.create(
+            {
+                "name": "To Replace",
+                "is_company": True,
+                "vat": "nl001172359b01",
+            }
+        )
+        self.assertEqual(partner.vat, "NL001172359B01")
+        self.assertEqual(partner.country_id.code, "NL")
+        self.assertNotEqual(partner.name, "To Replace")
+        self.assertTrue(partner.street)
