@@ -8,10 +8,12 @@
         </field>
         <field name="model">res.partner.company.type</field>
         <field name="arch" type="xml">
-            <form string="Company Types">
+            <form string="Legal Entity Types">
                 <group col="4">
                     <field name="name" />
                     <field name="shortcut" />
+                    <field name="country_ids" widget="many2many_tags" />
+                    <field name="state_ids" widget="many2many_tags" />
                 </group>
             </form>
         </field>
@@ -24,6 +26,8 @@
         <field name="arch" type="xml">
             <search>
                 <field name="name" />
+                <field name="shortcut" />
+                <field name="country_ids" />
             </search>
         </field>
     </record>
@@ -36,11 +40,13 @@
             <list>
                 <field name="name" />
                 <field name="shortcut" />
+                <field name="country_ids" widget="many2many_tags" />
+                <field name="state_ids" widget="many2many_tags" />
             </list>
         </field>
     </record>
     <record id="res_partner_company_type_act_window" model="ir.actions.act_window">
-        <field name="name">Company Types</field>
+        <field name="name">Legal Entity Types</field>
         <field name="res_model">res.partner.company.type</field>
         <field name="view_mode">list,form</field>
         <field name="domain">[]</field>
@@ -49,7 +55,7 @@
     <menuitem
         id="menu_partner_company_type"
         action="res_partner_company_type_act_window"
-        name="Company Types"
+        name="Legal Entity Types"
         parent="contacts.res_partner_menu_config"
     />
 </odoo>
