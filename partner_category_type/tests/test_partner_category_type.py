@@ -8,103 +8,76 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestResPartnerCategory(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        # Create base test categories
-        cls.category_parent = cls.env["res.partner.category"].create(
-            {
-                "name": "Parent Category",
-            }
-        )
-        cls.category_child = cls.env["res.partner.category"].create(
-            {
-                "name": "Child Category",
-                "parent_id": cls.category_parent.id,
-            }
-        )
-
-    def test_01_default_category_type(self):
-        """Test that new categories get the default generic type"""
-        category_model = self.env["res.partner.category"]
-        default_type = category_model._get_default_category_type()
-        self.assertEqual(default_type, "generic")
-
-        new_category = category_model.create(
-            {
-                "name": "Test Category",
-            }
-        )
-        self.assertEqual(new_category.category_type, "generic")
-
-    def test_02_parent_child_category_type(self):
-        """Test that child categories inherit parent's type"""
-        # Change parent category type
-        self.category_parent.category_type = "generic"
-        # Check that child category inherits the type
-        self.assertEqual(self.category_child.category_type, "generic")
-
-    def test_03_category_type_constraint(self):
-        """Test constraint preventing different types between parent and child"""
-        with self.assertRaises(ValidationError):
-            self.category_parent.category_type = "generic"
-            self.env["res.partner.category"].create(
-                {
-                    "name": "Invalid Child Category",
-                    "parent_id": self.category_parent.id,
-                    "category_type": "test",  # Different from parent's 'generic' type
-                }
-            )
-
-    def test_04_change_parent_category_type(self):
-        """Test that changing parent category type updates all children"""
-        parent = self.env["res.partner.category"].create({"name": "Parent"})
-        child1 = self.env["res.partner.category"].create(
-            {"name": "Child 1", "parent_id": parent.id}
-        )
-        child2 = self.env["res.partner.category"].create(
-            {"name": "Child 2", "parent_id": child1.id}
-        )
-        # Replaces the selection in the field definition of category_type
-        with mock.patch.object(
-            type(parent),
+        cls.Category = cls.env["res.partner.category"]
+        cls.selection_patch = mock.patch.object(
+            type(cls.Category),
             "_get_category_type_selection",
-            [("generic", "Generic"), ("test", "Test")],
-        ):
-            parent.category_type = "test"
-            self.assertEqual(child1.category_type, "test")
-            self.assertEqual(child2.category_type, "test")
-
-    def test_05_compute_category_type(self):
-        """Test computation of category type based on parent"""
-        # Create standalone category
-        standalone = self.env["res.partner.category"].create(
-            {
-                "name": "Standalone",
-            }
+            lambda self: [("generic", "Generic"), ("test", "Test")],
         )
 
-        # Verify it gets default type
-        self.assertEqual(standalone.category_type, "generic")
+    def test_default_and_inherited_type(self):
+        parent = self.Category.create({"name": "Parent"})
+        self.assertEqual(parent.category_type, "generic")
+        with self.selection_patch:
+            other = self.Category.create({"name": "Other", "category_type": "test"})
+            child = self.Category.create({"name": "Child", "parent_id": parent.id})
+            child.parent_id = other
+            self.assertEqual(child.category_type, "test")
+            child.parent_id = parent
+            self.assertEqual(child.category_type, "generic")
+            child.parent_id = False
+            self.assertEqual(child.category_type, "generic")
 
-        # Set as child of existing category
-        standalone.parent_id = self.category_parent.id
+    def test_create_inherits_parent_type(self):
+        with self.selection_patch:
+            root = self.Category.create({"name": "Root"})
+            other = self.Category.create({"name": "Other", "category_type": "test"})
+            for vals_list, expected in (
+                ([{"name": "C1", "parent_id": other.id}], ["test"]),
+                (
+                    [
+                        {"name": "C2", "parent_id": other.id},
+                        {"name": "R2"},
+                        {"name": "C3", "parent_id": root.id},
+                        {"name": "R3", "category_type": "test"},
+                    ],
+                    ["test", "generic", "generic", "test"],
+                ),
+            ):
+                with self.subTest(expected=expected):
+                    records = self.Category.create(vals_list)
+                    self.assertEqual(records.mapped("category_type"), expected)
 
-        # Verify type is inherited from parent
-        self.assertEqual(standalone.category_type, self.category_parent.category_type)
+    def test_parent_type_propagates_to_descendants(self):
+        with self.selection_patch:
+            parents = self.Category.create([{"name": "P1"}, {"name": "P2"}])
+            children = self.Category.create(
+                [{"name": "C1", "parent_id": parents[0].id}]
+                + [{"name": "C2", "parent_id": parents[1].id}]
+            )
+            grandchild = self.Category.create(
+                {"name": "G1", "parent_id": children[0].id}
+            )
+            parents.category_type = "test"
+            self.assertEqual(children.mapped("category_type"), ["test", "test"])
+            self.assertEqual(grandchild.category_type, "test")
 
-        # Remove parent to test default category assignment
-        standalone.parent_id = False
-
-        # Force recompute of category_type
-        standalone.invalidate_recordset(["category_type"])
-        standalone._compute_category_type()
-
-        # Verify it returns to default category type
-        self.assertEqual(standalone.category_type, "generic")
-
-    def test_06_get_category_type_selection(self):
-        """Test _get_category_type_selection method"""
-        category_model = self.env["res.partner.category"]
-        selection = category_model._get_category_type_selection()
-        self.assertIn(("generic", "Generic"), selection)
+    def test_type_must_match_parent(self):
+        parent = self.Category.create({"name": "Parent"})
+        with self.selection_patch:
+            with self.assertRaisesRegex(ValidationError, "different type"):
+                self.Category.create(
+                    {
+                        "name": "Invalid Child",
+                        "parent_id": parent.id,
+                        "category_type": "test",
+                    }
+                )
+            child = self.Category.create({"name": "Child", "parent_id": parent.id})
+            with self.assertRaisesRegex(ValidationError, "different type"):
+                child.category_type = "test"
