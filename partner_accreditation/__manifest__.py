@@ -4,9 +4,8 @@
 
 {
     "name": "Partner Accreditation",
-    "summary": """
-        Add Accreditation to Partners""",
-    "version": "19.0.1.0.0",
+    "summary": """Add Accreditation to Partners""",
+    "version": "20.0.1.0.0",
     "category": "Partner",
     "website": "https://github.com/OCA/partner-contact",
     "author": "Coop IT Easy SC, Odoo Community Association (OCA)",
@@ -18,7 +17,7 @@
     "data": [
         "views/res_partner_accreditation_view.xml",
         "views/res_partner_view.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
     ],
     "demo": [],
     "qweb": [],
