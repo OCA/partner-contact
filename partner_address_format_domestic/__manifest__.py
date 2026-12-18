@@ -3,7 +3,7 @@
 {
     "name": "Partner Address Format Domestic",
     "summary": "Override address format for domestic partners",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Quartile, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/partner-contact",
     "depends": ["base"],
