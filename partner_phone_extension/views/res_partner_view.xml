@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Add phone number extension fields for partner -->
+    <record id="view_partner_simple_form" model="ir.ui.view">
+        <field name="name">view.partner.simple.number.extension.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_simple_form" />
+        <field name="arch" type="xml">
+            <field name="phone" position="after">
+                <field name="phone_extension" string="Extn." />
+            </field>
+        </field>
+    </record>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">view.partner.number.extension.form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div//field[@name='phone']" position="after">
+                <field name="phone_extension" class="ms-2 w-25" placeholder="Extn." />
+            </xpath>
+            <xpath
+                expr="//field[@name='child_ids']/kanban//div[@t-if='record.phone.raw_value']"
+                position="inside"
+            >
+                <t t-if="record.phone_extension.raw_value">
+                    Ext:
+                    <field name="phone_extension" />
+                </t>
+            </xpath>
+            <xpath
+                expr="//field[@name='child_ids']/form//field[@name='phone']"
+                position="after"
+            >
+                <field name="phone_extension" class="ms-2 w-25" placeholder="Extn." />
+            </xpath>
+        </field>
+    </record>
+</odoo>
