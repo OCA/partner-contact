@@ -17,8 +17,8 @@ class ResPartnerCategory(models.Model):
     category_type = fields.Selection(
         string="Type",
         selection="_get_category_type_selection",
+        precompute=True,
         required=True,
-        default=_get_default_category_type,
         compute="_compute_category_type",
         inverse="_inverse_category_type",
         store=True,
