@@ -16,29 +16,23 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form" />
         <field name="arch" type="xml">
-            <field name="phone" position="after">
-                <field name="phone_extension" string="Extn." />
-            </field>
-            <xpath
-                expr="/form/sheet/notebook/page/field/kanban/field[@name='phone']"
-                position="after"
-            >
-                <field name="phone_extension" />
+            <xpath expr="//sheet/div//field[@name='phone']" position="after">
+                <field name="phone_extension" class="ms-2 w-25" placeholder="Extn." />
             </xpath>
             <xpath
-                expr="//div[hasclass('oe_kanban_details')]/div[@t-if='record.phone.raw_value']"
-                position="after"
+                expr="//field[@name='child_ids']/kanban//div[@t-if='record.phone.raw_value']"
+                position="inside"
             >
-                <div t-if="record.phone_extension.raw_value">
+                <t t-if="record.phone_extension.raw_value">
                     Ext:
                     <field name="phone_extension" />
-                </div>
+                </t>
             </xpath>
             <xpath
-                expr="/form/sheet/notebook/page/field/form/sheet/group/group/field[@name='phone']"
+                expr="//field[@name='child_ids']/form//field[@name='phone']"
                 position="after"
             >
-                <field name="phone_extension" string="Extn." />
+                <field name="phone_extension" class="ms-2 w-25" placeholder="Extn." />
             </xpath>
         </field>
     </record>
