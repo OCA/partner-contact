@@ -120,3 +120,16 @@ class TestResPartnerProperty(TransactionCase):
             ),
             partner,
         )
+
+    def test_group_by_property(self):
+        self.env.company.partner_properties_definition_person = [
+            {"name": "level", "string": "Level", "type": "char"}
+        ]
+        partner = self.env["res.partner"].create({"name": "Partner Test"})
+        partner.properties_type_person = {"level": "senior"}
+        self.assertEqual(
+            self.env["res.partner"]._read_group(
+                [("id", "=", partner.id)], ["properties_type_person.level"], ["__count"]
+            ),
+            [("senior", 1)],
+        )

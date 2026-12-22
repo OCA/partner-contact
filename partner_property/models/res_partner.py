@@ -43,3 +43,13 @@ class ResPartner(models.Model):
                 env_company=self.env.company.id,
             )
         return super()._field_to_sql(alias, fname, query, flush)
+
+    def get_property_definition(self, full_name):
+        # OVERRIDE to allow to group by a property: the definitions are not in a
+        # res.company column but in a system parameter
+        field_name, property_name = full_name.split(".")
+        if field_name not in ("properties_type_company", "properties_type_person"):
+            return super().get_property_definition(full_name)
+        self.browse().check_access("read")
+        definitions = self.env.company[self._fields[field_name].definition_record_field]
+        return next((d for d in definitions if d["name"] == property_name), {})
