@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 ARCME
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record id="users_form" model="ir.ui.view">
+        <field name="name">Order middlename and second lastname fields</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="partner_firstname.view_users_form" />
+        <field name="priority" eval="30" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='firstname']" position="after">
+                <field name="middlename" position="move" />
+            </xpath>
+            <xpath expr="//field[@name='firstname']" position="attributes">
+                <attribute name="required">
+                    firstname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='middlename']" position="attributes">
+                <attribute name="required">
+                    not firstname and not lastname and not lastname2
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='lastname'][1]" position="attributes">
+                <attribute name="required">
+                    form_has_lastname_first and lastname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='lastname'][2]" position="attributes">
+                <attribute name="required">
+                    not form_has_lastname_first and lastname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='lastname2'][1]" position="attributes">
+                <attribute name="invisible">not form_has_lastname_first</attribute>
+                <attribute name="required">
+                    form_has_lastname_first and not firstname and not middlename and not lastname
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='lastname'][2]" position="after">
+                <field
+                    name="lastname2"
+                    invisible="form_has_lastname_first"
+                    required="not form_has_lastname_first and not firstname and not middlename and not lastname"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
