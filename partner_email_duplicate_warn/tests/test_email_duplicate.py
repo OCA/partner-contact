@@ -2,7 +2,7 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from odoo.tests import tagged
+from odoo.tests import HttpCase, tagged
 
 from odoo.addons.base.tests.common import BaseCommon
 
@@ -178,3 +178,56 @@ class TestResPartner(BaseCommon):
         )
         self.assertFalse(parent_partner.same_email_partner_ids)
         self.assertFalse(child_partner.same_email_partner_ids)
+
+    def test_action_open_business_doc(self):
+        action = self.partner_simple.action_open_business_doc()
+        self.assertEqual(action["type"], "ir.actions.act_window")
+        self.assertEqual(action["res_model"], "res.partner")
+        self.assertEqual(action["res_id"], self.partner_simple.id)
+        self.assertEqual(action["view_mode"], "form")
+        self.assertEqual(action["target"], "current")
+
+
+@tagged("post_install", "-at_install")
+class TestResPartnerUI(HttpCase):
+    def test_duplicate_email_warning_banner_ui(self):
+        self.env["res.partner"].create(
+            {"name": "Duplicate Alpha", "email": "dup-ui@example.com"}
+        )
+        partner_b = self.env["res.partner"].create(
+            {"name": "Duplicate Beta", "email": "dup-ui@example.com"}
+        )
+        js_code = """
+            (async () => {
+                const selector =
+                    ".o_field_widget[name='same_email_partner_ids'] button.btn-link";
+                const deadline = Date.now() + 15000;
+                let btn;
+                while (Date.now() < deadline) {
+                    btn = document.querySelector(selector);
+                    if (btn && btn.textContent.includes("Duplicate Alpha")) {
+                        break;
+                    }
+                    await new Promise((r) => setTimeout(r, 200));
+                }
+                if (!btn || !btn.textContent.includes("Duplicate Alpha")) {
+                    console.error("Duplicate email warning link not rendered");
+                    return;
+                }
+                btn.click();
+                while (Date.now() < deadline) {
+                    const nextBtn = document.querySelector(selector);
+                    if (nextBtn && nextBtn.textContent.includes("Duplicate Beta")) {
+                        console.log("test successful");
+                        return;
+                    }
+                    await new Promise((r) => setTimeout(r, 200));
+                }
+                console.error("Clicking duplicate link did not open target partner");
+            })();
+        """
+        self.browser_js(
+            f"/odoo/res.partner/{partner_b.id}",
+            js_code,
+            login="admin",
+        )
