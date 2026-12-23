@@ -71,6 +71,11 @@ class TestResPartnerCompanyType(BaseCommon):
         )
         self.assertTrue(other)
 
+    def test_00_duplicate_without_shortcut(self):
+        self.company_type_model.create({"name": "No Shortcut"})
+        with self.assertRaisesRegex(ValidationError, "already exists!"):
+            self.company_type_model.create({"name": "No Shortcut"})
+
     def test_01_display_name(self):
         self.assertEqual(self.company_type.display_name, "Test Anonymous Company - AC")
         no_shortcut = self.company_type_model.create({"name": "No Shortcut"})
