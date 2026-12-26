@@ -18,6 +18,7 @@ class PartnerFormCase(TransactionCase):
     def set_partner_type(self, partner_form):
         """Since Odoo 20.0, a partner is a company when it has a Tax ID."""
         partner_form.vat = "BE0477472701" if self.is_company else False
+        partner_form.country_id = self.env.ref("base.be")  # required by some modules
 
 
 class PartnerCompanyCase(PartnerFormCase):
