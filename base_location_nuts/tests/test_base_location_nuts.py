@@ -145,3 +145,12 @@ class TestBaseLocationNuts(TransactionCase):
         self.assertEqual(self.nuts4_2.name, new_name)
         self.assertEqual(self.nuts4_2.parent_id, new_parent)
         self.assertTrue(new_parent.exists())
+
+    @patch(MOCK_PATH, return_value=create_response_ok())
+    def test_import_request_headers(self, mock_get):
+        self.nut_wizard.import_update_partner_nuts()
+        mock_get.assert_called_once()
+        self.assertEqual(
+            mock_get.call_args.kwargs.get("headers"),
+            {"User-Agent": "Odoo-OCA/base_location_nuts"},
+        )

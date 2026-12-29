@@ -206,8 +206,12 @@ class NutsImport(models.TransientModel):
     def import_update_partner_nuts(self):
         self._load_countries()
         query = self._get_query()
+        headers = {"User-Agent": "Odoo-OCA/base_location_nuts"}
         response = requests.get(
-            ENDPOINT, params={"format": "json", "query": query}, timeout=120
+            ENDPOINT,
+            params={"format": "json", "query": query},
+            timeout=120,
+            headers=headers,
         )
         try:
             response.raise_for_status()
