@@ -9,7 +9,7 @@ class Contact(models.Model):
 
     company_group_id = fields.Many2one(
         "res.partner",
-        domain=[("is_company", "=", True)],
+        domain=[("parent_id", "=", False)],
         recursive=True,
         index=True,
     )

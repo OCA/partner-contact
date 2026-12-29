@@ -9,7 +9,7 @@
                 <field
                     name="company_group_id"
                     widget="res_partner_many2one"
-                    invisible="not is_company"
+                    invisible="parent_id"
                 />
             </xpath>
             <div name="button_box" position="inside">

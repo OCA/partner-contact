@@ -12,7 +12,7 @@ class TestBasePartnerCompanyGroup(BaseCommon):
         super().setUpClass()
         cls.partner_model = cls.env["res.partner"]
         cls.company = cls.partner_model.create(
-            {"name": "Test Company", "is_company": True}
+            {"name": "Test Company", "vat": "BE0477472701"}
         )
         cls.contact = cls.partner_model.create(
             {"name": "Test Contact", "type": "contact", "parent_id": cls.company.id}
