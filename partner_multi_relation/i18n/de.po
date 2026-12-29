@@ -493,15 +493,12 @@ msgstr "Links"
 
 #. module: partner_multi_relation
 #. odoo-python
-#: code:addons/partner_multi_relation/models/res_partner_relation_type.py:0
-msgid "p"
-msgstr "p"
-
-#. module: partner_multi_relation
-#. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation.py:0
 msgid "right"
 msgstr "Rechts"
+
+#~ msgid "p"
+#~ msgstr "p"
 
 #~ msgid "All (non-inverse + inverse) relations between partners"
 #~ msgstr "Alle (direkten und rückwirkenden) Beziehungen zwischen Partnern"

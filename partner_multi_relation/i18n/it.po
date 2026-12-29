@@ -487,15 +487,12 @@ msgstr "sinistra"
 
 #. module: partner_multi_relation
 #. odoo-python
-#: code:addons/partner_multi_relation/models/res_partner_relation_type.py:0
-msgid "p"
-msgstr "p"
-
-#. module: partner_multi_relation
-#. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation.py:0
 msgid "right"
 msgstr "destra"
+
+#~ msgid "p"
+#~ msgstr "p"
 
 #~ msgid "All (non-inverse + inverse) relations between partners"
 #~ msgstr "Tutte le relazioni (non inverse + inverse) tra i partner"
