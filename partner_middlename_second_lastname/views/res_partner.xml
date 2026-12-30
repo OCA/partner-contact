@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 ARCME
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record id="partner_simple_form" model="ir.ui.view">
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="partner_firstname.view_partner_simple_form" />
+        <field name="priority" eval="30" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='firstname']" position="after">
+                <field name="middlename" position="move" />
+            </xpath>
+            <xpath expr="//field[@name='firstname']" position="attributes">
+                <attribute name="required">
+                    firstname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='middlename']" position="attributes">
+                <attribute name="required">
+                    not firstname and not lastname and not lastname2 and not is_company and type == 'contact'
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='lastname'][1]" position="attributes">
+                <attribute name="required">
+                    form_has_lastname_first and lastname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='lastname'][2]" position="attributes">
+                <attribute name="required">
+                    not form_has_lastname_first and lastname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='lastname2'][1]" position="attributes">
+                <attribute name="required">
+                    form_has_lastname_first and not firstname and not middlename and not lastname and not is_company and type == 'contact'
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='lastname2'][2]" position="attributes">
+                <attribute name="required">
+                    not form_has_lastname_first and not firstname and not middlename and not lastname and not is_company and type == 'contact'
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="partner_form" model="ir.ui.view">
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="partner_firstname.view_partner_form" />
+        <field name="priority" eval="30" />
+        <field name="arch" type="xml">
+            <!-- Main form -->
+            <xpath
+                expr="//div[hasclass('oe_title')]//field[@name='firstname']"
+                position="after"
+            >
+                <xpath
+                    expr="//div[hasclass('oe_title')]//field[@name='middlename']"
+                    position="move"
+                />
+            </xpath>
+            <xpath
+                expr="//div[hasclass('oe_title')]//field[@name='firstname']"
+                position="attributes"
+            >
+                <attribute name="required">
+                    firstname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath
+                expr="//div[hasclass('oe_title')]//field[@name='middlename']"
+                position="attributes"
+            >
+                <attribute name="required">
+                    not firstname and not lastname and not lastname2 and not is_company and type == 'contact'
+                </attribute>
+            </xpath>
+            <xpath
+                expr="//div[hasclass('oe_title')]//field[@name='lastname'][1]"
+                position="attributes"
+            >
+                <attribute name="required">
+                    form_has_lastname_first and lastname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath
+                expr="//div[hasclass('oe_title')]//field[@name='lastname'][2]"
+                position="attributes"
+            >
+                <attribute name="required">
+                    not form_has_lastname_first and lastname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath
+                expr="//div[hasclass('oe_title')]//field[@name='lastname2'][1]"
+                position="attributes"
+            >
+                <attribute name="required">
+                    form_has_lastname_first and not firstname and not middlename and not lastname and not is_company and type == 'contact'
+                </attribute>
+            </xpath>
+            <xpath
+                expr="//div[hasclass('oe_title')]//field[@name='lastname2'][2]"
+                position="attributes"
+            >
+                <attribute name="required">
+                    not form_has_lastname_first and not firstname and not middlename and not lastname and not is_company and type == 'contact'
+                </attribute>
+            </xpath>
+            <!-- Inner contact form of child_ids -->
+            <xpath
+                expr="//field[@name='child_ids']/form//field[@name='firstname']"
+                position="after"
+            >
+                <xpath
+                    expr="//field[@name='child_ids']/form//field[@name='middlename']"
+                    position="move"
+                />
+            </xpath>
+            <xpath
+                expr="//field[@name='child_ids']/form//field[@name='firstname']"
+                position="attributes"
+            >
+                <attribute name="required">
+                    firstname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='child_ids']/form//field[@name='middlename']"
+                position="attributes"
+            >
+                <attribute name="required">
+                    not firstname and not lastname and not lastname2 and not is_company and type == 'contact'
+                </attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='child_ids']/form//field[@name='lastname'][1]"
+                position="attributes"
+            >
+                <attribute name="required">
+                    form_has_lastname_first and lastname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='child_ids']/form//field[@name='lastname'][2]"
+                position="attributes"
+            >
+                <attribute name="required">
+                    not form_has_lastname_first and lastname_required and not middlename and not lastname2
+                </attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='child_ids']/form//field[@name='lastname2'][1]"
+                position="attributes"
+            >
+                <attribute name="required">
+                    form_has_lastname_first and not firstname and not middlename and not lastname and not is_company and type == 'contact'
+                </attribute>
+            </xpath>
+            <xpath
+                expr="//field[@name='child_ids']/form//field[@name='lastname2'][2]"
+                position="attributes"
+            >
+                <attribute name="required">
+                    not form_has_lastname_first and not firstname and not middlename and not lastname and not is_company and type == 'contact'
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
