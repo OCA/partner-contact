@@ -100,24 +100,22 @@ class ResPartnerRelationType(models.Model):
         """Check wether records exist that do not fit new criteria."""
         Relation = self.env["res.partner.relation"]
 
-        def get_type_condition(vals, side):
-            """Add if needed check for contact type."""
+        def get_invalid_type_condition(vals, side):
+            """Match partners that violate the new partner type restriction."""
             fieldname1 = f"{side}_partner_type"
             contact_type = vals.get(fieldname1, False)
             if not contact_type:
-                return None
-            # If contact_type is 'p' company records are invalid.
-            # If contact_type is 'c' person records are invalid.
-            is_company = True if contact_type == "p" else False
+                return Domain.FALSE
+            required_is_company = contact_type == "c"
             fieldname2 = f"{side}_partner_id.is_company"
-            return Domain(fieldname2, "=", is_company)
+            return Domain(fieldname2, "!=", required_is_company)
 
-        def get_category_condition(vals, side):
-            """Add if needed check for partner category."""
+        def get_invalid_category_condition(vals, side):
+            """Match partners that lack the new required partner category."""
             fieldname1 = f"{side}_partner_category_id"
             category_id = vals.get(fieldname1, False)
             if not category_id:
-                return None
+                return Domain.FALSE
             # Records that do not have the specified category are invalid:
             fieldname2 = f"{side}_partner_id.category_id"
             return Domain(fieldname2, "!=", category_id)
@@ -130,14 +128,12 @@ class ResPartnerRelationType(models.Model):
             )
             if handling == "ignore":
                 continue
+            # A relation is invalid if either partner violates any new restriction.
             invalid_conditions = Domain.FALSE
             for side in ["left", "right"]:
-                type_condition = get_type_condition(vals, side)
-                if type_condition:
-                    invalid_conditions |= type_condition
-                category_condition = get_category_condition(vals, side)
-                if category_condition:
-                    invalid_conditions |= category_condition
+                invalid_conditions |= get_invalid_type_condition(
+                    vals, side
+                ) | get_invalid_category_condition(vals, side)
             if invalid_conditions.is_false():
                 continue
             # only look at relations for this type
@@ -265,6 +261,6 @@ class ResPartnerRelationType(models.Model):
         delete_enabled = self.filtered(lambda r: r.handle_invalid_onchange == "delete")
         if delete_enabled:
             Relation = self.env["res.partner.relation"]
-            to_delete = Relation.search([("type_id", "in", delete_enabled.ids)])
+            to_delete = Relation.search(Domain("type_id", "in", delete_enabled.ids))
             to_delete.unlink()
         return super().unlink()

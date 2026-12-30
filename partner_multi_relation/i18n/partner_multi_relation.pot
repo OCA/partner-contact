@@ -295,6 +295,22 @@ msgstr ""
 #. module: partner_multi_relation
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation.py:0
+msgid ""
+"Relation type %(type)s requires a company on the %(side)s side, but "
+"%(partner)s is not a company."
+msgstr ""
+
+#. module: partner_multi_relation
+#. odoo-python
+#: code:addons/partner_multi_relation/models/res_partner_relation.py:0
+msgid ""
+"Relation type %(type)s requires a person on the %(side)s side, but "
+"%(partner)s is not a person."
+msgstr ""
+
+#. module: partner_multi_relation
+#. odoo-python
+#: code:addons/partner_multi_relation/models/res_partner_relation.py:0
 msgid "Relation type incompatible with selected partner(s)."
 msgstr ""
 
@@ -377,12 +393,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/partner_multi_relation/models/res_partner_relation.py:0
 msgid "The %(side)s partner does not have category %(category)s."
-msgstr ""
-
-#. module: partner_multi_relation
-#. odoo-python
-#: code:addons/partner_multi_relation/models/res_partner_relation.py:0
-msgid "The %s partner is not applicable for this relation type."
 msgstr ""
 
 #. module: partner_multi_relation

@@ -21,13 +21,13 @@ Partner Relations
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fpartner--contact-lightgray.png?logo=github
-    :target: https://github.com/OCA/partner-contact/tree/19.0/partner_multi_relation
+    :target: https://github.com/OCA/partner-contact/tree/20.0/partner_multi_relation
     :alt: OCA/partner-contact
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/partner-contact-19-0/partner-contact-19-0-partner_multi_relation
+    :target: https://translation.odoo-community.org/projects/partner-contact-20-0/partner-contact-20-0-partner_multi_relation
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/partner-contact&target_branch=19.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/partner-contact&target_branch=20.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
@@ -70,14 +70,14 @@ Partner Types
 The Partner Type fields allow to constrain what type of partners can be
 used on the left and right sides of the relation.
 
-- In the example above, the assistant-relation only makes sense between
-  people, so you would choose 'Person' for both partner types.
+-  In the example above, the assistant-relation only makes sense between
+   people, so you would choose 'Person' for both partner types.
 
 |image3|
 
-- For a relation 'is a competitor of', both sides would be companies.
-- A relation 'has worked for' should have persons on the left side and
-  companies on the right side.
+-  For a relation 'is a competitor of', both sides would be companies.
+-  A relation 'has worked for' should have persons on the left side and
+   companies on the right side.
 
 If you leave these fields empty, the relation is applicable to all types
 of partners.
@@ -129,10 +129,10 @@ type.
 
 4 possible behaviors are available:
 
-- Do not allow change that will result in invalid relations
-- Allow existing relations that do not fit changed conditions
-- End relations per today, if they do not fit changed conditions
-- Delete relations that do not fit changed conditions
+-  Do not allow change that will result in invalid relations
+-  Allow existing relations that do not fit changed conditions
+-  End relations per today, if they do not fit changed conditions
+-  Delete relations that do not fit changed conditions
 
 Searching Partners With Relations
 ---------------------------------
@@ -177,13 +177,78 @@ of relations.
 .. |image11| image:: https://raw.githubusercontent.com/OCA/partner-contact/12.0/partner_multi_relation/static/description/partner_form_view_smart_button.png
 .. |image12| image:: https://raw.githubusercontent.com/OCA/partner-contact/12.0/partner_multi_relation/static/description/partner_form_view_smart_button_2.png
 
+Changelog
+=========
+
+20.0.1.0.0 (unreleased)
+-----------------------
+
+Dynamic selection domains
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-  Use computed ``fields.Json`` values for the left partner, right
+   partner, and relation type domains. Assign a domain list directly,
+   without ``json.dumps()``. The form loads these fields invisibly and
+   references them in its ``domain`` attributes.
+-  This replaces the earlier use of ``fields.Binary`` for domain lists.
+   Odoo's `commit
+   3078021ca336f1e090891285f49e6ecf4d38a31a <https://github.com/odoo/odoo/commit/3078021ca336f1e090891285f49e6ecf4d38a31a>`__
+   (``[IMP] orm, *: fields.Binary value is bytes``, committed 23 January
+   2026) stopped accepting arbitrary Python values in Binary fields and
+   migrated core domain fields to JSON. The change is documented under
+   `Odoo Online 19.2 in the ORM
+   changelog <https://www.odoo.com/documentation/20.0/developer/reference/backend/orm/changelog.html#odoo-online-version-19-2>`__
+   and applies to Odoo 20.0, not to the earlier 19.0 stable branch.
+-  Declare dependencies on the relation type's partner-type and category
+   restrictions, and on each selected partner's company status and
+   categories. Cached domains now update when these properties change,
+   not only when a different type or partner is selected.
+-  Rely on computed domain fields for unsaved records as well as saved
+   records. Remove their explicit defaults so the initial web onchange
+   computes their values instead of protecting default values from
+   recomputation. Onchange methods retain compatibility warnings, but no
+   longer explicitly recompute domains or return the obsolete
+   ``{"domain": ...}`` response. The web client obtains the domains from
+   the computed field values and XML attributes. See the `view
+   architecture
+   documentation <https://www.odoo.com/documentation/20.0/developer/reference/user_interface/view_architectures.html>`__.
+-  Add regression tests for changing and clearing selections, changing
+   type restrictions or partner properties, and JSON domain values in
+   the web onchange response.
+-  Build and combine domains with ``Domain``, ``&``, and ``|``
+   throughout the models, including search helpers, date-overlap
+   validation, and invalid-relation handling. Do not rely on list
+   concatenation or implicit domain truthiness. Convert domains to lists
+   only for JSON domain fields and action responses. Handle normalized
+   date-search values by their operator rather than depending on the
+   ORM's particular collection implementation.
+
+Validation and test compatibility
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-  When changing relation type restrictions, select existing relations
+   that **violate** the new requirements, rather than matching valid
+   relations. Clarify the invalid-condition helper names and test
+   category membership on both sides, including partners with additional
+   categories.
+-  Give company test and demo partners VAT values so stock Odoo 20
+   computes their company status correctly, and align domain assertions
+   with JSON lists.
+-  Continue to use ``res.partner.is_company`` for all company/person
+   decisions, without assuming that a partner without VAT is a person.
+   Add regression coverage for another module classifying a VAT-exempt
+   organisation as a company, on either side of a relation. This allows
+   modules such as ``partner_noncommercial`` to provide that
+   classification without becoming a dependency of
+   ``partner_multi_relation``.
+
 Bug Tracker
 ===========
 
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/partner-contact/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/partner-contact/issues/new?body=module:%20partner_multi_relation%0Aversion:%2019.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/partner-contact/issues/new?body=module:%20partner_multi_relation%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -195,24 +260,25 @@ Authors
 
 * Therp BV
 * Camptocamp
+* Open Eye Development
 
 Contributors
 ------------
 
-- Holger Brunn <hbrunn@therp.nl>
-- Stefan Rijnhart <stefan@therp.nl>
-- Ronald Portier <ronald@therp.nl>
-- Sandy Carter <sandy.carter@savoirfairelinux.com>
-- Bruno Joliveau <bruno.joliveau@savoirfairelinux.com>
-- Adriana Ierfino <adriana.ierfino@savoirfairelinux.com>
-- Numigi (tm) and all its contributors (https://bit.ly/numigiens)
-- Radovan Skolnik <radovan@skolnik.info>, KEMA SK s.r.o.
-  (https://www.kema.sk)
-- `DynApps NV <https://www.dynapps.be>`__:
+-  Holger Brunn <hbrunn@therp.nl>
+-  Stefan Rijnhart <stefan@therp.nl>
+-  Ronald Portier <ronald@therp.nl>
+-  Sandy Carter <sandy.carter@savoirfairelinux.com>
+-  Bruno Joliveau <bruno.joliveau@savoirfairelinux.com>
+-  Adriana Ierfino <adriana.ierfino@savoirfairelinux.com>
+-  Numigi (tm) and all its contributors (https://bit.ly/numigiens)
+-  Radovan Skolnik <radovan@skolnik.info>, KEMA SK s.r.o.
+   (https://www.kema.sk)
+-  `DynApps NV <https://www.dynapps.be>`__:
 
-  - Raf Ven
+   -  Raf Ven
 
-- Marcin Chechłacz <marcin.chechlacz@braintec.com>
+-  Marcin Chechłacz <marcin.chechlacz@braintec.com>
 
 Maintainers
 -----------
@@ -227,6 +293,6 @@ OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
 
-This module is part of the `OCA/partner-contact <https://github.com/OCA/partner-contact/tree/19.0/partner_multi_relation>`_ project on GitHub.
+This module is part of the `OCA/partner-contact <https://github.com/OCA/partner-contact/tree/20.0/partner_multi_relation>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.

@@ -23,7 +23,8 @@
                     name="action_view_relations"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-users"
+                    icon="group"
+                    icon_class="oi-filled"
                 >
                     <field name="relation_count" widget="statinfo" string="Relations" />
                 </button>

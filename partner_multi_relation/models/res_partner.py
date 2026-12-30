@@ -5,7 +5,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.fields import Domain
-from odoo.tools import OrderedSet
 
 
 class ResPartner(models.Model):
@@ -78,24 +77,21 @@ class ResPartner(models.Model):
                 self.env._('Unsupported search operator "%s"', operator)
             )
         PartnerRelation = self.env["res.partner.relation"]
-        left_relations = PartnerRelation.search([("type_id", operator, value)])
-        right_relations = PartnerRelation.search([("type_id", operator, value)])
+        type_domain = Domain("type_id", operator, value)
+        left_relations = PartnerRelation.search(type_domain)
+        right_relations = PartnerRelation.search(type_domain)
         if not (left_relations or right_relations):
             return Domain.FALSE
-        return [
-            "|",
-            ("relation_left_ids", "in", left_relations.ids),
-            ("relation_right_ids", "in", right_relations.ids),
-        ]
+        return Domain("relation_left_ids", "in", left_relations.ids) | Domain(
+            "relation_right_ids", "in", right_relations.ids
+        )
 
     @api.model
     def _search_relation_partner_id(self, operator, value):
         """Find partner based on relation with other partner."""
-        return [
-            "|",
-            ("relation_left_ids.right_partner_id", operator, value),
-            ("relation_right_ids.left_partner_id", operator, value),
-        ]
+        return Domain("relation_left_ids.right_partner_id", operator, value) | Domain(
+            "relation_right_ids.left_partner_id", operator, value
+        )
 
     @api.model
     def _search_relation_date(self, operator, value):
@@ -107,39 +103,28 @@ class ResPartner(models.Model):
 
         operator is ignored, value must contain a date.
         """
-        # For some reason Domain "optimization" morphs date values
-        # into an OrderedSet. Undo this, as it will crash later on.
-        if isinstance(value, OrderedSet):
-            value = list(value)[0]
+        # The ORM normalizes equality to membership before calling search methods.
+        if operator in ("in", "not in"):
+            value = next(iter(value))
         PartnerRelation = self.env["res.partner.relation"]
-        date_domain = [
-            "&",
-            "|",
-            ("date_start", "=", False),
-            ("date_start", "<=", value),
-            "|",
-            ("date_end", "=", False),
-            ("date_end", ">=", value),
-        ]
+        date_domain = (
+            Domain("date_start", "=", False) | Domain("date_start", "<=", value)
+        ) & (Domain("date_end", "=", False) | Domain("date_end", ">=", value))
         left_relations = PartnerRelation.search(date_domain)
         right_relations = PartnerRelation.search(date_domain)
         if not (left_relations or right_relations):
             # Can only happen when there are no valid relations at all...
             return Domain.FALSE  # pragma: no cover
-        return [
-            "|",
-            ("relation_left_ids", "in", left_relations.ids),
-            ("relation_right_ids", "in", right_relations.ids),
-        ]
+        return Domain("relation_left_ids", "in", left_relations.ids) | Domain(
+            "relation_right_ids", "in", right_relations.ids
+        )
 
     @api.model
     def _search_relation_partner_category_id(self, operator, value):
         """Search for partner related to a partner with search category."""
-        return [
-            "|",
-            ("relation_left_ids.right_partner_id.category_id", operator, value),
-            ("relation_right_ids.left_partner_id.category_id", operator, value),
-        ]
+        return Domain(
+            "relation_left_ids.right_partner_id.category_id", operator, value
+        ) | Domain("relation_right_ids.left_partner_id.category_id", operator, value)
 
     @api.model
     def search(self, domain, offset=0, limit=None, order=None):
@@ -165,19 +150,15 @@ class ResPartner(models.Model):
     def _update_domain_relation_search(self, domain, relation_search):
         """Inject, if needed, date and active criteria in search on relations.
 
-        Need to return new domain if modified, as reassigning will leave
-        original list argument (domain) unaffected.
+        Return a new Domain without mutating the caller's domain.
         """
-        updated_domain = Domain(domain)  # Make sure we have domain object.
+        updated_domain = Domain(domain)
         if "search_relation_date" not in relation_search:
             updated_domain &= Domain("search_relation_date", "=", fields.Date.today())
         # because of bypass_search_access, we have to do the active test by hand
         if self.env.context.get("active_test", True):
-            updated_domain &= Domain.OR(
-                [
-                    Domain("relation_left_ids.active", "=", True),
-                    Domain("relation_right_ids.active", "=", True),
-                ]
+            updated_domain &= Domain("relation_left_ids.active", "=", True) | Domain(
+                "relation_right_ids.active", "=", True
             )
         return updated_domain
 
@@ -187,14 +168,13 @@ class ResPartner(models.Model):
             "type": "ir.actions.act_window",
             "res_model": "res.partner.relation",
             "name": self.env._("Connections for current partner"),
-            "view_mode": "tree,form",
+            "view_mode": "list,form",
             # For the moment default views.
             "views": [(False, "list"), (False, "form")],
-            "domain": [
-                "|",
-                ("left_partner_id", "=", self.id),
-                ("right_partner_id", "=", self.id),
-            ],
+            "domain": list(
+                Domain("left_partner_id", "=", self.id)
+                | Domain("right_partner_id", "=", self.id)
+            ),
             "context": {
                 "current_partner_id": self.id,
             },
