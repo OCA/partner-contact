@@ -21,9 +21,9 @@ class ResPartner(models.Model):
             # Without a birthdate the age is 0, which is not a real age
             if record.birthdate_date and record.age >= 0:
                 age_range = age_ranges.filtered(
-                    lambda age_range, record_data=record: age_range.age_from
-                    <= record_data.age
-                    <= age_range.age_to
+                    lambda age_range, record_data=record: (
+                        age_range.age_from <= record_data.age <= age_range.age_to
+                    )
                 )
             else:
                 age_range = self.env["res.partner.age.range"].browse()
