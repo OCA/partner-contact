@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-partner-contact"
-version = "20.0.20261215.0"
+version = "20.0.20261230.0"
 dependencies = [
     "odoo-addon-base_location==20.0.*",
     "odoo-addon-partner_capital==20.0.*",
@@ -13,6 +13,7 @@ dependencies = [
     "odoo-addon-partner_firstname==20.0.*",
     "odoo-addon-partner_industry_secondary==20.0.*",
     "odoo-addon-partner_title==20.0.*",
+    "odoo-addon-partner_title_contacts==20.0.*",
 ]
 classifiers=[
     "Programming Language :: Python",
