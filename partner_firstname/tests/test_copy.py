@@ -74,6 +74,12 @@ class UserCase(TransactionCase, MailInstalled):
 
     def test_copy_multiple_names(self):
         copy = self.original_multinames.partner_id.copy()
+        if "lastname2" in copy._fields:
+            # With partner_second_lastname, the "(copy)" suffix goes to lastname2
+            self.assertEqual(
+                copy.name, "Firstname1 Firstname2 Lastname1 Lastname2 (copy)"
+            )
+            return
         self.assertRecordValues(
             copy,
             [
