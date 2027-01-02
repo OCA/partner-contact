@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_partner_tree" model="ir.ui.view">
+        <field name="name">res.partner.list.inherit.reference.visibility</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree" />
+        <field name="arch" type="xml">
+            <field name="complete_name" position="after">
+                <field name="ref" optional="hide" readonly="1" />
+            </field>
+        </field>
+    </record>
+    <record id="view_res_partner_filter" model="ir.ui.view">
+        <field name="name">res.partner.select.inherit.reference.visibility</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter" />
+        <field name="arch" type="xml">
+            <field name="name" position="attributes">
+                <attribute name="filter_domain">[
+                    '|', '|', '|', '|',
+                    ('complete_name', 'ilike', self),
+                    ('ref', '=', self),
+                    ('email', 'ilike', self),
+                    ('vat', 'ilike', self),
+                    ('street', 'ilike', self)
+                ]</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>
