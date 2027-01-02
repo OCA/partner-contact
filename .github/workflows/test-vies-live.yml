@@ -1,0 +1,42 @@
+name: VIES live tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vies-live:
+    runs-on: ubuntu-22.04
+    container: ghcr.io/oca/oca-ci/py3.12-odoo20.0:latest
+    name: VIES live API test
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: odoo
+        ports:
+          - 5432:5432
+    env:
+      INCLUDE: partner_data_vies_populator
+      OCA_ENABLE_CHECKLOG_ODOO: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install addons and dependencies
+        run: oca_install_addons
+      - name: Initialize test db
+        run: oca_init_test_database
+      - name: Run live VIES tests
+        run: |
+          unbuffer $(which odoo) \
+            -d "${PGDATABASE}" \
+            -i partner_data_vies_populator \
+            --test-enable \
+            --test-tags external/partner_data_vies_populator \
+            --http-interface=127.0.0.1 \
+            --stop-after-init | oca_checklog_odoo
