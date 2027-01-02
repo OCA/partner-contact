@@ -68,6 +68,7 @@ addon | version | maintainers | summary
 [partner_identification](partner_identification/) | 19.0.1.2.1 |  | Partner Identification Numbers
 [partner_identification_eori](partner_identification_eori/) | 19.0.1.1.0 |  | This addon extends "Partner Identification Numbers" to provide a number category for EORI Number
 [partner_identification_gln](partner_identification_gln/) | 19.0.1.1.0 |  | This addon extends "Partner Identification Numbers" to provide a number category for GLN registration
+[partner_identification_notification](partner_identification_notification/) | 19.0.1.0.0 |  | Partner Identification Notification
 [partner_industry_secondary](partner_industry_secondary/) | 19.0.1.0.0 |  | Add secondary partner industries
 [partner_interest_group](partner_interest_group/) | 19.0.1.0.1 | <a href='https://github.com/victor-champonnois'><img src='https://github.com/victor-champonnois.png' width='32' height='32' style='border-radius:50%;' alt='victor-champonnois'/></a> | Add Interest Group to Partners
 [partner_iterative_archive](partner_iterative_archive/) | 19.0.1.0.0 |  | Archive all contacts when parent is archived
